@@ -5,6 +5,18 @@ project.lock.json
 *.pyc
 nupkg/
 
+*.json
+*.txt
+*.png
+*.docx
+
+# Integration Testing
+!WordCloudIntegrationTests/*
+
+#DocxFileReaderTests
+!DocxFileReader.Tests/*
+!DocxFileReader.Tests/FileReader/*
+
 # Visual Studio Code
 .vscode/
 
