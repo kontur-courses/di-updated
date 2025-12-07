@@ -6,7 +6,7 @@ using TagCloud.Implementations;
 namespace TagCloud.Tests;
 
 [TestFixture]
-public class FileWordsSourceTests
+public class TxtWordsSourceTests
 {
     private string tempPath;
 
@@ -28,11 +28,11 @@ public class FileWordsSourceTests
     {
         File.WriteAllLines(tempPath, fileLines);
 
-        var source = new FileWordsSource(tempPath);
+        var source = new TxtWordsSource(tempPath);
         var result = source.ReadWords().ToArray();
 
         result.Should().BeEquivalentTo(expected,
-            because: "FileWordsSource should trim lines and ignore empty results.");
+            because: "TxtWordsSource should trim lines and ignore empty results.");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()

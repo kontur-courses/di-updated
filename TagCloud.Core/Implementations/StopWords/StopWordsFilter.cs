@@ -1,10 +1,11 @@
 ﻿using TagCloud.Abstractions;
+using TagCloud.Abstractions.Generic;
 
 namespace TagCloud.Implementations;
 
 public class StopWordsFilter(IStopWordsProvider provider) : IWordFilter
 {
-    private readonly IEnumerable<string> stopWords = provider.GetStopWords();
+    private readonly IEnumerable<string> stopWords = provider.ReadWords();
 
     public bool ShouldKeep(string word)
     {

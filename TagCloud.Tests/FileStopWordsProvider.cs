@@ -6,7 +6,7 @@ using TagCloud.Implementations;
 namespace TagCloud.Tests;
 
 [TestFixture]
-public class FileStopWordsProviderTests
+public class TxtStopWordsProviderTests
 {
     private string tempPath;
 
@@ -28,11 +28,11 @@ public class FileStopWordsProviderTests
     {
         File.WriteAllLines(tempPath, fileLines);
 
-        var provider = new FileStopWordsProvider(tempPath);
-        var result = provider.GetStopWords();
+        var provider = new TxtStopWordsProvider(tempPath);
+        var result = provider.ReadWords();
 
         result.Should().BeEquivalentTo(expected,
-            because: "FileStopWordsProvider should lowercase words, trim whitespace, ignore empty lines, and return unique values.");
+            because: "TxtStopWordsProvider should lowercase words, trim whitespace, ignore empty lines, and return unique values.");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()

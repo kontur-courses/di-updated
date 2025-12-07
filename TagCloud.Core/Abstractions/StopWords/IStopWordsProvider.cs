@@ -2,5 +2,5 @@
 
 public interface IStopWordsProvider
 {
-    IEnumerable<string> GetStopWords();
+    public IEnumerable<string> ReadWords();
 }

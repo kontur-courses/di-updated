@@ -1,5 +1,7 @@
 ﻿using System.Drawing;
 using TagCloud.Abstractions;
+using TagCloud.Abstractions.Generic;
+using TagCloud.Abstractions.WordsSource;
 using TagCloud.Models;
 
 namespace TagCloud;
