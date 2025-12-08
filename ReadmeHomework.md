@@ -4,7 +4,7 @@
 
 Запуск осуществляется командой:
 
-'dotnet run -- words.docx stopwords.txt output2.png 1200 800 Arial'
+`dotnet run -- words.docx stopwords.txt output2.png 1200 800 Arial`
 
 Аргументы можно передавать либо через консоль, либо указать их в настройках запуска IDE.  
 Все необходимые входные файлы должны находиться в папке **TagCloud.Client**.
@@ -25,7 +25,7 @@
 
 Пример вызова:
 
--- words.docx stopwords.txt output2.png или output2.jpg
+`words.docx stopwords.txt output2.png или output2.jpg`
 
 ## Stopwords
 
