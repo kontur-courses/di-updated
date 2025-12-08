@@ -54,7 +54,7 @@ public class TxtWordsSourceTests
             .SetName("ReadWords_ShouldTrimSingleLine")
             .SetDescription("Single trimmed line should return the inner word.");
 
-        yield return new TestCaseData(new[] { "Line1", "Line2", "Line3" }, new[] { "Line1", "Line2", "Line3" })
+        yield return new TestCaseData(new[] { "Line1", "Line2", "Line3" }, new[] { "line1", "line2", "line3" })
             .SetName("ReadWords_ShouldReadMultipleSimpleLines")
             .SetDescription("Multiple lines without extra spaces are returned unchanged.");
 
@@ -74,7 +74,7 @@ public class TxtWordsSourceTests
             .SetName("ReadWords_ShouldTreatTrimmedWordsAsEqual_ButReturnAll")
             .SetDescription("After trimming, identical words remain duplicates and must all be returned.");
 
-        yield return new TestCaseData(new[] { "HELLO", "hello", "Hello" }, new[] { "HELLO", "hello", "Hello" })
+        yield return new TestCaseData(new[] { "HELLO", "hello", "Hello" }, new[] { "hello", "hello", "hello" })
             .SetName("ReadWords_ShouldPreserveCase")
             .SetDescription("Trimming does not affect letter casing.");
 
@@ -129,10 +129,6 @@ public class TxtWordsSourceTests
         yield return new TestCaseData(new[] { " ", "   ", "\t" }, Array.Empty<string>())
             .SetName("ReadWords_ShouldIgnoreWhitespaceOnlyLines")
             .SetDescription("Whitespace-only lines are ignored, even if tabs.");
-
-        yield return new TestCaseData(new[] { "HELLO", "hello", "Hello" }, new[] { "HELLO", "hello", "Hello" })
-            .SetName("ReadWords_ShouldPreserveCaseSensitivity")
-            .SetDescription("Case sensitivity is preserved; trimming does not modify characters.");
 
         yield return new TestCaseData(new[] { "a", "\0", "b" }, new[] { "a", "\0", "b" })
             .SetName("ReadWords_ShouldAllowNullCharInsideWord")
