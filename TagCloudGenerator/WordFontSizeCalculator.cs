@@ -1,4 +1,6 @@
-﻿public class WordFontSizeCalculator
+﻿namespace TagsCloudVisualization;
+
+public class WordFontSizeCalculator
 {
     private readonly double minFontSize;
     private readonly double maxFontSize;

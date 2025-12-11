@@ -1,6 +1,6 @@
-﻿using TagsCloudVisualization;
+﻿namespace TagsCloudVisualization;
 
-public class BoringWordFilter:IWordFilter
+public class BoringWordFilter : IWordFilter
 {
     private const double boringWordFrequencyThreshold = 0.05;
     private const int minContentWordLength = 4;

@@ -1,4 +1,6 @@
-﻿public class FileWordCounter
+﻿namespace TagsCloudVisualization;
+
+public class FileWordCounter
 {
     public Dictionary<string, int> CountWords(string filePath, out int totalWords)
     {
