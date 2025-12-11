@@ -2,7 +2,7 @@
 
 namespace TagsCloudVisualization;
 
-public class CircularCloudLayouter(IPointGenerator pointGenerator) : ICircularCloudLayouter
+public class CircularCloudLayouter(IPointGenerator pointGenerator) : ICloudLayouter
 {
     private readonly List<Rectangle> rectangles = [];
 

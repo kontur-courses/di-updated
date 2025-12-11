@@ -3,7 +3,7 @@ using System.Drawing.Imaging;
 
 namespace TagsCloudVisualization;
 
-public class Visualizer(ICircularCloudLayouter layouter)
+public class Visualizer(ICloudLayouter layouter)
 {
     public void DrawCloud(
         Dictionary<string, float> words,

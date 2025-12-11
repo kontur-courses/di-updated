@@ -2,7 +2,7 @@
 
 namespace TagsCloudVisualization;
 
-public interface ICircularCloudLayouter
+public interface ICloudLayouter
 {
     Rectangle PutNextRectangle(Size rectangleSize,  Point center);
 }
