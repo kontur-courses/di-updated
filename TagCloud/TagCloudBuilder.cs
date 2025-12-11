@@ -3,7 +3,7 @@ namespace TagCloud;
 public class TagCloudBuilder(
     ICircularCloudLayouter circularCloudLayouter, 
     ICloudVisualizer cloudVisualizer, 
-    IWordsParser parser,
+    ITextFilter parser,
     IFileReader fileReader) : ITagCloudBulder
 {
     public PictureSettings Settings { get; set; }

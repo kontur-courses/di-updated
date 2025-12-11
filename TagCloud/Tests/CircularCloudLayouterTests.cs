@@ -158,7 +158,11 @@ public class CircularCloudLayouterTests
     {
         var layouter = new CircularCloudLayouter(new Point(1000, 1000));
         var rectangles = GenerateRandomRectangles(count, layouter);
-        CloudVisualizer.DrawRectangles(rectangles, filename, 2000, 2000);
+        new CloudVisualizer().DrawRectangles(rectangles, filename, new PictureSettings()
+        {
+            Width = 2000,
+            Height = 2000
+        });
     }
 
     private IEnumerable<Rectangle> GenerateRandomRectangles(int count, CircularCloudLayouter? layouter = null)

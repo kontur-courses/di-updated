@@ -3,16 +3,15 @@ using System.Drawing.Imaging;
 
 namespace TagCloud;
 
-public abstract record PictureSettings
+public record PictureSettings
 {
-    public int Width { get; init; }
-    public int Height { get; init; }
+    public int Width { get; init; } = 400;
+    public int Height { get; init; } = 400;
     
-    public Color TextColor { get; init; }
+    public Color TextColor { get; init; } = Color.Black;
     
-    public Color BackgroundColor { get; init; }
-    
-    public Font FontFamily { get; init; }
-    
-    public ImageFormat ImageFormat { get; init; }
+    public Color BackgroundColor { get; init; } = Color.AliceBlue;
+
+    public Font FontFamily { get; init; } = default;
+    public ImageFormat ImageFormat { get; init; } = ImageFormat.Png;
 }
