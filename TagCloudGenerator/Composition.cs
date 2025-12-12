@@ -2,12 +2,13 @@ using Pure.DI;
 
 namespace TagsCloudVisualization;
 
-internal partial class Composition
+public partial class Composition
 {
     private static readonly object _setup = DI.Setup("Composition")
-        .Bind<IPointGenerator>().To<SpiralPointGenerator>()
+        .Bind<SpiralPointGenerator>().To<SpiralPointGenerator>()
+        .Bind<SquarePointGenerator>().To<SquarePointGenerator>()
+        .Bind<IPointGeneratorFactory>().To<PointGeneratorFactory>()
         .Bind<IWordFilter>().To<BoringWordFilter>()
-        .Bind<ICloudLayouter>().To<CircularCloudLayouter>()
         .Bind<FileWordCounter>().To<FileWordCounter>()
         .Bind<WordFontSizeCalculator>().To<WordFontSizeCalculator>()
         .Bind<FileConverter>().To<FileConverter>()

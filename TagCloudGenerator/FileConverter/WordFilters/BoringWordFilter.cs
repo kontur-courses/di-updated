@@ -17,7 +17,6 @@ public class BoringWordFilter : IWordFilter
 
             result[word] = count;
         }
-
         return result;
     }
 

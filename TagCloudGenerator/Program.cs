@@ -12,6 +12,9 @@ public static class Program
         var font = args[4];
         var textColor = Color.FromName(args[5]);
         var backgroundColor = Color.FromName(args[6]);
+        var generatorName = "spiral";
+        if(args.Length > 7)
+            generatorName = args[7];
 
         var runner = new Composition().Root;
 
@@ -23,7 +26,8 @@ public static class Program
             ImageHeight = height,
             FontName = font,
             TextColor = textColor.IsKnownColor ? textColor : Color.Black,
-            BackgroundColor = backgroundColor.IsKnownColor ? backgroundColor : Color.White
+            BackgroundColor = backgroundColor.IsKnownColor ? backgroundColor : Color.White,
+            PointGenerator = generatorName,
         };
 
         runner.Run(options);

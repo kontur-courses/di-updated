@@ -2,15 +2,9 @@
 
 public class WordFontSizeCalculator
 {
-    private readonly double minFontSize;
-    private readonly double maxFontSize;
-
-    public WordFontSizeCalculator(double minFontSize = 8.0, double maxFontSize = 72.0)
-    {
-        this.minFontSize = minFontSize;
-        this.maxFontSize = maxFontSize;
-    }
-
+    private const double minFontSize = 8.0;
+    private readonly double maxFontSize = 72.0;
+    
     public Dictionary<string, float> CalculateFontSizes(Dictionary<string, int> wordFrequencies)
     {
         var maxFrequency = wordFrequencies.Values.Max();
