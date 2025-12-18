@@ -5,6 +5,8 @@ namespace TagCloud.Implementations;
 
 public class DocxStopWordsTxtProvider() : TxtProviderBase<IStopWordsProvider>(".docx")
 {
-    protected override IStopWordsProvider CreateProvider(string filePath) =>
-        new DocxStopWordsProvider(filePath);
+    protected override IStopWordsProvider CreateProvider(string filePath)
+    {
+        return new DocxStopWordsProvider(filePath);
+    }
 }

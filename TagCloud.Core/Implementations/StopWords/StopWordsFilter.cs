@@ -1,5 +1,4 @@
 ﻿using TagCloud.Abstractions;
-using TagCloud.Abstractions.Generic;
 
 namespace TagCloud.Implementations;
 

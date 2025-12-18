@@ -1,7 +1,8 @@
-﻿using Autofac;
+﻿using System.Drawing;
+using Autofac;
+using TagCloud;
 using TagCloud.DI;
 using TagCloud.Models;
-using System.Drawing;
 
 public class Program
 {
@@ -22,7 +23,7 @@ public class Program
             var width = args.Length > 3 ? int.Parse(args[3]) : 1200;
             var height = args.Length > 4 ? int.Parse(args[4]) : 800;
             var fontName = args.Length > 5 ? args[5] : "Arial";
-            
+
             var builder = new ContainerBuilder();
             builder.RegisterModule(new TagCloudModule(wordsFile, stopWordsFile));
 
@@ -41,7 +42,7 @@ public class Program
 
 
             using var scope = container.BeginLifetimeScope();
-            var generator = scope.Resolve<TagCloud.TagCloudGenerator>();
+            var generator = scope.Resolve<TagCloudGenerator>();
             generator.Generate(outputFile, config);
 
             Console.WriteLine($"Файл сохранён: {outputFile}");

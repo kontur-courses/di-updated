@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using FluentAssertions;
-using NUnit.Framework;
+﻿using FluentAssertions;
 using TagCloud.Implementations;
 
 namespace TagCloud.Tests;
@@ -8,8 +6,6 @@ namespace TagCloud.Tests;
 [TestFixture]
 public class TxtStopWordsProviderTests
 {
-    private string tempPath;
-
     [SetUp]
     public void SetUp()
     {
@@ -23,6 +19,8 @@ public class TxtStopWordsProviderTests
             File.Delete(tempPath);
     }
 
+    private string tempPath;
+
     [TestCaseSource(nameof(GetTestCases))]
     public void GetStopWords_ShouldReturnExpectedWords(string[] fileLines, IEnumerable<string> expected)
     {
@@ -32,7 +30,7 @@ public class TxtStopWordsProviderTests
         var result = provider.ReadWords();
 
         result.Should().BeEquivalentTo(expected,
-            because: "TxtStopWordsProvider should lowercase words, trim whitespace, ignore empty lines, and return unique values.");
+            "TxtStopWordsProvider should lowercase words, trim whitespace, ignore empty lines, and return unique values.");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()
@@ -97,7 +95,8 @@ public class TxtStopWordsProviderTests
             .SetName("GetStopWords_ShouldHandleUTF8BOM")
             .SetDescription("BOM-prefixed lines should be trimmed correctly.");
 
-        yield return new TestCaseData(new[] { "two words", "  another sentence " }, new[] { "two words", "another sentence" })
+        yield return new TestCaseData(new[] { "two words", "  another sentence " },
+                new[] { "two words", "another sentence" })
             .SetName("GetStopWords_ShouldNotSplitInternalSpaces")
             .SetDescription("The provider should not split multi-word lines; they are treated as whole tokens.");
 

@@ -1,7 +1,6 @@
 ﻿using System.Drawing;
 using Autofac;
 using FluentAssertions;
-using NUnit.Framework;
 using TagCloud.DI;
 using TagCloud.Models;
 
@@ -10,12 +9,6 @@ namespace TagCloud.Tests;
 [TestFixture]
 public class TagCloudIntegrationTests
 {
-    private string wordsPath;
-    private string stopwordsPath;
-    private string outputPath;
-    private TagCloudVisualizationConfig cfg;
-    private string baseDir;
-
     [SetUp]
     public void SetUp()
     {
@@ -42,6 +35,12 @@ public class TagCloudIntegrationTests
         File.WriteAllText(stopwordsPath, "");
     }
 
+    private string wordsPath;
+    private string stopwordsPath;
+    private string outputPath;
+    private TagCloudVisualizationConfig cfg;
+    private string baseDir;
+
 
     private TagCloudGenerator Resolve(string words = null, string stopwords = null, bool writeFile = true)
     {
@@ -64,7 +63,7 @@ public class TagCloudIntegrationTests
         return container.Resolve<TagCloudGenerator>();
     }
 
-    
+
     [Test]
     public void Generate_ShouldReadWordsAndStopwordsFromFiles()
     {
@@ -75,7 +74,6 @@ public class TagCloudIntegrationTests
         new FileInfo(outputPath).Length.Should().BeGreaterThan(50, "image must not be empty");
     }
 
-    
 
     [TestCaseSource(nameof(GetGenerationCases))]
     public void Generate_ShouldBehaveAsExpected(string words, string stop, bool shouldSucceed)
@@ -97,7 +95,7 @@ public class TagCloudIntegrationTests
                 .WithMessage("No words to render after preprocessing/filtering.");
         }
     }
-    
+
     [TestCaseSource(nameof(GetErrorCases))]
     public void Generate_ShouldThrow_OnInvalidOutputPath(string words, string stop, string badPath)
     {
@@ -132,7 +130,7 @@ public class TagCloudIntegrationTests
             .SetName("Generate_ShouldThrow_WhenOutputPathInvalid")
             .SetDescription("invalid output file path → should throw an exception");
     }
-    
+
     public static IEnumerable<TestCaseData> GetGenerationCases()
     {
         yield return new TestCaseData(

@@ -8,11 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Autofac" Version="9.0.0" />
+        <PackageReference Include="Autofac" Version="9.0.0"/>
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\TagCloud.Core\TagCloud.Core.csproj" />
+        <ProjectReference Include="..\TagCloud.Core\TagCloud.Core.csproj"/>
     </ItemGroup>
 
 </Project>

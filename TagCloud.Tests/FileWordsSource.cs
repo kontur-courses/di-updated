@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using FluentAssertions;
-using NUnit.Framework;
+﻿using FluentAssertions;
 using TagCloud.Implementations;
 
 namespace TagCloud.Tests;
@@ -8,8 +6,6 @@ namespace TagCloud.Tests;
 [TestFixture]
 public class TxtWordsSourceTests
 {
-    private string tempPath;
-
     [SetUp]
     public void SetUp()
     {
@@ -23,6 +19,8 @@ public class TxtWordsSourceTests
             File.Delete(tempPath);
     }
 
+    private string tempPath;
+
     [TestCaseSource(nameof(GetTestCases))]
     public void ReadWords_ShouldReturnExpectedWords(string[] fileLines, IEnumerable<string> expected)
     {
@@ -32,7 +30,7 @@ public class TxtWordsSourceTests
         var result = source.ReadWords().ToArray();
 
         result.Should().BeEquivalentTo(expected,
-            because: "TxtWordsSource should trim lines and ignore empty results.");
+            "TxtWordsSource should trim lines and ignore empty results.");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()

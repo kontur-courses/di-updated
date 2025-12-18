@@ -7,13 +7,10 @@ namespace TagCloud.Implementations;
 public class CircularCloudLayouter(Point center, ISpiral spiral, ICenterShifter centerShifter, int maxAttempts = 1000)
     : CircularCloudLayouterBase(center)
 {
-
     public override Rectangle PutNextRectangle(Size size)
     {
         if (size.Width <= 0 || size.Height <= 0)
-        {
             throw new ArgumentException("Rectangle size must be greater than zero");
-        }
 
         var rectangle = FindFreeRectangle(size);
         rectangle = centerShifter.ShiftToCenter(rectangle, Center, Rectangles);
@@ -29,10 +26,7 @@ public class CircularCloudLayouter(Point center, ISpiral spiral, ICenterShifter 
             var point = spiral.GetNextPoint();
             var candidate = CreateRectangleCenteredAt(point, size);
 
-            if (!candidate.Intersects(Rectangles))
-            {
-                return candidate;
-            }
+            if (!candidate.Intersects(Rectangles)) return candidate;
         }
 
         throw new InvalidOperationException(
@@ -42,6 +36,5 @@ public class CircularCloudLayouter(Point center, ISpiral spiral, ICenterShifter 
     private static Rectangle CreateRectangleCenteredAt(Point center, Size size)
     {
         return new Rectangle(center.X - size.Width / 2, center.Y - size.Height / 2, size.Width, size.Height);
-
     }
 }

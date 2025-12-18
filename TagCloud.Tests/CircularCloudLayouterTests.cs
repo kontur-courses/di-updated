@@ -1,19 +1,15 @@
-
 using System.Drawing;
 using FakeItEasy;
 using FluentAssertions;
 using TagCloud.Abstractions;
 using TagCloud.Extensions;
 using TagCloud.Implementations;
-using TagCloud.Models;
 
 namespace TagCloud.Tests;
 
 [TestFixture]
 public class CircularCloudLayouterTests
 {
-    private CircularCloudLayouter layouter;
-
     [SetUp]
     public void SetUp()
     {
@@ -22,6 +18,8 @@ public class CircularCloudLayouterTests
         var centerShifter = new CenterShifter();
         layouter = new CircularCloudLayouter(center, spiral, centerShifter);
     }
+
+    private CircularCloudLayouter layouter;
 
     [TestCaseSource(nameof(GenerateInvalidSizes))]
     public void PutNextRectangle_ShouldThrow_WhenSizeIsInvalid(Size size)
@@ -63,20 +61,13 @@ public class CircularCloudLayouterTests
     [TestCaseSource(nameof(GenerateRectanglesCount))]
     public void PutNextRectangle_ShouldPlaceManyRectanglesWithoutIntersections(int count)
     {
-        for (var i = 0; i < count; i++)
-        {
-            layouter.PutNextRectangle(new Size(10, 10));
-        }
+        for (var i = 0; i < count; i++) layouter.PutNextRectangle(new Size(10, 10));
 
         layouter.Rectangles.Should().HaveCount(count);
 
         foreach (var r1 in layouter.Rectangles)
-        {
-            foreach (var r2 in layouter.Rectangles.Where(r2 => r1 != r2))
-            {
-                r1.IntersectsWith(r2).Should().BeFalse();
-            }
-        }
+        foreach (var r2 in layouter.Rectangles.Where(r2 => r1 != r2))
+            r1.IntersectsWith(r2).Should().BeFalse();
     }
 
     [Test]
@@ -130,7 +121,7 @@ public class CircularCloudLayouterTests
         var rect = layouterWithFake.PutNextRectangle(new Size(10, 10));
         rect.Center().Should().Be(freePoint);
     }
-        
+
     public static IEnumerable<TestCaseData> GenerateRectanglesCount()
     {
         yield return new TestCaseData(1)

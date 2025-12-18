@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using FluentAssertions;
-using NUnit.Framework;
+﻿using FluentAssertions;
 using TagCloud.Implementations;
 
 namespace TagCloud.Tests;
@@ -11,18 +9,18 @@ public class FrequencyCalculatorTests
     private readonly FrequencyCalculator calc = new();
 
     [TestCaseSource(nameof(GetTestCases))]
-    public void Calculate_ShouldReturnExpectedFrequencies(IEnumerable<string> words, 
+    public void Calculate_ShouldReturnExpectedFrequencies(IEnumerable<string> words,
         Dictionary<string, int> expected)
     {
         var frequencies = calc.Calculate(words);
 
         frequencies.Should().BeEquivalentTo(expected,
-            because: "frequency calculator should count occurrences of each word exactly");
+            "frequency calculator should count occurrences of each word exactly");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()
     {
-        yield return new TestCaseData(new[] { "a", "b", "a", "c", "b", "a" }, 
+        yield return new TestCaseData(new[] { "a", "b", "a", "c", "b", "a" },
                 new Dictionary<string, int> { ["a"] = 3, ["b"] = 2, ["c"] = 1 }
             )
             .SetName("Calculate_ShouldReturnCorrectFrequencies_ForBasicInput")
@@ -45,7 +43,7 @@ public class FrequencyCalculatorTests
         yield return new TestCaseData(new[] { "a", "b", "a" }, new Dictionary<string, int>
                 {
                     ["a"] = 2,
-                    ["b"] = 1,
+                    ["b"] = 1
                 }
             )
             .SetName("Calculate_ShouldCountNullValuesSeparately")
@@ -77,19 +75,13 @@ public class FrequencyCalculatorTests
 
     private static IEnumerable<string> GenerateLargeInput()
     {
-        for (var i = 0; i < 10000; i++)
-        {
-            yield return "word" + (i % 10);
-        }
+        for (var i = 0; i < 10000; i++) yield return "word" + i % 10;
     }
 
     private static Dictionary<string, int> GenerateLargeExpected()
     {
         var dict = new Dictionary<string, int>();
-        for (var i = 0; i < 10; i++)
-        {
-            dict["word" + i] = 1000;
-        }
+        for (var i = 0; i < 10; i++) dict["word" + i] = 1000;
         return dict;
     }
 }

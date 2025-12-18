@@ -1,5 +1,4 @@
 ﻿using FluentAssertions;
-using NUnit.Framework;
 using TagCloud.Implementations;
 
 namespace TagCloud.Tests;
@@ -14,7 +13,7 @@ public class LowercasePreprocessorTests
     {
         var result = pre.PreprocessMany(words).ToArray();
         result.Should().BeEquivalentTo(expected,
-            because: "LowercasePreprocessor should convert all words to lowercase without modifying anything else.");
+            "LowercasePreprocessor should convert all words to lowercase without modifying anything else.");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()
@@ -68,7 +67,7 @@ public class LowercasePreprocessorTests
         yield return new TestCaseData(new[] { "hello world", "TEST STRING" }, new[] { "hello world", "test string" })
             .SetName("PreprocessMany_ShouldHandleWordsWithSpacesInside")
             .SetDescription("Lowercasing should apply to each character but spacing remains unchanged.");
-        
+
         yield return new TestCaseData(new[] { "WORD1", "WORD2", "WORD3" }, new[] { "word1", "word2", "word3" })
             .SetName("PreprocessMany_ShouldLowercaseAlphanumericWords")
             .SetDescription("Alphanumeric words should lowercase their alphabetic part only.");

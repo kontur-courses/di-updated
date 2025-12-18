@@ -9,18 +9,13 @@ public class CenterShifter : ICenterShifter
     {
         var dx = Math.Sign(center.X - (rectangle.X + rectangle.Width / 2));
         var dy = Math.Sign(center.Y - (rectangle.Y + rectangle.Height / 2));
-        if (dx == 0 && dy == 0)
-        {
-            return rectangle;
-        }
+        if (dx == 0 && dy == 0) return rectangle;
 
         while (true)
         {
             var moved = new Rectangle(rectangle.X + dx, rectangle.Y + dy, rectangle.Width, rectangle.Height);
             if (others.Any(r => r.IntersectsWith(moved)) || GetDistance(moved, center) > GetDistance(rectangle, center))
-            {
                 return rectangle;
-            }
 
             rectangle = moved;
         }

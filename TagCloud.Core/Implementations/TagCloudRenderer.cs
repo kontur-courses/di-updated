@@ -1,18 +1,15 @@
-﻿using System;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
-using System.Net.Mime;
 using TagCloud.Abstractions;
 using TagCloud.Models;
 
 namespace TagCloud.Implementations;
 
-using System.Drawing;
-using System.Drawing.Text;
 public class TagCloudRenderer : ITagCloudRenderer
 {
-    public void Render(IEnumerable<(Tag tag, Rectangle rect)> placedTags, string outputPath, TagCloudVisualizationConfig config)
+    public void Render(IEnumerable<(Tag tag, Rectangle rect)> placedTags, string outputPath,
+        TagCloudVisualizationConfig config)
     {
         using var bmp = new Bitmap(config.CanvasWidth, config.CanvasHeight);
         using var g = Graphics.FromImage(bmp);
@@ -23,7 +20,8 @@ public class TagCloudRenderer : ITagCloudRenderer
         {
             var font = new Font(config.FontName, tag.FontSize, FontStyle.Bold, GraphicsUnit.Pixel);
             var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            var drawRect = new Rectangle(rect.X + config.CanvasWidth/2, rect.Y + config.CanvasHeight/2, rect.Width, rect.Height);
+            var drawRect = new Rectangle(rect.X + config.CanvasWidth / 2, rect.Y + config.CanvasHeight / 2, rect.Width,
+                rect.Height);
 
             using var fillBrush = new SolidBrush(config.ShapeFillColor);
             g.FillRectangle(fillBrush, drawRect);

@@ -4,6 +4,6 @@ namespace TagCloud.Abstractions;
 
 public interface ITagPlacer
 {
-    Rectangle PutNextRectangle(Size size);
     IReadOnlyCollection<Rectangle> Rectangles { get; }
+    Rectangle PutNextRectangle(Size size);
 }

@@ -16,7 +16,7 @@ public class DragonPainter(DragonSettings settings, IImageSettingsProvider image
 
         var backgroundColor = new Color(0, 0, 0);
         var foregroundColor = new Color(255, 255, 0);
-        
+
         var figures = new List<Figure>();
         figures.Add(new Rectangle(imageSettings.Width, imageSettings.Height, new Point(0, 0), backgroundColor));
         var r = new Random();

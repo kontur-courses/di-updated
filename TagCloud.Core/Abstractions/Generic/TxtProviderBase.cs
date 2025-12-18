@@ -9,10 +9,15 @@ public abstract class TxtProviderBase<T> : IWordsProvider<T>
         this.extension = extension.StartsWith(".") ? extension : "." + extension;
     }
 
-    public bool CanHandle(string filePath) =>
-        Path.GetExtension(filePath).Equals(extension, StringComparison.OrdinalIgnoreCase);
+    public bool CanHandle(string filePath)
+    {
+        return Path.GetExtension(filePath).Equals(extension, StringComparison.OrdinalIgnoreCase);
+    }
 
-    public T Create(string filePath) => CreateProvider(filePath);
+    public T Create(string filePath)
+    {
+        return CreateProvider(filePath);
+    }
 
     protected abstract T CreateProvider(string filePath);
 }

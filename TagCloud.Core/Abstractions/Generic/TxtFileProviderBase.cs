@@ -1,6 +1,6 @@
 ﻿namespace TagCloud.Abstractions.Generic;
 
-public abstract class TxtFileProviderBase<T>(string filePath)
+public abstract class TxtFileProviderBase(string filePath)
 {
     private readonly string FilePath = filePath;
 

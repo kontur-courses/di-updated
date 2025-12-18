@@ -3,10 +3,11 @@ using TagCloud.Abstractions.Generic;
 
 namespace TagCloud.Implementations;
 
-using System.IO;
-public class TxtStopWordsProvider(string filePath) 
-    : TxtFileProviderBase<IStopWordsProvider>(filePath), IStopWordsProvider
+public class TxtStopWordsProvider(string filePath)
+    : TxtFileProviderBase(filePath), IStopWordsProvider
 {
-    public IEnumerable<string> ReadWords() => ReadLines().ToHashSet();
-    
+    public IEnumerable<string> ReadWords()
+    {
+        return ReadLines().ToHashSet();
+    }
 }

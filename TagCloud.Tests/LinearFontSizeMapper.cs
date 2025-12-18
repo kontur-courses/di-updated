@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using FluentAssertions;
-using NUnit.Framework;
+﻿using FluentAssertions;
 using TagCloud.Implementations;
 
 namespace TagCloud.Tests;
@@ -11,14 +9,14 @@ public class LinearFontSizeMapperTests
     private readonly LinearFontSizeMapper mapper = new();
 
     [TestCaseSource(nameof(GetTestCases))]
-    public void Map_ShouldReturnExpectedFontSize(int frequency, int minFont, int maxFont, int minFreq, int maxFreq, 
+    public void Map_ShouldReturnExpectedFontSize(int frequency, int minFont, int maxFont, int minFreq, int maxFreq,
         int expected)
     {
         var result = mapper.Map(frequency, minFont, maxFont, minFreq, maxFreq);
 
         result.Should().Be(expected,
-            because: $"Expected correct linear interpolation for frequency={frequency} " +
-                     $"given freqRange=[{minFreq}, {maxFreq}] and fontRange=[{minFont}, {maxFont}].");
+            $"Expected correct linear interpolation for frequency={frequency} " +
+            $"given freqRange=[{minFreq}, {maxFreq}] and fontRange=[{minFont}, {maxFont}].");
     }
 
     private static IEnumerable<TestCaseData> GetTestCases()
