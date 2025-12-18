@@ -2,5 +2,5 @@
 
 public interface IWordFilter
 {
-    public Dictionary<string, int> Filter(Dictionary<string, int> rawCounts, int totalWords);
+    public Dictionary<string, int> Filter(Dictionary<string, int> rawCounts, int totalWords, HashSet<string> blackSet);
 }

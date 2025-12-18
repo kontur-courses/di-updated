@@ -12,4 +12,5 @@ public class TagCloudOptions
     public Color BackgroundColor { get; init; }
     public string FontName { get; init; }
     public string PointGenerator { get; init; }
+    public string BlacklistFile { get; init; }
 }

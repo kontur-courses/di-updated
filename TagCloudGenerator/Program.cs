@@ -15,6 +15,7 @@ public static class Program
         var generatorName = "spiral";
         if(args.Length > 7)
             generatorName = args[7];
+        var blacklistFile = args.Length > 8 ? args[8] : null;
 
         var runner = new Composition().Root;
 
@@ -28,6 +29,7 @@ public static class Program
             TextColor = textColor.IsKnownColor ? textColor : Color.Black,
             BackgroundColor = backgroundColor.IsKnownColor ? backgroundColor : Color.White,
             PointGenerator = generatorName,
+            BlacklistFile = blacklistFile,
         };
 
         runner.Run(options);

@@ -4,7 +4,7 @@ public class FileWordCounter
 {
     public Dictionary<string, int> CountWords(string filePath, out int totalWords)
     {
-        var rawCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var rawCounts = new Dictionary<string, int>();
         totalWords = 0;
 
         foreach (var line in File.ReadLines(filePath))
@@ -29,7 +29,7 @@ public class FileWordCounter
         if (string.IsNullOrWhiteSpace(raw))
             return string.Empty;
 
-        var trimmed = raw.Trim().ToLowerInvariant();
+        var trimmed = raw.Trim().ToLower();
 
         foreach (var ch in trimmed)
         {

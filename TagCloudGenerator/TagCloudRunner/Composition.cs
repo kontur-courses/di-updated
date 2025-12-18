@@ -11,6 +11,7 @@ public partial class Composition
         .Bind<IWordFilter>().To<BoringWordFilter>()
         .Bind<FileWordCounter>().To<FileWordCounter>()
         .Bind<WordFontSizeCalculator>().To<WordFontSizeCalculator>()
+        .Bind<IAppPaths>().To<DefaultAppPaths>()
         .Bind<IFileConverter>().To<FileConverter>()
         .Bind<IVisualizer>().To<Visualizer>()
         .Bind<IVisualizerFactory>().To<VisualizerFactory>()

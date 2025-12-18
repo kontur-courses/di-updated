@@ -4,7 +4,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudGenerator", "TagCloudGenerator\TagCloudGenerator.csproj", "{F7A4D634-80CC-4B55-84FD-EF7AC2ECB850}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudGenerator.Tests", "TagCloudGenerator.FileConverter.Tests\TagCloudGenerator.Tests.csproj", "{46104ED1-8872-4FCE-81F7-DEA22F76C100}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudGenerator.Tests", "TagCloudGenerator.Tests\TagCloudGenerator.Tests.csproj", "{46104ED1-8872-4FCE-81F7-DEA22F76C100}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

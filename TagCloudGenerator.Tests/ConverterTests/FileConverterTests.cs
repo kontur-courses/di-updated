@@ -27,7 +27,7 @@ public class FileConverterTests
         var filter = new BoringWordFilter();
         var calculator = new WordFontSizeCalculator();
 
-        var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator);
+        var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator, new DefaultAppPaths());
         var result = converter.Convert(path);
             
         result.Should().ContainKey("hello");
@@ -49,7 +49,7 @@ public class FileConverterTests
         var emptyFilter = new BoringWordFilter();
         var calculator = new WordFontSizeCalculator();
 
-        var converter = new TagsCloudVisualization.FileConverter(counter, emptyFilter, calculator);
+        var converter = new TagsCloudVisualization.FileConverter(counter, emptyFilter, calculator, new DefaultAppPaths());
 
         FluentActions.Invoking(() => converter.Convert(path))
             .Should().Throw<InvalidOperationException>();
@@ -64,9 +64,25 @@ public class FileConverterTests
         var filter = new BoringWordFilter();
         var calculator = new WordFontSizeCalculator();
 
-        var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator);
+        var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator, new DefaultAppPaths());
 
         FluentActions.Invoking(() => converter.Convert("nonexistent_file_12345.tmp"))
             .Should().Throw<FileNotFoundException>();
+    }
+    [Test]
+    public void Conver()
+    {
+        var lines = new[] { "Hello", "hello", "World", "world", "content" };
+        var blackList = new[] { "hello" };
+        var blackPath = CreateTempFile(blackList);
+        var path = CreateTempFile(lines);
+        var counter = new FileWordCounter();
+        var filter = new BoringWordFilter();
+        var calculator = new WordFontSizeCalculator();
+
+        var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator, new DefaultAppPaths());
+        var result =  converter.Convert(path,blackPath);
+        result.Should().NotContainKey("hello");
+        File.Delete(path);
     }
 }

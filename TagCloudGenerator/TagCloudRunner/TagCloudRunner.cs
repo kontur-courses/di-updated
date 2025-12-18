@@ -15,7 +15,7 @@ public class TagCloudRunner : ITagCloudRunner
 
     public void Run(TagCloudOptions options)
     {
-        var words = converter.Convert(options.InputFile);
+        var words = converter.Convert(options.InputFile, options.BlacklistFile);
 
         var generator = generatorFactory.Create(options.PointGenerator);
         var layouter = new CircularCloudLayouter(generator);

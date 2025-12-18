@@ -8,7 +8,7 @@ public class WordFontSizeCalculator
     public Dictionary<string, float> CalculateFontSizes(Dictionary<string, int> wordFrequencies)
     {
         var maxFrequency = wordFrequencies.Values.Max();
-        var result = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        var result = new Dictionary<string, float>();
 
         foreach (var (word, frequency) in wordFrequencies)
         {

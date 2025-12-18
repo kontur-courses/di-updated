@@ -6,13 +6,13 @@ public class BoringWordFilter : IWordFilter
     private const int minContentWordLength = 4;
     private const int minWordsCount = 2;
 
-    public Dictionary<string, int> Filter(Dictionary<string, int> rawCounts, int totalWords)
+    public Dictionary<string, int> Filter(Dictionary<string, int> rawCounts, int totalWords, HashSet<string>? blackSet)
     {
-        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-
+        var result = new Dictionary<string, int>();
+        blackSet ??= [];
         foreach (var (word, count) in rawCounts)
         {
-            if (IsBoring(word, count, totalWords))
+            if (IsBoring(word, count, totalWords) || blackSet.Contains(word))
                 continue;
 
             result[word] = count;
