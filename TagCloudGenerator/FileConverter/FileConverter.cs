@@ -1,6 +1,6 @@
 ﻿namespace TagsCloudVisualization;
 
-public class FileConverter
+public class FileConverter : IFileConverter
 {
     private readonly FileWordCounter counter;
     private readonly IWordFilter filter;

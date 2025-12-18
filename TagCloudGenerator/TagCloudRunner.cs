@@ -1,14 +1,16 @@
 namespace TagsCloudVisualization;
 
-public class TagCloudRunner
+public class TagCloudRunner : ITagCloudRunner
 {
-    private readonly FileConverter converter;
+    private readonly IFileConverter converter;
     private readonly IPointGeneratorFactory generatorFactory;
+    private readonly IVisualizerFactory visualizerFactory;
 
-    public TagCloudRunner(FileConverter converter, IPointGeneratorFactory generatorFactory)
+    public TagCloudRunner(IFileConverter converter, IPointGeneratorFactory generatorFactory, IVisualizerFactory visualizerFactory)
     {
         this.converter = converter;
         this.generatorFactory = generatorFactory;
+        this.visualizerFactory = visualizerFactory;
     }
 
     public void Run(TagCloudOptions options)
@@ -17,8 +19,9 @@ public class TagCloudRunner
 
         var generator = generatorFactory.Create(options.PointGenerator);
         var layouter = new CircularCloudLayouter(generator);
-        var visualizer = new Visualizer(layouter);
+        var visualizer = visualizerFactory.Create(layouter);
 
-        visualizer.DrawCloud(words, options.OutputFile, options.ImageWidth, options.ImageHeight, options.TextColor, options.BackgroundColor, options.FontName);
+        var image = visualizer.DrawCloud(words, options.ImageWidth, options.ImageHeight, options.TextColor, options.BackgroundColor, options.FontName);
+        image.Save(options.OutputFile, System.Drawing.Imaging.ImageFormat.Png);
     }
 }

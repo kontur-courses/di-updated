@@ -3,11 +3,10 @@ using System.Drawing.Imaging;
 
 namespace TagsCloudVisualization;
 
-public class Visualizer(ICloudLayouter layouter)
+public class Visualizer(ICloudLayouter layouter) : IVisualizer
 {
-    public void DrawCloud(
+    public Bitmap DrawCloud(
         Dictionary<string, float> words,
-        string outputPath,
         int imageWidth,
         int imageHeight,
         Color textColor,
@@ -30,7 +29,7 @@ public class Visualizer(ICloudLayouter layouter)
             graphics.DrawString(word, currentFont, textBrush, rectangle.Location);
         }
 
-        bitmap.Save(outputPath, ImageFormat.Png);
+        return bitmap;
     }
 
     private Size MeasureWord(string word, Graphics g, Font font)

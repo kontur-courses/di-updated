@@ -11,7 +11,9 @@ public partial class Composition
         .Bind<IWordFilter>().To<BoringWordFilter>()
         .Bind<FileWordCounter>().To<FileWordCounter>()
         .Bind<WordFontSizeCalculator>().To<WordFontSizeCalculator>()
-        .Bind<FileConverter>().To<FileConverter>()
-        .Bind<Visualizer>().To<Visualizer>()
-        .Root<TagCloudRunner>("Root");
+        .Bind<IFileConverter>().To<FileConverter>()
+        .Bind<IVisualizer>().To<Visualizer>()
+        .Bind<IVisualizerFactory>().To<VisualizerFactory>()
+        .Bind<ITagCloudRunner>().To<TagCloudRunner>()
+        .Root<ITagCloudRunner>("Root");
 }
