@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-namespace TagsCloudVisualization;
+﻿namespace TagsCloudVisualization;
 
 public class FileConverter : IFileConverter
 {

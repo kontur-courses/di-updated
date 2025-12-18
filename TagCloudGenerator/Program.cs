@@ -1,37 +1,60 @@
 using System.Drawing;
+using CommandLine;
 using TagsCloudVisualization;
 
 public static class Program
 {
     public static void Main(string[] args)
     {
-        var input = args[0];
-        var output = args[1];
-        var width = int.Parse(args[2]);
-        var height = int.Parse(args[3]);
-        var font = args[4];
-        var textColor = Color.FromName(args[5]);
-        var backgroundColor = Color.FromName(args[6]);
-        var generatorName = "spiral";
-        if(args.Length > 7)
-            generatorName = args[7];
-        var blacklistFile = args.Length > 8 ? args[8] : null;
+        Parser.Default
+            .ParseArguments<TagCloudCliOptions>(args)
+            .MapResult(
+                RunWithOptions,
+                _ => 1);
+    }
 
-        var runner = new Composition().Root;
+    private static int RunWithOptions(TagCloudCliOptions cli)
+    {
+        var textColor = Color.FromName(cli.TextColorName);
+        var backgroundColor = Color.FromName(cli.BackgroundColorName);
 
-        var options = new TagCloudOptions
+            var options = new TagCloudOptions
         {
-            InputFile = input,
-            OutputFile = output,
-            ImageWidth = width,
-            ImageHeight = height,
-            FontName = font,
+            InputFile = cli.InputFile,
+            OutputFile = cli.OutputFile,
+            ImageWidth = cli.ImageWidth,
+            ImageHeight = cli.ImageHeight,
+            FontName = cli.FontName,
             TextColor = textColor.IsKnownColor ? textColor : Color.Black,
             BackgroundColor = backgroundColor.IsKnownColor ? backgroundColor : Color.White,
-            PointGenerator = generatorName,
-            BlacklistFile = blacklistFile,
+            PointGenerator = AskForPointGenerator(),
+            BlacklistFile = cli.BlacklistFile
         };
 
+        var runner = new Composition().Root;
         runner.Run(options);
+
+        return 0;
+    }
+
+    private static int AskForPointGenerator()
+    {
+        var options = new[] { "spiral", "square" };
+        while (true)
+        {
+            Console.WriteLine("Select point generator:");
+            for (var i = 0; i < options.Length; i++)
+                Console.WriteLine($"  {i + 1}. {options[i]}");
+
+            Console.Write("Enter number (default 1): ");
+            var input = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(input))
+                return 1;
+
+            if (int.TryParse(input.Trim(), out var idx) && idx >= 1 && idx <= options.Length)
+                return idx;
+
+            Console.WriteLine("Invalid choice. Enter the digit corresponding to the generator.");
+        }
     }
 }

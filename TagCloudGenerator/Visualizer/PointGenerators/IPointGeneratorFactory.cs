@@ -2,5 +2,5 @@ namespace TagsCloudVisualization;
 
 public interface IPointGeneratorFactory
 {
-    IPointGenerator Create(string name);
+    IPointGenerator Create(int generatorNumber);
 }

@@ -69,8 +69,9 @@ public class FileConverterTests
         FluentActions.Invoking(() => converter.Convert("nonexistent_file_12345.tmp"))
             .Should().Throw<FileNotFoundException>();
     }
+    
     [Test]
-    public void Conver()
+    public void Convert_NotContain_WordsFromBlackList()
     {
         var lines = new[] { "Hello", "hello", "World", "world", "content" };
         var blackList = new[] { "hello" };
@@ -83,6 +84,7 @@ public class FileConverterTests
         var converter = new TagsCloudVisualization.FileConverter(counter, filter, calculator, new DefaultAppPaths());
         var result =  converter.Convert(path,blackPath);
         result.Should().NotContainKey("hello");
+        result.Should().NotContainKey("Hello");
         File.Delete(path);
     }
 }

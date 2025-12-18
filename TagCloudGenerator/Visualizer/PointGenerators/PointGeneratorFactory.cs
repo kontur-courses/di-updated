@@ -2,26 +2,19 @@ namespace TagsCloudVisualization;
 
 public class PointGeneratorFactory : IPointGeneratorFactory
 {
-    private readonly IReadOnlyDictionary<string, IPointGenerator> generators;
-    private readonly IPointGenerator defaultGenerator;
+    private readonly IReadOnlyDictionary<int, IPointGenerator> generators;
 
-    public PointGeneratorFactory(SpiralPointGenerator spiral, SquarePointGenerator square)
+    public PointGeneratorFactory()
     {
-        defaultGenerator = spiral;
-        generators = new Dictionary<string, IPointGenerator>(StringComparer.OrdinalIgnoreCase)
+        generators = new Dictionary<int, IPointGenerator>()
         {
-            [NormalizeKey(spiral.GetType().Name)] = spiral,
-            [NormalizeKey(square.GetType().Name)] = square,
+            [1] = new SpiralPointGenerator(),
+            [2] = new SquarePointGenerator(),
         };
     }
 
-    public IPointGenerator Create(string name)
+    public IPointGenerator Create(int generatorNumber)
     {
-        var key = NormalizeKey(name);
-        generators.TryGetValue(key, out var generator);
-        return generator ?? defaultGenerator;
+        return generators[generatorNumber];
     }
-
-    private static string NormalizeKey(string? name)
-        => (name ?? string.Empty).Trim().ToLowerInvariant().Replace("pointgenerator", "");
 }
