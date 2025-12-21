@@ -83,4 +83,24 @@ public class FileWordCounterTests
 
         File.Delete(path);
     }
+    
+    [Test]
+    public void CountWords_CountWordsWithSpecialSymbols()
+    {
+        var lines = new[] { "can't", "co-owner",  "isn't" };
+        var path = CreateTempFile(lines);
+
+        var counter = new FileWordCounter();
+        var counts = counter.CountWords(path, out var total);
+
+        total.Should().Be(3);
+        counts.Should().ContainKey("can't");
+        counts["can't"].Should().Be(1);
+        counts.Should().ContainKey("co-owner");
+        counts["co-owner"].Should().Be(1);
+        counts.Should().ContainKey("isn't");
+        counts["isn't"].Should().Be(1);
+
+        File.Delete(path);
+    }
 }

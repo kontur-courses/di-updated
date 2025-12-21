@@ -9,6 +9,5 @@ public class DefaultAppPaths : IAppPaths
         var fileName = "default_blacklist.txt";
         DefaultBlacklistPath = Path.Combine(AppContext.BaseDirectory, fileName);
     }
-
 }
 

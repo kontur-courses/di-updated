@@ -1,4 +1,6 @@
-﻿namespace TagsCloudVisualization;
+﻿using System.Text.RegularExpressions;
+
+namespace TagsCloudVisualization;
 
 public class FileWordCounter
 {
@@ -30,13 +32,7 @@ public class FileWordCounter
             return string.Empty;
 
         var trimmed = raw.Trim().ToLower();
-
-        foreach (var ch in trimmed)
-        {
-            if (!char.IsLetter(ch))
-                return string.Empty;
-        }
-
-        return trimmed;
+        
+        return Regex.IsMatch(trimmed, @"^[\p{L}'-]+$") ? trimmed : string.Empty;;
     }
 }

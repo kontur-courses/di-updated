@@ -5,8 +5,7 @@ namespace TagsCloudVisualization;
 public class CircularCloudLayouter(IPointGenerator pointGenerator) : ICloudLayouter
 {
     private readonly List<Rectangle> rectangles = [];
-
-
+    
     public Rectangle PutNextRectangle(Size rectangleSize, Point center)
     {
         while (true)
