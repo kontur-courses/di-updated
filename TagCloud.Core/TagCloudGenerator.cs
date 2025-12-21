@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using Autofac.Features.AttributeFilters;
 using TagCloud.Abstractions;
 using TagCloud.Abstractions.WordsSource;
 using TagCloud.Models;
@@ -6,7 +7,7 @@ using TagCloud.Models;
 namespace TagCloud;
 
 public class TagCloudGenerator(
-    IWordsSource wordsSource,
+    [KeyFilter("words")] IWordsSource wordsSource,
     IWordPreprocessor preprocessor,
     IWordFilter filter,
     IFrequencyCalculator freqCalc,

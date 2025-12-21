@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using Autofac;
+using Autofac.Features.AttributeFilters;
 using TagCloud.Abstractions;
 using TagCloud.Abstractions.Generic;
 using TagCloud.Abstractions.WordsSource;
@@ -14,15 +15,46 @@ public class TagCloudModule(string wordsFile, string stopWordsFile) : Module
     {
         var center = new Point(0, 0);
 
-        builder.Register(ctx => new ArchimedeanSpiral(center)).As<ISpiral>();
-        builder.RegisterType<CenterShifter>().As<ICenterShifter>();
+        builder.Register(_ => new ArchimedeanSpiral(center))
+            .As<ISpiral>()
+            .SingleInstance();
+
+        builder.RegisterType<CenterShifter>()
+            .As<ICenterShifter>()
+            .SingleInstance();
+
+        builder.Register(ctx =>
+        {
+            var spiral = ctx.Resolve<ISpiral>();
+            var shifter = ctx.Resolve<ICenterShifter>();
+            return new CircularCloudLayouter(center, spiral, shifter);
+        })
+        .As<CircularCloudLayouterBase>()
+        .SingleInstance();
+
         builder.Register(ctx =>
             {
-                var spiral = ctx.Resolve<ISpiral>();
-                var shifter = ctx.Resolve<ICenterShifter>();
-                return new CircularCloudLayouter(center, spiral, shifter);
+                var factory = ctx.Resolve<ISourceFactory<IWordsSource>>();
+                return factory.Create(wordsFile);
             })
-            .As<CircularCloudLayouterBase>();
+            .Keyed<IWordsSource>("words")
+            .SingleInstance(); 
+
+        builder.Register(ctx =>
+            {
+                var factory = ctx.Resolve<ISourceFactory<IWordsSource>>();
+                return factory.Create(stopWordsFile);
+            })
+            .Keyed<IWordsSource>("stopWords")
+            .SingleInstance();
+        
+        builder.Register<Func<ITagPlacer>>(ctx =>
+            {
+                var c = ctx.Resolve<IComponentContext>();
+                return () => c.Resolve<ITagPlacer>();
+            })
+            .As<Func<ITagPlacer>>()
+            .InstancePerDependency();
 
         builder.RegisterAssemblyTypes(typeof(TxtWordsSourceProvider).Assembly)
             .AssignableTo<IWordsProvider<IWordsSource>>()
@@ -33,40 +65,33 @@ public class TagCloudModule(string wordsFile, string stopWordsFile) : Module
             .As<ISourceFactory<IWordsSource>>()
             .SingleInstance();
 
-        builder.Register(ctx =>
-            {
-                var factory = ctx.Resolve<ISourceFactory<IWordsSource>>();
-                return factory.Create(wordsFile);
-            })
-            .As<IWordsSource>()
+        builder.RegisterType<LowercasePreprocessor>()
+            .As<IWordPreprocessor>()
             .SingleInstance();
 
-        builder.RegisterAssemblyTypes(typeof(TxtStopWordsTxtProvider).Assembly)
-            .AssignableTo<IWordsProvider<IStopWordsProvider>>()
-            .As<IWordsProvider<IStopWordsProvider>>()
+        builder.RegisterType<StopWordsFilter>()
+            .As<IWordFilter>()
+            .WithAttributeFiltering() 
+            .InstancePerDependency();
+
+        builder.RegisterType<FrequencyCalculator>()
+            .As<IFrequencyCalculator>()
             .SingleInstance();
 
-        builder.RegisterType<SourceFactory<IStopWordsProvider>>()
-            .As<ISourceFactory<IStopWordsProvider>>()
+        builder.RegisterType<LinearFontSizeMapper>()
+            .As<IFontSizeMapper>()
             .SingleInstance();
 
-        builder.Register(ctx =>
-            {
-                var factory = ctx.Resolve<ISourceFactory<IStopWordsProvider>>();
-                return factory.Create(stopWordsFile);
-            })
-            .As<IStopWordsProvider>()
+        builder.RegisterType<TagCloudRenderer>()
+            .As<ITagCloudRenderer>()
             .SingleInstance();
 
-        builder.RegisterType<StopWordsFilter>().As<IWordFilter>().SingleInstance();
+        builder.RegisterType<CircularTagPlacer>()
+            .As<ITagPlacer>()
+            .InstancePerDependency();
 
-        builder.RegisterType<LowercasePreprocessor>().As<IWordPreprocessor>().SingleInstance();
-
-        builder.RegisterType<FrequencyCalculator>().As<IFrequencyCalculator>().SingleInstance();
-        builder.RegisterType<LinearFontSizeMapper>().As<IFontSizeMapper>().SingleInstance();
-        builder.RegisterType<TagCloudRenderer>().As<ITagCloudRenderer>();
-        builder.RegisterType<CircularTagPlacer>().As<ITagPlacer>();
-
-        builder.RegisterType<TagCloudGenerator>();
+        builder.RegisterType<TagCloudGenerator>()
+            .WithAttributeFiltering()
+            .InstancePerDependency();
     }
 }

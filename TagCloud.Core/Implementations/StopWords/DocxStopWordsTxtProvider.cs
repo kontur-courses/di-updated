@@ -1,11 +1,11 @@
-﻿using TagCloud.Abstractions;
-using TagCloud.Abstractions.Generic;
+﻿using TagCloud.Abstractions.Generic;
+using TagCloud.Abstractions.WordsSource;
 
 namespace TagCloud.Implementations;
 
-public class DocxStopWordsTxtProvider() : TxtProviderBase<IStopWordsProvider>(".docx")
+public class DocxStopWordsTxtProvider() : TxtProviderBase<IWordsSource>(".docx")
 {
-    protected override IStopWordsProvider CreateProvider(string filePath)
+    protected override IWordsSource CreateProvider(string filePath)
     {
         return new DocxStopWordsProvider(filePath);
     }

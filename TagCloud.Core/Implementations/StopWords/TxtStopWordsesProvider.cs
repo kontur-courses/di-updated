@@ -1,10 +1,10 @@
-﻿using TagCloud.Abstractions;
-using TagCloud.Abstractions.Generic;
+﻿using TagCloud.Abstractions.Generic;
+using TagCloud.Abstractions.WordsSource;
 
 namespace TagCloud.Implementations;
 
 public class TxtStopWordsProvider(string filePath)
-    : TxtFileProviderBase(filePath), IStopWordsProvider
+    : TxtFileProviderBase(filePath), IWordsSource
 {
     public IEnumerable<string> ReadWords()
     {

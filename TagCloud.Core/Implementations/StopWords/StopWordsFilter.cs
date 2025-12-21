@@ -1,8 +1,10 @@
-﻿using TagCloud.Abstractions;
+﻿using Autofac.Features.AttributeFilters;
+using TagCloud.Abstractions;
+using TagCloud.Abstractions.WordsSource;
 
 namespace TagCloud.Implementations;
 
-public class StopWordsFilter(IStopWordsProvider provider) : IWordFilter
+public class StopWordsFilter([KeyFilter("stopWords")] IWordsSource provider) : IWordFilter
 {
     private readonly IEnumerable<string> stopWords = provider.ReadWords();
 
