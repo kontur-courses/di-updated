@@ -3,4 +3,4 @@
 public abstract record Figure
 {
     public abstract string Type { get; }
-};
+}

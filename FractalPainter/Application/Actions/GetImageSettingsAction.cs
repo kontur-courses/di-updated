@@ -10,13 +10,8 @@ public class GetImageSettingsAction : IApiAction, INeed<IImageSettingsProvider>
 {
     private IImageSettingsProvider? imageSettingsProvider;
 
-    public void SetDependency(IImageSettingsProvider dependency)
-    {
-        imageSettingsProvider = dependency;
-    }
-
     public string Endpoint => "/settings";
-        
+
     public string HttpMethod => "GET";
 
     public int Perform(Stream inputStream, Stream outputStream)
@@ -24,5 +19,10 @@ public class GetImageSettingsAction : IApiAction, INeed<IImageSettingsProvider>
         var settings = imageSettingsProvider?.ImageSettings;
         JsonSerializer.Serialize(outputStream, settings);
         return (int)HttpStatusCode.OK;
+    }
+
+    public void SetDependency(IImageSettingsProvider dependency)
+    {
+        imageSettingsProvider = dependency;
     }
 }

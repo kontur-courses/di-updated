@@ -45,7 +45,7 @@ internal sealed class App
         while (true)
         {
             var context = await httpListener.GetContextAsync();
-            
+
             // Обработка запроса
             try
             {

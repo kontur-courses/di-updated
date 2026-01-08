@@ -12,12 +12,8 @@ public class DragonFractalAction : IApiAction, INeed<IImageSettingsProvider>
 {
     private readonly JsonSerializerOptions jsonSerializerOptions =
         new() { Converters = { new FigureJsonConverter() } };
+
     private IImageSettingsProvider imageSettingsProvider = null!;
-    
-    public void SetDependency(IImageSettingsProvider dependency)
-    {
-        imageSettingsProvider = dependency;
-    }
 
     public string Endpoint => "/dragonFractal";
 
@@ -34,8 +30,13 @@ public class DragonFractalAction : IApiAction, INeed<IImageSettingsProvider>
 
         var painter = sp.GetRequiredService<DragonPainter>();
         var figures = painter.Paint();
-        JsonSerializer.Serialize(outputStream, figures, options: jsonSerializerOptions);
+        JsonSerializer.Serialize(outputStream, figures, jsonSerializerOptions);
 
         return (int)HttpStatusCode.OK;
+    }
+
+    public void SetDependency(IImageSettingsProvider dependency)
+    {
+        imageSettingsProvider = dependency;
     }
 }

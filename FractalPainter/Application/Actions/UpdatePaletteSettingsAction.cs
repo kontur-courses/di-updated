@@ -10,11 +10,6 @@ public class UpdatePaletteSettingsAction : IApiAction, INeed<Palette>
 {
     private Palette palette = null!;
 
-    public void SetDependency(Palette dependency)
-    {
-        palette = dependency;
-    }
-
     public string Endpoint => "/palette";
 
     public string HttpMethod => "PUT";
@@ -28,5 +23,10 @@ public class UpdatePaletteSettingsAction : IApiAction, INeed<Palette>
         JsonSerializer.Serialize(outputStream, palette);
 
         return (int)HttpStatusCode.OK;
+    }
+
+    public void SetDependency(Palette dependency)
+    {
+        palette = dependency;
     }
 }

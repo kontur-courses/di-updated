@@ -12,18 +12,9 @@ public class KochFractalAction : IApiAction, INeed<Palette>, INeed<IImageSetting
 {
     private readonly JsonSerializerOptions jsonSerializerOptions =
         new() { Converters = { new FigureJsonConverter() } };
-    private Palette palette = null!;
-    private IImageSettingsProvider imageSettingsProvider = null!;
 
-    public void SetDependency(Palette dependency)
-    {
-        palette = dependency;
-    }
-    
-    public void SetDependency(IImageSettingsProvider dependency)
-    {
-        imageSettingsProvider = dependency;
-    }
+    private IImageSettingsProvider imageSettingsProvider = null!;
+    private Palette palette = null!;
 
     public string Endpoint => "/kochFractal";
 
@@ -39,7 +30,17 @@ public class KochFractalAction : IApiAction, INeed<Palette>, INeed<IImageSetting
 
         var painter = sp.GetRequiredService<KochPainter>();
         var figures = painter.Paint();
-        JsonSerializer.Serialize(outputStream, figures, options: jsonSerializerOptions);
+        JsonSerializer.Serialize(outputStream, figures, jsonSerializerOptions);
         return (int)HttpStatusCode.OK;
+    }
+
+    public void SetDependency(IImageSettingsProvider dependency)
+    {
+        imageSettingsProvider = dependency;
+    }
+
+    public void SetDependency(Palette dependency)
+    {
+        palette = dependency;
     }
 }

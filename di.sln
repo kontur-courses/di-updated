@@ -2,6 +2,12 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csproj", "{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Core", "TagCloud.Core\TagCloud.Core.csproj", "{86CDEC15-6E0D-4176-902D-C667EB1D29CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Tests", "TagCloud.Tests\TagCloud.Tests.csproj", "{FFC863F3-8C96-4280-B5F8-9EE3CB2B5CDF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Client", "TagCloud.Client\TagCloud.Client.csproj", "{46F89A0D-9AA8-48E5-98BC-A366CB926245}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +18,17 @@ Global
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86CDEC15-6E0D-4176-902D-C667EB1D29CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86CDEC15-6E0D-4176-902D-C667EB1D29CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86CDEC15-6E0D-4176-902D-C667EB1D29CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86CDEC15-6E0D-4176-902D-C667EB1D29CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFC863F3-8C96-4280-B5F8-9EE3CB2B5CDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFC863F3-8C96-4280-B5F8-9EE3CB2B5CDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFC863F3-8C96-4280-B5F8-9EE3CB2B5CDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFC863F3-8C96-4280-B5F8-9EE3CB2B5CDF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46F89A0D-9AA8-48E5-98BC-A366CB926245}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46F89A0D-9AA8-48E5-98BC-A366CB926245}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46F89A0D-9AA8-48E5-98BC-A366CB926245}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46F89A0D-9AA8-48E5-98BC-A366CB926245}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

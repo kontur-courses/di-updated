@@ -10,11 +10,6 @@ public class UpdateImageSettingsAction : IApiAction, INeed<IImageSettingsProvide
 {
     private IImageSettingsProvider imageSettingsProvider = null!;
 
-    public void SetDependency(IImageSettingsProvider dependency)
-    {
-        imageSettingsProvider = dependency;
-    }
-
     public string Endpoint => "/settings";
     public string HttpMethod => "PUT";
 
@@ -27,5 +22,10 @@ public class UpdateImageSettingsAction : IApiAction, INeed<IImageSettingsProvide
         JsonSerializer.Serialize(outputStream, settings);
 
         return (int)HttpStatusCode.OK;
+    }
+
+    public void SetDependency(IImageSettingsProvider dependency)
+    {
+        imageSettingsProvider = dependency;
     }
 }
