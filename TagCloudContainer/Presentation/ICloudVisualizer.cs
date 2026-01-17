@@ -4,5 +4,5 @@ namespace TagCloudContainer;
 
 public interface ICloudVisualizer
 {
-    public void Render(List<Rectangle> rectangles, object tags, TagCloudSettings settings); 
+    public void Render(IEnumerable<Tag> tags, TagCloudSettings settings);
 }

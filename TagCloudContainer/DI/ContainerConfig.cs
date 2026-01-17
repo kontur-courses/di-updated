@@ -1,3 +1,4 @@
+using System.Drawing;
 using Autofac;
 using Autofac.Core;
 
@@ -26,16 +27,57 @@ public class ContainerConfig
                     (pi, ctx) => ctx.ResolveKeyed<IEnumerable<IWordProcessor>>("baseProcessor").ToArray()
                 )
             );
+        
+        builder.Register(c =>
+            {
+                var settings = c.Resolve<TagCloudSettings>();
+
+                return new GridLayouterConfiguration
+                {
+                    CellWidth = 120,
+                    CellHeight = 60,
+                    Start = new Point(
+                        settings.ImageWidth / 2,
+                        settings.ImageHeight / 2
+                    )
+                };
+            })
+            .AsSelf()
+            .SingleInstance();
             
         builder.RegisterType<WordFrequencyAnalyzer>().As<IWordFrequencyAnalyzer>();
+        
+        builder.RegisterType<GridCloudLayouter>()
+            .As<ICloudLayouter>();
 
-        builder.Register(c => new CircularCloudLayouterAdapter(settings.Center)).As<ICloudLayouter>();
+        builder.RegisterType<CircularCloudLayouterAdapter>()
+            .As<ICloudLayouter>();
 
+        builder.RegisterInstance(new PaletteConfiguration()).AsSelf();
+        
+        builder.RegisterType<FrequencyBasedPalette>()
+            .As<IPalette>();
+        
         builder.RegisterType<DefaultColorPalette>().As<IPalette>();
+        
+        builder.RegisterType<GradientPaletteConfiguration>()
+            .AsSelf()
+            .SingleInstance();
+
+        builder.RegisterType<GradientPalette>()
+            .As<IPalette>();
+        
         builder.RegisterType<TagCloudRenderer>().As<ICloudVisualizer>(); 
             
         builder.RegisterType<TagCloudGenerator>().AsSelf();
         builder.RegisterType<ConsoleAppRunner>().As<IApplicationRunner>();
+        
+        builder.RegisterType<LinearFontSizeStrategy>()
+            .As<IFontSizeStrategy>()
+            .SingleInstance();
+        
+        builder.RegisterType<TextMeasurer>()
+            .As<ITextMeasurer>();
             
         return builder.Build();
     }
