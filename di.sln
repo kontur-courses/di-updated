@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csproj", "{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudContainer", "TagCloudContainer\TagCloudContainer.csproj", "{CBAF7EA2-A5B1-4177-B45C-2124EBC9F506}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudContainerTests", "TagCloudContainerTests\TagCloudContainerTests.csproj", "{7EEC682E-AE4D-4215-A0B5-8C1A7A0B2B9E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBAF7EA2-A5B1-4177-B45C-2124EBC9F506}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBAF7EA2-A5B1-4177-B45C-2124EBC9F506}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBAF7EA2-A5B1-4177-B45C-2124EBC9F506}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBAF7EA2-A5B1-4177-B45C-2124EBC9F506}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7EEC682E-AE4D-4215-A0B5-8C1A7A0B2B9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7EEC682E-AE4D-4215-A0B5-8C1A7A0B2B9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7EEC682E-AE4D-4215-A0B5-8C1A7A0B2B9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7EEC682E-AE4D-4215-A0B5-8C1A7A0B2B9E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
