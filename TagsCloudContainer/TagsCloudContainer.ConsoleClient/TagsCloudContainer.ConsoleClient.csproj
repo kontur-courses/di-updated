@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\lib\Zenject\Zenject.props" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TagsCloudContainer.ConsoleClient</RootNamespace>
+    <AssemblyName>tagcloud</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TagsCloudContainer.Core\TagsCloudContainer.Core.csproj" />
+  </ItemGroup>
+</Project>

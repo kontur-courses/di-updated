@@ -2,6 +2,14 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csproj", "{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TagsCloudContainer", "TagsCloudContainer", "{E2455C52-5A45-883A-D8CB-6ADEDC629503}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudContainer.Core", "TagsCloudContainer\TagsCloudContainer.Core\TagsCloudContainer.Core.csproj", "{32224786-B425-437C-BF75-43C7AADA32DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudContainer.ConsoleClient", "TagsCloudContainer\TagsCloudContainer.ConsoleClient\TagsCloudContainer.ConsoleClient.csproj", "{F05AA152-1473-4DCE-9FBE-509787D36646}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudContainer.Tests", "TagsCloudContainer\TagsCloudContainer.Tests\TagsCloudContainer.Tests.csproj", "{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +20,25 @@ Global
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32224786-B425-437C-BF75-43C7AADA32DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32224786-B425-437C-BF75-43C7AADA32DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32224786-B425-437C-BF75-43C7AADA32DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32224786-B425-437C-BF75-43C7AADA32DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F05AA152-1473-4DCE-9FBE-509787D36646}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F05AA152-1473-4DCE-9FBE-509787D36646}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F05AA152-1473-4DCE-9FBE-509787D36646}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F05AA152-1473-4DCE-9FBE-509787D36646}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{32224786-B425-437C-BF75-43C7AADA32DA} = {E2455C52-5A45-883A-D8CB-6ADEDC629503}
+		{F05AA152-1473-4DCE-9FBE-509787D36646} = {E2455C52-5A45-883A-D8CB-6ADEDC629503}
+		{EA84419B-7A7D-4FDC-92DB-A58FB2D4A107} = {E2455C52-5A45-883A-D8CB-6ADEDC629503}
 	EndGlobalSection
 EndGlobal

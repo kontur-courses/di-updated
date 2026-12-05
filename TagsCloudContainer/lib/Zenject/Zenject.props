@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <Reference Include="Zenject">
+      <HintPath>$(MSBuildThisFileDirectory)Zenject.dll</HintPath>
+    </Reference>
+    <Reference Include="Zenject-usage">
+      <HintPath>$(MSBuildThisFileDirectory)Zenject-usage.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
