@@ -2,7 +2,7 @@ namespace TagsCloudContainer.Core.Layout;
 
 public sealed record LayoutSettings
 {
-    public const string DefaultAlgorithmName = "circular";
+    public const string DefaultAlgorithmName = CircularCloudLayouterFactory.Name;
 
     public static LayoutSettings Default { get; } =
         new(DefaultAlgorithmName, DefaultDistanceBetweenTurns, DefaultAngleStepRadians);
