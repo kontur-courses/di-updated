@@ -4,7 +4,7 @@ namespace TagsCloudContainer.Core.Rendering;
 
 public sealed record RenderSettings
 {
-    public const string DefaultColorSchemeName = "cyclic";
+    public const string DefaultColorSchemeName = CyclicColorScheme.SchemeName;
 
     public static RenderSettings Default { get; } = new(
         new Size(DefaultImageWidth, DefaultImageHeight),
