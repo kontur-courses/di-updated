@@ -11,6 +11,11 @@ public sealed class TagCloudInstaller : Installer<TagCloudInstaller>
         LayoutInstaller.Install(Container);
         RenderingInstaller.Install(Container);
 
+        BindTagCloudGenerator();
+    }
+
+    private void BindTagCloudGenerator()
+    {
         Container
             .Bind<ITagCloudGenerator>()
             .To<TagCloudGenerator>()
