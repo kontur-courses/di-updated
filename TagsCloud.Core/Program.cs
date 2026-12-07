@@ -42,7 +42,7 @@ public static class Program
 
     private static void SaveCloud(IEnumerable<Size> sizes, string path)
     {
-        var layouter = new CircularCloudLayouter(Point.Empty);
+        var layouter = new CloudLayouter(Point.Empty);
 
         foreach (var size in sizes)
             layouter.PutNextRectangle(size);

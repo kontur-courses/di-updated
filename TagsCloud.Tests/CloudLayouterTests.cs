@@ -7,14 +7,14 @@ using TagsCloud.Core.Visualization;
 namespace TagsCloud.Tests;
 
 [TestFixture]
-public class CircularCloudLayouterTests
+public class CloudLayouterTests
 {
-    private CircularCloudLayouter? layouter;
+    private CloudLayouter? layouter;
 
     [SetUp]
     public void SetUpLayouter()
     {
-        layouter = new CircularCloudLayouter(Point.Empty);
+        layouter = new CloudLayouter(Point.Empty);
     }
 
     [TearDown]
@@ -54,7 +54,7 @@ public class CircularCloudLayouterTests
     {
         var center = new Point(x, y);
 
-        layouter = new CircularCloudLayouter(center);
+        layouter = new CloudLayouter(center);
 
         var size = new Size(100, 50);
         var rectangle = layouter.PutNextRectangle(size);

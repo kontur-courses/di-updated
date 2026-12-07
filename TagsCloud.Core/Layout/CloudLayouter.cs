@@ -2,13 +2,13 @@
 
 namespace TagsCloud.Core.Layout;
 
-public class CircularCloudLayouter(Point center, IPlacementPointSource placementPointSource, IRectangleCompactor compactor)
+public class CloudLayouter(Point center, IPlacementPointSource placementPointSource, IRectangleCompactor compactor)
 {
     private readonly List<Rectangle> rectangles = [];
 
     public IReadOnlyList<Rectangle> Rectangles => rectangles.AsReadOnly();
 
-    public CircularCloudLayouter(Point center)
+    public CloudLayouter(Point center)
         : this(center, new ArchimedeanSpiral(center), new RectangleCompactor())
     {
     }
