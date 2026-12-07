@@ -1,4 +1,4 @@
-﻿namespace TagsCloud.Text;
+﻿namespace TagsCloud.Text.WordReaders;
 
 public class TxtWordReader : IWordReader
 {

@@ -1,6 +1,6 @@
 ﻿using Autofac.Features.Indexed;
 
-namespace TagsCloud.Text;
+namespace TagsCloud.Text.WordReaders;
 
 public class FileWordReader(IIndex<string, IWordReader> readers) : IWordReader
 {

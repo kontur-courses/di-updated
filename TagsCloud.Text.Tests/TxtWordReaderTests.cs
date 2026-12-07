@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using FluentAssertions;
+using TagsCloud.Text.WordReaders;
 
 namespace TagsCloud.Text.Tests;
 
