@@ -12,4 +12,8 @@
       </Reference>
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Catalyst.Models.Russian" Version="26.9.5316" />
+    </ItemGroup>
+
 </Project>
