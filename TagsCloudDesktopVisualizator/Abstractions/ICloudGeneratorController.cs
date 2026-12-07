@@ -1,0 +1,3 @@
+﻿namespace TagsCloudDesktopVisualizator.Abstractions;
+
+public interface ICloudGeneratorController;
