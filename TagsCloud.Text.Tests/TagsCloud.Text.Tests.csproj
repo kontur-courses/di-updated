@@ -18,9 +18,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\TagsCloud.Text\TagsCloud.Text.csproj" />
         <Using Include="NUnit.Framework"/>
-        <ProjectReference Include="..\TagsCloud.Core\TagsCloud.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TagsCloud.Text\TagsCloud.Text.csproj" />
     </ItemGroup>
 
 </Project>

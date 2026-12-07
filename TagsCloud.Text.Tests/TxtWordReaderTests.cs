@@ -1,8 +1,7 @@
 ﻿using System.Text;
 using FluentAssertions;
-using TagsCloud.Text;
 
-namespace TagsCloud.Tests;
+namespace TagsCloud.Text.Tests;
 
 [TestFixture]
 public class TxtWordReaderTests

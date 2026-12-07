@@ -2,7 +2,7 @@ using System.Drawing;
 using FluentAssertions;
 using TagsCloud.Core.Layout;
 
-namespace TagsCloud.Tests;
+namespace TagsCloud.Core.Tests;
 
 [TestFixture]
 public class ArchimedeanSpiralTests
