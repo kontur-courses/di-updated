@@ -2,7 +2,7 @@
 using FluentAssertions;
 using NUnit.Framework.Interfaces;
 using TagsCloud.Core.Layout;
-using TagsCloud.Core.Visualization;
+using TagsCloud.Core.Tests.Visualization;
 
 namespace TagsCloud.Core.Tests;
 
@@ -87,7 +87,7 @@ public class CloudLayouterTests
     [TestCaseSource(nameof(RectangleSizesCases))]
     public void PutNextRectangle_ManyRectangles_CloudHasApproximatelyCircularShape(Size[] sizes)
     {
-        const double maxWidthRatio = 1.2;
+        const double maxWidthRatio = 0.2;
 
         var rectangles = sizes.Select(layouter!.PutNextRectangle).ToArray();
 

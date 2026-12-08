@@ -4,7 +4,7 @@ using SixLabors.ImageSharp.Drawing.Processing;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
-namespace TagsCloud.Core.Visualization;
+namespace TagsCloud.Core.Tests.Visualization;
 
 public static class CloudVisualizer
 {
