@@ -1,6 +1,7 @@
 using System.Drawing;
 using FluentAssertions;
 using TagsCloud.Core.Layout;
+using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core.Tests;
 

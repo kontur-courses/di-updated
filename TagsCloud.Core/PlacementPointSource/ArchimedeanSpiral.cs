@@ -1,12 +1,12 @@
 ﻿using System.Drawing;
 
-namespace TagsCloud.Core.Layout;
+namespace TagsCloud.Core.PlacementPointSource;
 
 public class ArchimedeanSpiral : IPlacementPointSource
 {
-    private readonly Point center;
-    private readonly double spiralStep;
-    private readonly double pointSpacing;
+    private readonly Point _center;
+    private readonly double _spiralStep;
+    private readonly double _pointSpacing;
 
     public ArchimedeanSpiral(Point center, double spiralStep = 5, double pointSpacing = 2)
     {
@@ -16,9 +16,9 @@ public class ArchimedeanSpiral : IPlacementPointSource
         if (!double.IsFinite(pointSpacing) || pointSpacing <= 0)
             throw new ArgumentOutOfRangeException(nameof(pointSpacing));
 
-        this.center = center;
-        this.spiralStep = spiralStep;
-        this.pointSpacing = pointSpacing;
+        this._center = center;
+        this._spiralStep = spiralStep;
+        this._pointSpacing = pointSpacing;
     }
 
     /// <summary>
@@ -35,11 +35,11 @@ public class ArchimedeanSpiral : IPlacementPointSource
 
         while (true)
         {
-            var radius = spiralStep * angle;
+            var radius = _spiralStep * angle;
 
             var point = new Point(
-                (int)Math.Round(center.X + radius * Math.Cos(angle)),
-                (int)Math.Round(center.Y + radius * Math.Sin(angle)));
+                (int)Math.Round(_center.X + radius * Math.Cos(angle)),
+                (int)Math.Round(_center.Y + radius * Math.Sin(angle)));
 
             if (point != previousPoint)
             {
@@ -47,8 +47,8 @@ public class ArchimedeanSpiral : IPlacementPointSource
                 yield return point;
             }
 
-            angle += pointSpacing / Math.Sqrt(
-                radius * radius + spiralStep * spiralStep);
+            angle += _pointSpacing / Math.Sqrt(
+                radius * radius + _spiralStep * _spiralStep);
         }
     }
 }

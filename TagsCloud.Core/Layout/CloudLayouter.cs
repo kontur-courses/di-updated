@@ -1,17 +1,14 @@
 ﻿using System.Drawing;
+using TagsCloud.Core.Compact;
+using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core.Layout;
 
 public class CloudLayouter(Point center, IPlacementPointSource placementPointSource, IRectangleCompactor compactor)
 {
-    private readonly List<Rectangle> rectangles = [];
+    private readonly List<Rectangle> _rectangles = [];
 
-    public IReadOnlyList<Rectangle> Rectangles => rectangles.AsReadOnly();
-
-    public CloudLayouter(Point center)
-        : this(center, new ArchimedeanSpiral(center), new RectangleCompactor())
-    {
-    }
+    public IReadOnlyList<Rectangle> Rectangles => _rectangles.AsReadOnly();
 
     public Rectangle PutNextRectangle(Size rectangleSize)
     {
@@ -22,11 +19,11 @@ public class CloudLayouter(Point center, IPlacementPointSource placementPointSou
         {
             var rectangle = CreateCenteredAt(point, rectangleSize);
 
-            if (rectangles.Exists(rect => rect.IntersectsWith(rectangle)))
+            if (_rectangles.Exists(rect => rect.IntersectsWith(rectangle)))
                 continue;
 
-            rectangle = compactor.MoveTowardsCenter(rectangle, rectangles, center);
-            rectangles.Add(rectangle);
+            rectangle = compactor.MoveTowardsCenter(rectangle, _rectangles, center);
+            _rectangles.Add(rectangle);
             return rectangle;
         }
 

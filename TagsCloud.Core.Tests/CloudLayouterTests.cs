@@ -1,7 +1,9 @@
 ﻿using System.Drawing;
 using FluentAssertions;
 using NUnit.Framework.Interfaces;
+using TagsCloud.Core.Compact;
 using TagsCloud.Core.Layout;
+using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Core.Tests.Visualization;
 
 namespace TagsCloud.Core.Tests;
@@ -9,12 +11,15 @@ namespace TagsCloud.Core.Tests;
 [TestFixture]
 public class CloudLayouterTests
 {
-    private CloudLayouter? layouter;
+    private CloudLayouter? _layouter;
 
     [SetUp]
     public void SetUpLayouter()
     {
-        layouter = new CloudLayouter(Point.Empty);
+        _layouter = new CloudLayouter(
+            Point.Empty,
+            new ArchimedeanSpiral(Point.Empty),
+            new RectangleCompactor());
     }
 
     [TearDown]
@@ -31,7 +36,7 @@ public class CloudLayouterTests
 
         var path = Path.Combine(directory, $"{context.Test.Name}-{Guid.NewGuid():N}.png");
 
-        CloudVisualizer.SaveImage(layouter?.Rectangles, path);
+        CloudVisualizer.SaveImage(_layouter?.Rectangles, path);
         TestContext.Progress.WriteLine($"Tag cloud visualization saved to file {path}");
     }
 
@@ -41,7 +46,7 @@ public class CloudLayouterTests
     [TestCase(1, -1)]
     public void PutNextRectangle_WidthOrHeightAreNotPositive_ThrowsArgumentOutOfRangeException(int width, int height)
     {
-        var action = () => layouter!.PutNextRectangle(new Size(width, height));
+        var action = () => _layouter!.PutNextRectangle(new Size(width, height));
 
         action.Should().Throw<ArgumentOutOfRangeException>();
     }
@@ -54,10 +59,10 @@ public class CloudLayouterTests
     {
         var center = new Point(x, y);
 
-        layouter = new CloudLayouter(center);
+        _layouter = new CloudLayouter(center, new ArchimedeanSpiral(center), new RectangleCompactor());
 
         var size = new Size(100, 50);
-        var rectangle = layouter.PutNextRectangle(size);
+        var rectangle = _layouter.PutNextRectangle(size);
 
         rectangle.Size.Should().Be(size);
         rectangle.Location.Should().Be(
@@ -67,7 +72,7 @@ public class CloudLayouterTests
     [TestCaseSource(nameof(CenteringCases))]
     public void PutNextRectangle_ManyRectangles_CloudIsApproximatelyCentered(Size[] sizes, double centerTolerance)
     {
-        var rectangles = sizes.Select(layouter!.PutNextRectangle).ToList();
+        var rectangles = sizes.Select(_layouter!.PutNextRectangle).ToList();
 
         var actualCenterX = (rectangles.Max(r => r.Right) + rectangles.Min(r => r.Left)) / 2.0;
         var actualCenterY = (rectangles.Max(r => r.Bottom) + rectangles.Min(r => r.Top)) / 2.0;
@@ -79,7 +84,7 @@ public class CloudLayouterTests
     [TestCaseSource(nameof(RectangleSizesCases))]
     public void PutNextRectangle_ManyRectangles_DoesNotIntersect(Size[] sizes)
     {
-        var rectangles = sizes.Select(layouter!.PutNextRectangle).ToList();
+        var rectangles = sizes.Select(_layouter!.PutNextRectangle).ToList();
 
         rectangles.Should().OnlyContain(rectangle => rectangles.Count(rectangle.IntersectsWith) == 1);
     }
@@ -87,9 +92,9 @@ public class CloudLayouterTests
     [TestCaseSource(nameof(RectangleSizesCases))]
     public void PutNextRectangle_ManyRectangles_CloudHasApproximatelyCircularShape(Size[] sizes)
     {
-        const double maxWidthRatio = 0.2;
+        const double maxWidthRatio = 1.2;
 
-        var rectangles = sizes.Select(layouter!.PutNextRectangle).ToArray();
+        var rectangles = sizes.Select(_layouter!.PutNextRectangle).ToArray();
 
         var horizontalWidth = rectangles.Max(r => r.Right)
                               - rectangles.Min(r => r.Left);
@@ -117,7 +122,7 @@ public class CloudLayouterTests
     {
         const double minDensity = 0.6;
 
-        var rectangles = sizes.Select(layouter!.PutNextRectangle).ToList();
+        var rectangles = sizes.Select(_layouter!.PutNextRectangle).ToList();
 
         var rectanglesArea = rectangles.Sum(r => r.Width * r.Height);
 

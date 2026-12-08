@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace TagsCloud.Core.Layout;
+namespace TagsCloud.Core.PlacementPointSource;
 
 public interface IPlacementPointSource
 {

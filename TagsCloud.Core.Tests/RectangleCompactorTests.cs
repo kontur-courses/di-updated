@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using FluentAssertions;
+using TagsCloud.Core.Compact;
 using TagsCloud.Core.Layout;
 
 namespace TagsCloud.Core.Tests;
@@ -7,14 +8,14 @@ namespace TagsCloud.Core.Tests;
 [TestFixture]
 public class RectangleCompactorTests
 {
-    private readonly RectangleCompactor compactor = new();
+    private readonly RectangleCompactor _compactor = new();
 
     [Test]
     public void MoveTowardsCenter_NoObstacles_ReachesCenter()
     {
         var rectangle = new Rectangle(4, -5, 2, 2);
 
-        var result = compactor.MoveTowardsCenter(rectangle, [], Point.Empty);
+        var result = _compactor.MoveTowardsCenter(rectangle, [], Point.Empty);
 
         result.Should().Be(rectangle with { Location = new Point(-1, -1) });
     }
@@ -24,7 +25,7 @@ public class RectangleCompactorTests
     {
         var rectangle = new Rectangle(-1, -1, 2, 2);
 
-        var result = compactor.MoveTowardsCenter(rectangle, [], Point.Empty);
+        var result = _compactor.MoveTowardsCenter(rectangle, [], Point.Empty);
 
         result.Should().Be(rectangle);
     }
@@ -35,7 +36,7 @@ public class RectangleCompactorTests
         var rectangle = new Rectangle(4, 4, 2, 2);
         var wall = new Rectangle(1, -2, 1, 10);
 
-        var result = compactor.MoveTowardsCenter(rectangle, [wall], Point.Empty);
+        var result = _compactor.MoveTowardsCenter(rectangle, [wall], Point.Empty);
 
         result.Should().Be(rectangle with { Location = new Point(2, -1) });
     }
@@ -46,7 +47,7 @@ public class RectangleCompactorTests
         var rectangle = new Rectangle(4, 4, 2, 2);
         var obstacle = new Rectangle(3, 4, 1, 1);
 
-        var result = compactor.MoveTowardsCenter(rectangle, [obstacle], Point.Empty);
+        var result = _compactor.MoveTowardsCenter(rectangle, [obstacle], Point.Empty);
 
         result.Should().Be(rectangle with { Location = new Point(-1, -1) });
     }
@@ -58,7 +59,7 @@ public class RectangleCompactorTests
         var leftObstacle = new Rectangle(3, 4, 1, 2);
         var topObstacle = new Rectangle(4, 3, 2, 1);
 
-        var result = compactor.MoveTowardsCenter(rectangle, [leftObstacle, topObstacle], Point.Empty);
+        var result = _compactor.MoveTowardsCenter(rectangle, [leftObstacle, topObstacle], Point.Empty);
 
         result.Should().Be(rectangle);
     }

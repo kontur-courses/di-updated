@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace TagsCloud.Core.Layout;
+namespace TagsCloud.Core.Compact;
 
 public class RectangleCompactor : IRectangleCompactor
 {
