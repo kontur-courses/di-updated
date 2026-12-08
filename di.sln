@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloud.Text.Tests", "Tag
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{DABE8307-75F6-43A3-BB2C-9E869EB9C458}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloud.Rendering", "TagsCloud.Rendering\TagsCloud.Rendering.csproj", "{9D6007FB-E483-48FE-B228-0D7BB504420E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,6 +34,10 @@ Global
 		{6D16BBA4-14CC-4C69-B331-9C000211449E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D16BBA4-14CC-4C69-B331-9C000211449E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D16BBA4-14CC-4C69-B331-9C000211449E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D6007FB-E483-48FE-B228-0D7BB504420E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D6007FB-E483-48FE-B228-0D7BB504420E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D6007FB-E483-48FE-B228-0D7BB504420E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D6007FB-E483-48FE-B228-0D7BB504420E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{FA5B04C8-A41D-4651-94F6-B5C1C8BEB19B} = {DABE8307-75F6-43A3-BB2C-9E869EB9C458}
