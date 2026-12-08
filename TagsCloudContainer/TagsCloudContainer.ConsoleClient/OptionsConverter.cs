@@ -32,7 +32,7 @@ public sealed class OptionsConverter(TextReaderSelector textReaderSelector)
             .Select(options.ExcludedWordsPath)
             .ReadWords(options.ExcludedWordsPath)
             .Select(word => word.Trim())
-            .Where(word => word.Length > 0);
+            .Where(word => word.Length > 1);
         
         return new PreprocessingSettings(excludedWords);
     }
