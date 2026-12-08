@@ -13,7 +13,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Catalyst.Models.Russian" Version="26.9.5316" />
+      <PackageReference Include="Pullenti.Core" Version="4.3.0" />
     </ItemGroup>
 
 </Project>

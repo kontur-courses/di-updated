@@ -1,0 +1,53 @@
+﻿using FluentAssertions;
+using TagsCloud.Text.WordProcessing;
+using FakeItEasy;
+using TagsCloud.Text.MorphAnalysis;
+
+namespace TagsCloud.Text.Tests.WordProcessing;
+
+[TestFixture]
+public class PartOfSpeechFilterTests
+{
+    private IMorphAnalyzer _analyzer;
+
+    [OneTimeSetUp]
+    public void OneTimeSetUp()
+    {
+        _analyzer = A.Fake<IMorphAnalyzer>();
+        A.CallTo(() => _analyzer.Analyze("бежать")).Returns(new WordInfo("бежать", WordClass.Verb));
+        A.CallTo(() => _analyzer.Analyze("дом")).Returns(new WordInfo("дом", WordClass.Noun));
+        A.CallTo(() => _analyzer.Analyze("я")).Returns(new WordInfo("я", WordClass.Pronoun));
+    }
+
+    [Test]
+    public void Process_ReturnsOnlyAllowedPartOfSpeech()
+    {
+        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<WordClass> { WordClass.Verb, WordClass.Pronoun });
+
+        var result = filter.Process(["бежать", "дом", "я"]);
+
+        result.Should().Equal("бежать", "я");
+    }
+
+    [Test]
+    public void Process_CachesAnalysisResult_ForDuplicateWords()
+    {
+        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<WordClass> { WordClass.Verb });
+
+        var result = filter.Process(["бежать", "бежать", "дом", "дом"]);
+
+        result.Should().Equal("бежать", "бежать");
+        A.CallTo(() => _analyzer.Analyze("бежать")).MustHaveHappenedOnceExactly();
+        A.CallTo(() => _analyzer.Analyze("дом")).MustHaveHappenedOnceExactly();
+    }
+
+    [Test]
+    public void Process_EmptyAllowedPartsOfSpeech_ReturnEmpty()
+    {
+        var filter = new PartOfSpeechFilter(_analyzer,  new HashSet<WordClass>());
+
+        var result = filter.Process(["бежать", "дом", "я" ]);
+
+        result.Should().BeEmpty();
+    }
+}

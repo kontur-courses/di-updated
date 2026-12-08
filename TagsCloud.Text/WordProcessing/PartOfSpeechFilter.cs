@@ -1,31 +1,30 @@
-﻿using Catalyst;
-using Mosaik.Core;
+﻿using TagsCloud.Text.MorphAnalysis;
 
 namespace TagsCloud.Text.WordProcessing;
 
 public class PartOfSpeechFilter(
-    Pipeline pipeline,
-    HashSet<PartOfSpeech> partOfSpeeches,
-    bool include = true,
-    bool lemma = false)
+    IMorphAnalyzer analyzer,
+    IReadOnlySet<WordClass> allowedWordClasses)
     : IWordProcessingStep
 {
-    public IEnumerable<string> Process(IEnumerable<string> words)
-    {
-        foreach (var word in words)
-        {
-            var document = new Document(word, Language.Russian);
-            pipeline.ProcessSingle(document);
+    private readonly Dictionary<string, bool> _cache = new(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var span in document)
+    public IEnumerable<string> Process(IEnumerable<string> words) =>
+        words.Where(word =>
+        {
+            if (!_cache.TryGetValue(word, out var isAllowed))
             {
-                foreach (var token in span)
-                {
-                    var matches = partOfSpeeches.Contains(token.POS);
-                    if (matches == include)
-                        yield return lemma ? token.Lemma : token.Value;
-                }
+                isAllowed = IsAllowed(word);
+                _cache[word] = isAllowed;
             }
-        }
+
+            return isAllowed;
+        });
+
+    private bool IsAllowed(string word)
+    {
+        var wordInfo = analyzer.Analyze(word);
+
+        return allowedWordClasses.Contains(wordInfo.Class);
     }
 }

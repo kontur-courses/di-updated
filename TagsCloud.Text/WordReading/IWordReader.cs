@@ -1,4 +1,4 @@
-﻿namespace TagsCloud.Text.WordReaders;
+﻿namespace TagsCloud.Text.WordReading;
 
 public interface IWordReader
 {

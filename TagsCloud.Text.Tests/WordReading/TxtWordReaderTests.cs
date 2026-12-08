@@ -1,35 +1,35 @@
 ﻿using System.Text;
 using FluentAssertions;
-using TagsCloud.Text.WordReaders;
+using TagsCloud.Text.WordReading;
 
-namespace TagsCloud.Text.Tests;
+namespace TagsCloud.Text.Tests.WordReading;
 
 [TestFixture]
 public class TxtWordReaderTests
 {
-    private string path = null;
+    private string _path = null!;
 
     [SetUp]
     public void SetUp()
     {
-        path = Path.GetTempFileName();
+        _path = Path.GetTempFileName();
     }
 
     [TearDown]
     public void TearDown()
     {
-        if (File.Exists(path))
+        if (File.Exists(_path))
         {
-            File.Delete(path);
+            File.Delete(_path);
         }
     }
 
     [TestCaseSource(nameof(ReadWordsCases))]
     public void TxtWordReader_ReadWords_SplitsTextIntoWords(string input, string[] expected)
     {
-        File.WriteAllText(path, input, Encoding.UTF8);
+        File.WriteAllText(_path, input, Encoding.UTF8);
 
-        var result = new TxtWordReader().ReadWords(path);
+        var result = new TxtWordReader().ReadWords(_path);
 
         result.Should().Equal(expected);
     }

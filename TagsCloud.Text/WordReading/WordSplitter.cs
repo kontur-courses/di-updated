@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace TagsCloud.Text.WordReaders;
+namespace TagsCloud.Text.WordReading;
 
 internal static partial class WordSplitter
 {
