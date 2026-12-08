@@ -51,7 +51,7 @@ public sealed class BitmapCloudRenderer : ICloudRenderer
         var availableHeight = Math.Max(1, imageSize.Height - 2 * ImageMargin);
         var scale = Math.Min(1f, Math.Min(
             (float)availableWidth / cloudBounds.Width,
-            (float)availableWidth / cloudBounds.Height));
+            (float)availableHeight / cloudBounds.Height));
         var cloudCenter = cloudBounds.GetCenter();
 
         graphics.TranslateTransform(imageSize.Width / 2f, imageSize.Height / 2f);

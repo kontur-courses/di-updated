@@ -42,6 +42,22 @@ public class BitmapCloudRendererTests
             .BeLessThan(image.Width);
     }
 
+    [Test]
+    public void Render_ShouldShrinkCloud_WhenItIsHigherThanWideImage_Test()
+    {
+        Tag[] tags = [CreateTag(0, -1000, 200), CreateTag(0, 1000, 200)];
+
+        using var image = renderer.Render(tags, FontFamilyName, CreateSettings(600, 200));
+
+        var wordBounds = GetWordBounds(image);
+        wordBounds.Top
+            .Should()
+            .BeGreaterThan(0);
+        wordBounds.Bottom
+            .Should()
+            .BeLessThan(image.Height);
+    }
+
     private static RenderSettings CreateSettings(int width, int height)
     {
         return new RenderSettings(new Size(width, height), backgroundColor, [wordColor], CyclicColorScheme.SchemeName);
