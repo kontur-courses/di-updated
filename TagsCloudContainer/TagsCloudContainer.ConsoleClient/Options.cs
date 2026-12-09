@@ -34,7 +34,7 @@ public sealed class Options
     [Option("colors", Separator = ',', HelpText = "Word color names separated by commas, for example Red,Blue")]
     public IEnumerable<string> ColorNames { get; init; } = [];
 
-    [Option("color-scheme", HelpText = "How words are colored: cyclic")]
+    [Option("color-scheme", HelpText = "How words are colored: cyclic or frequency")]
     public string? ColorSchemeName { get; init; }
 
     [Option("algorithm", HelpText = "Layout algorithm: circular")]

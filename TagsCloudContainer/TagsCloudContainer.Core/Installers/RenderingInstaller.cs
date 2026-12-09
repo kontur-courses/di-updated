@@ -9,6 +9,7 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
     public override void InstallBindings()
     {
         BindCyclicColorScheme();
+        BindFrequencyColorScheme();
         BindColorSchemeSelector();
         BindCloudRenderer();
         BindPngImageSaver();
@@ -20,6 +21,14 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
         Container
             .Bind<IColorScheme>()
             .To<CyclicColorScheme>()
+            .AsSingle();
+    }
+
+    private void BindFrequencyColorScheme()
+    {
+        Container
+            .Bind<IColorScheme>()
+            .To<FrequencyColorScheme>()
             .AsSingle();
     }
 
