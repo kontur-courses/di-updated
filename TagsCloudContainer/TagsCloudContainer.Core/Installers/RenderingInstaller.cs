@@ -13,6 +13,8 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
         BindColorSchemeSelector();
         BindCloudRenderer();
         BindPngImageSaver();
+        BindJpegImageSaver();
+        BindBmpImageSaver();
         BindImageSaverSelector();
     }
 
@@ -52,6 +54,22 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
         Container
             .Bind<IImageSaver>()
             .To<PngImageSaver>()
+            .AsSingle();
+    }
+
+    private void BindJpegImageSaver()
+    {
+        Container
+            .Bind<IImageSaver>()
+            .To<JpegImageSaver>()
+            .AsSingle();
+    }
+
+    private void BindBmpImageSaver()
+    {
+        Container
+            .Bind<IImageSaver>()
+            .To<BmpImageSaver>()
             .AsSingle();
     }
 

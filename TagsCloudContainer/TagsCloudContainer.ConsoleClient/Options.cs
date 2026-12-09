@@ -7,7 +7,7 @@ public sealed class Options
     [Option('i', "input", Required = true, HelpText = "Text file with one word per line (.txt)")]
     public string InputPath { get; init; } = string.Empty;
 
-    [Option('o', "output", Required = true, HelpText = "Result image file (.png)")]
+    [Option('o', "output", Required = true, HelpText = "Result image file (.png, .jpg, .jpeg or .bmp)")]
     public string OutputPath { get; init; } = string.Empty;
 
     [Option("exclude", HelpText = "File with words that must not get into the cloud, one per line")]
