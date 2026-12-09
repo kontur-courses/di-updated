@@ -1,5 +1,4 @@
-﻿
-namespace TagsCloudVisualization.FileFormater.WordWorker
+﻿namespace TagsCloudVisualization.WordWorker
 {
     public record WordFrequency
     {

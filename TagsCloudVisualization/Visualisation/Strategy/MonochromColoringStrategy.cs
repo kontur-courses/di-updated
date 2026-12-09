@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
-namespace TagsCloudVisualization.Visualisation
+namespace TagsCloudVisualization.Visualisation.Strategy
 {
-    internal class MonochromColoringStrategy
+    internal class MonochromColoringStrategy : IColoringStrategy
     {
+        public Color GetColor(string word, int frequency, int maxFrequency)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
