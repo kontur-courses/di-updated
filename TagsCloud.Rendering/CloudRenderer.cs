@@ -34,8 +34,8 @@ public class CloudRenderer(
                 var options = new RichTextOptions(family.CreateFont(tag.FontSize))
                 {
                     Origin = new PointF(
-                        tag.Bounds.Left - minX + imageSettings.Padding,
-                        tag.Bounds.Top - minY + imageSettings.Padding)
+                        tag.Bounds.Left - minX + imageSettings.Padding - tag.GlyphOffset.X,
+                        tag.Bounds.Top - minY + imageSettings.Padding - tag.GlyphOffset.Y)
                 };
 
                 var color = colorScheme.GetColor(tag, i);

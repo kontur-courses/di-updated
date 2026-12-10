@@ -7,13 +7,11 @@ public class TagSizeMeasurer(FontSettings font)
 {
     private readonly FontFamily _family = SystemFonts.Get(font.Family);
 
-    public Size Measure(string word, int fontSize)
+    public Rectangle Measure(string word, int fontSize)
     {
         var typeface = _family.CreateFont(fontSize);
         var bounds = TextMeasurer.MeasureBounds(word, new TextOptions(typeface));
-
-        return new Size(
-            (int)Math.Ceiling(bounds.Width),
-            (int)Math.Ceiling(bounds.Height));
+        return Rectangle.FromLTRB((int)Math.Floor(bounds.Left), (int)Math.Floor(bounds.Top),
+            (int)Math.Ceiling(bounds.Right), (int)Math.Ceiling(bounds.Bottom));
     }
 }
