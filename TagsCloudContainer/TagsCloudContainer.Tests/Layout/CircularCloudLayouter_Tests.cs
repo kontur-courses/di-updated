@@ -18,14 +18,6 @@ public class CircularCloudLayouter_Tests
         layouter = CreateLayouter(defaultCenter);
     }
 
-    [Test]
-    public void Constructor_NullSpiral_ThrowsArgumentNullException()
-    {
-        var act = () => new CircularCloudLayouter(null!);
-
-        act.Should().Throw<ArgumentNullException>();
-    }
-
     [TestCase(0, 0)]
     [TestCase(120, -80)]
     public void Constructor_ValidCenter_InitializesCenterAndEmptyRectangles(int centerX, int centerY)

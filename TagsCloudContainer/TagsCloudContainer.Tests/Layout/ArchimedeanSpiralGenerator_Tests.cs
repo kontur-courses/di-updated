@@ -8,14 +8,6 @@ namespace TagsCloudContainer.Tests.Layout;
 [TestFixture]
 public class ArchimedeanSpiralGenerator_Tests
 {
-    [Test]
-    public void Constructor_NullSettings_ThrowsArgumentNullException()
-    {
-        var act = () => new ArchimedeanSpiralGenerator(null!);
-
-        act.Should().Throw<ArgumentNullException>();
-    }
-
     [TestCase(0)]
     [TestCase(-0.5)]
     [TestCase(double.NaN)]

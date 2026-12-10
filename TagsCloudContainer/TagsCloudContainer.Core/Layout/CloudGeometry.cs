@@ -6,8 +6,6 @@ public static class CloudGeometry
 {
     public static Rectangle GetBoundingBox(IReadOnlyCollection<Rectangle> rectangles)
     {
-        ArgumentNullException.ThrowIfNull(rectangles);
-
         if (rectangles.Count == 0)
         {
             return Rectangle.Empty;
@@ -31,8 +29,6 @@ public static class CloudGeometry
 
     public static double GetEnclosingRadius(IReadOnlyCollection<Rectangle> rectangles, Point center)
     {
-        ArgumentNullException.ThrowIfNull(rectangles);
-
         if (rectangles.Count == 0)
         {
             return 0;
@@ -52,8 +48,6 @@ public static class CloudGeometry
 
     public static double GetCirclePackingDensity(IReadOnlyCollection<Rectangle> rectangles, Point center)
     {
-        ArgumentNullException.ThrowIfNull(rectangles);
-
         if (rectangles.Count == 0)
         {
             return 0;

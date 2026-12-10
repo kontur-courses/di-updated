@@ -9,7 +9,6 @@ public class CircularCloudLayouter : ICloudLayouter
 
     public CircularCloudLayouter(ISpiralGenerator spiral)
     {
-        ArgumentNullException.ThrowIfNull(spiral);
         Center = spiral.Center;
         spiralPoints = spiral.GetPoints().GetEnumerator();
     }
