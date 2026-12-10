@@ -8,7 +8,7 @@ namespace TagsCloud.Core.Tests.Visualization;
 
 public static class CloudVisualizer
 {
-    public static void SaveImage(IReadOnlyList<System.Drawing.Rectangle>? rectangles, string path)
+    public static void SaveImage(IReadOnlyList<Rectangle>? rectangles, string path)
     {
         if (rectangles is null || rectangles.Count == 0)
         {

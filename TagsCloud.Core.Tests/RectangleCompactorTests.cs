@@ -1,7 +1,6 @@
-﻿using System.Drawing;
+﻿using SixLabors.ImageSharp;
 using FluentAssertions;
 using TagsCloud.Core.Compact;
-using TagsCloud.Core.Layout;
 
 namespace TagsCloud.Core.Tests;
 

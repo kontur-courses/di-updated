@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+﻿using SixLabors.ImageSharp;
 using FluentAssertions;
 using NUnit.Framework.Interfaces;
 using TagsCloud.Core.Compact;
