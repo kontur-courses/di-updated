@@ -14,16 +14,16 @@ public class PullentiAnalyzerTests
         _analyzer = new PullentiAnalyzer();
     }
 
-    [TestCase("красивый", WordClass.Adjective)]
-    [TestCase("вчера", WordClass.Adverb)]
-    [TestCase("и", WordClass.Conjunction)]
-    [TestCase("бег", WordClass.Noun)]
-    [TestCase("над", WordClass.Preposition)]
-    [TestCase("он", WordClass.Pronoun)]
-    [TestCase("бегать", WordClass.Verb)]
-    [TestCase("зачем", WordClass.Undefined)]
-    [TestCase("", WordClass.Undefined)]
-    public void Analyze_ShouldReturnCorrectWordClass(string word, WordClass expectedClass)
+    [TestCase("красивый", PartOfSpeech.Adjective)]
+    [TestCase("вчера", PartOfSpeech.Adverb)]
+    [TestCase("и", PartOfSpeech.Conjunction)]
+    [TestCase("бег", PartOfSpeech.Noun)]
+    [TestCase("над", PartOfSpeech.Preposition)]
+    [TestCase("он", PartOfSpeech.Pronoun)]
+    [TestCase("бегать", PartOfSpeech.Verb)]
+    [TestCase("зачем", PartOfSpeech.Undefined)]
+    [TestCase("", PartOfSpeech.Undefined)]
+    public void Analyze_ShouldReturnCorrectWordClass(string word, PartOfSpeech expectedClass)
     {
         var result = _analyzer.Analyze(word);
 

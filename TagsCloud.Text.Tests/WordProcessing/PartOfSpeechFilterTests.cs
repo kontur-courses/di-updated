@@ -14,15 +14,15 @@ public class PartOfSpeechFilterTests
     public void OneTimeSetUp()
     {
         _analyzer = A.Fake<IMorphAnalyzer>();
-        A.CallTo(() => _analyzer.Analyze("бежать")).Returns(new WordInfo("бежать", WordClass.Verb));
-        A.CallTo(() => _analyzer.Analyze("дом")).Returns(new WordInfo("дом", WordClass.Noun));
-        A.CallTo(() => _analyzer.Analyze("я")).Returns(new WordInfo("я", WordClass.Pronoun));
+        A.CallTo(() => _analyzer.Analyze("бежать")).Returns(new WordInfo("бежать", PartOfSpeech.Verb));
+        A.CallTo(() => _analyzer.Analyze("дом")).Returns(new WordInfo("дом", PartOfSpeech.Noun));
+        A.CallTo(() => _analyzer.Analyze("я")).Returns(new WordInfo("я", PartOfSpeech.Pronoun));
     }
 
     [Test]
     public void Process_ReturnsOnlyAllowedPartOfSpeech()
     {
-        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<WordClass> { WordClass.Verb, WordClass.Pronoun });
+        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<PartOfSpeech> { PartOfSpeech.Verb, PartOfSpeech.Pronoun });
 
         var result = filter.Process(["бежать", "дом", "я"]);
 
@@ -32,7 +32,7 @@ public class PartOfSpeechFilterTests
     [Test]
     public void Process_CachesAnalysisResult_ForDuplicateWords()
     {
-        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<WordClass> { WordClass.Verb });
+        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<PartOfSpeech> { PartOfSpeech.Verb });
 
         var result = filter.Process(["бежать", "бежать", "дом", "дом"]);
 
@@ -44,7 +44,7 @@ public class PartOfSpeechFilterTests
     [Test]
     public void Process_EmptyAllowedPartsOfSpeech_ReturnEmpty()
     {
-        var filter = new PartOfSpeechFilter(_analyzer,  new HashSet<WordClass>());
+        var filter = new PartOfSpeechFilter(_analyzer,  new HashSet<PartOfSpeech>());
 
         var result = filter.Process(["бежать", "дом", "я" ]);
 

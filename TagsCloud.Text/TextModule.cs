@@ -5,7 +5,7 @@ using TagsCloud.Text.WordReading;
 
 namespace TagsCloud.Text;
 
-public class TextModule(IReadOnlySet<WordClass> allowedWordClasses) : Module
+public class TextModule(IReadOnlySet<PartOfSpeech> allowedPartsOfSpeech) : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
@@ -15,7 +15,7 @@ public class TextModule(IReadOnlySet<WordClass> allowedWordClasses) : Module
         builder.RegisterType<PullentiAnalyzer>().As<IMorphAnalyzer>().SingleInstance();
 
         builder.Register(c => new PartOfSpeechFilter(
-                c.Resolve<IMorphAnalyzer>(), allowedWordClasses))
+                c.Resolve<IMorphAnalyzer>(), allowedPartsOfSpeech))
             .As<IWordProcessingStep>();
         builder.RegisterType<LemmaStep>().As<IWordProcessingStep>();
         builder.RegisterType<LowerCaseStep>().As<IWordProcessingStep>();

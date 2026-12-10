@@ -4,7 +4,7 @@ namespace TagsCloud.Text.WordProcessing;
 
 public class PartOfSpeechFilter(
     IMorphAnalyzer analyzer,
-    IReadOnlySet<WordClass> allowedWordClasses)
+    IReadOnlySet<PartOfSpeech> allowedPartsOfSpeech)
     : IWordProcessingStep
 {
     private readonly Dictionary<string, bool> _cache = new(StringComparer.OrdinalIgnoreCase);
@@ -25,6 +25,6 @@ public class PartOfSpeechFilter(
     {
         var wordInfo = analyzer.Analyze(word);
 
-        return allowedWordClasses.Contains(wordInfo.Class);
+        return allowedPartsOfSpeech.Contains(wordInfo.Class);
     }
 }

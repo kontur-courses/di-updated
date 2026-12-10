@@ -5,9 +5,9 @@ public interface IMorphAnalyzer
     WordInfo Analyze(string word);
 }
 
-public record WordInfo(string Lemma, WordClass Class);
+public record WordInfo(string Lemma, PartOfSpeech Class);
 
-public enum WordClass
+public enum PartOfSpeech
 {
     Adjective,   // Прилагательное
     Adverb,      // Наречие

@@ -7,7 +7,7 @@ public record AppSettings(
     string Font,
     int MinFontSize,
     int MaxFontSize,
-    IReadOnlyList<WordClass> AllowedWordClasses,
+    IReadOnlyList<PartOfSpeech> AllowedWordClasses,
     string ColorScheme,
     Color Background,
     Color TagColor,

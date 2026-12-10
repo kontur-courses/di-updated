@@ -15,18 +15,18 @@ public class PullentiAnalyzer : IMorphAnalyzer
             .FirstOrDefault();
 
         return form is null
-            ? new WordInfo(word, WordClass.Undefined)
+            ? new WordInfo(word, PartOfSpeech.Undefined)
             : new WordInfo(form.NormalCase ?? word, ClassOf(form.Class));
     }
 
-    private static WordClass ClassOf(MorphClass c) =>
-        c.IsAdjective ? WordClass.Adjective
-        : c.IsAdverb ? WordClass.Adverb
-        : c.IsConjunction ? WordClass.Conjunction
-        : c.IsNoun ? WordClass.Noun
-        : c.IsPreposition ? WordClass.Preposition
-        : c.IsPronoun ? WordClass.Pronoun
-        : c.IsProper ? WordClass.Proper
-        : c.IsVerb ? WordClass.Verb
-        : WordClass.Undefined;
+    private static PartOfSpeech ClassOf(MorphClass c) =>
+        c.IsAdjective ? PartOfSpeech.Adjective
+        : c.IsAdverb ? PartOfSpeech.Adverb
+        : c.IsConjunction ? PartOfSpeech.Conjunction
+        : c.IsNoun ? PartOfSpeech.Noun
+        : c.IsPreposition ? PartOfSpeech.Preposition
+        : c.IsPronoun ? PartOfSpeech.Pronoun
+        : c.IsProper ? PartOfSpeech.Proper
+        : c.IsVerb ? PartOfSpeech.Verb
+        : PartOfSpeech.Undefined;
 }
