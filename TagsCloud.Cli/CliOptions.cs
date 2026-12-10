@@ -1,0 +1,73 @@
+using System.CommandLine;
+
+namespace TagsCloud.Cli;
+
+internal sealed class CliOptions
+{
+    public Option<FileInfo> Input { get; } = new("--input")
+    {
+        Required = true,
+        Description = "Исходный текстовый файл (.txt)."
+    };
+
+    public Option<FileInfo> Output { get; } = new("--output")
+    {
+        Required = true,
+        Description = "Путь к изображению (.png)."
+    };
+
+    public Option<string> Font { get; } = new("--font")
+    {
+        Description = "Название установленного шрифта.",
+        DefaultValueFactory = _ => "Arial"
+    };
+
+    public Option<string> Scheme { get; } = new Option<string>("--scheme")
+    {
+        Description = "Цветовая схема.",
+        DefaultValueFactory = _ => "single"
+    }
+    .AcceptOnlyFromAmong("single", "random", "shade");
+
+    public Option<string> Background { get; } = new("--background")
+    {
+        Description = "Цвет фона в HEX.",
+        DefaultValueFactory = _ => "FFFFFF"
+    };
+
+    public Option<string> Color { get; } = new("--color")
+    {
+        Description = "Цвет текста в HEX для single и shade.",
+        DefaultValueFactory = _ => "000000"
+    };
+
+    public Option<int> MinFontSize { get; } = PositiveIntOption(
+        "--min-font-size",
+        "Минимальный размер шрифта.",
+        16);
+
+    public Option<int> MaxFontSize { get; } = PositiveIntOption(
+        "--max-font-size",
+        "Максимальный размер шрифта.",
+        64);
+
+    public Option<int> Padding { get; } = PositiveIntOption(
+        "--padding",
+        "Отступ от края изображения.",
+        16);
+
+    private static Option<int> PositiveIntOption(string name, string description, int defaultValue)
+        => new(name)
+        {
+            Description = description,
+            DefaultValueFactory = _ => defaultValue,
+            Validators =
+            {
+                result =>
+                {
+                    if (result.GetValueOrDefault<int>() <= 0)
+                        result.AddError($"{name} должен быть больше 0.");
+                }
+            }
+        };
+}
