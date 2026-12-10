@@ -9,6 +9,7 @@ public sealed class LayoutInstaller : Installer<LayoutInstaller>
     public override void InstallBindings()
     {
         BindCircularCloudLayouterFactory();
+        BindRowsCloudLayouterFactory();
         BindCloudLayouterFactorySelector();
         BindFontSizeCalculator();
         BindWordMeasurer();
@@ -20,6 +21,15 @@ public sealed class LayoutInstaller : Installer<LayoutInstaller>
         Container
             .Bind<ICloudLayouterFactory>()
             .To<CircularCloudLayouterFactory>()
+            .AsSingle();
+    }
+
+    
+    private void BindRowsCloudLayouterFactory()
+    {
+        Container
+            .Bind<ICloudLayouterFactory>()
+            .To<RowsCloudLayouterFactory>()
             .AsSingle();
     }
 

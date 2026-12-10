@@ -54,7 +54,8 @@ public sealed class OptionsConverter(TextReaderSelector textReaderSelector)
         return new LayoutSettings(
             options.LayoutAlgorithmName ?? defaults.AlgorithmName,
             options.DistanceBetweenTurns ?? defaults.DistanceBetweenTurns,
-            options.AngleStepRadians ?? defaults.AngleStepRadians);
+            options.AngleStepRadians ?? defaults.AngleStepRadians,
+            options.RowWidth ?? defaults.RowWidth);
     }
 
     private static RenderSettings CreateRenderSettings(Options options)

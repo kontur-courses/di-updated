@@ -37,7 +37,7 @@ public sealed class Options
     [Option("color-scheme", HelpText = "How words are colored: cyclic or frequency")]
     public string? ColorSchemeName { get; init; }
 
-    [Option("algorithm", HelpText = "Layout algorithm: circular")]
+    [Option("algorithm", HelpText = "Layout algorithm: circular or rows")]
     public string? LayoutAlgorithmName { get; init; }
 
     [Option("spiral-step", HelpText = "Distance between spiral turns in pixels")]
@@ -45,4 +45,7 @@ public sealed class Options
 
     [Option("angle-step", HelpText = "Spiral angle step in radians")]
     public double? AngleStepRadians { get; init; }
+
+    [Option("row-width", HelpText = "Row width in pixels for rows algorithm")]
+    public int? RowWidth { get; init; }
 }
