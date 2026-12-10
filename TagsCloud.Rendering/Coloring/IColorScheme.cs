@@ -2,7 +2,7 @@
 
 namespace TagsCloud.Rendering.Coloring;
 
-public interface IColorSheme
+public interface IColorScheme
 {
     Color GetColor(Tag tag, int index);
 }

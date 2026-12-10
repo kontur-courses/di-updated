@@ -3,7 +3,7 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace TagsCloud.Rendering.Coloring;
 
-public class RandomColorSheme(Random random) : IColorSheme
+public class RandomColorScheme(Random random) : IColorScheme
 {
     public Color GetColor(Tag tag, int index)
     {

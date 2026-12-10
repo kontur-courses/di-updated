@@ -3,7 +3,7 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace TagsCloud.Rendering.Coloring;
 
-public class ShadeColorScheme(Color baseColor) : IColorSheme
+public class ShadeColorScheme(Color baseColor) : IColorScheme
 {
     private static readonly float[] Shades = [0f, 0.2f, -0.2f, 0.35f, -0.35f];
     private readonly Rgba32 _basePixel = baseColor.ToPixel<Rgba32>();

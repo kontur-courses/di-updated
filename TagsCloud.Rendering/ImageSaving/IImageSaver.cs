@@ -4,5 +4,5 @@ namespace TagsCloud.Rendering.ImageSaving;
 
 public interface IImageSaver
 {
-    void SaveImage(Image image, string filePath);
+    void Save(Image image, string filePath);
 }
