@@ -7,7 +7,7 @@ public class WordFrequencyCounter
     public IReadOnlyList<WordFrequency> Count(IEnumerable<string> words)
         => words.GroupBy(word => word)
             .Select(group => new WordFrequency(group.Key, group.Count()))
-            .OrderBy(wordFrequency => wordFrequency.Frequency)
+            .OrderByDescending(wordFrequency => wordFrequency.Frequency)
             .ThenBy(wordFrequency => wordFrequency.Word, StringComparer.Ordinal)
             .ToList();
 }
