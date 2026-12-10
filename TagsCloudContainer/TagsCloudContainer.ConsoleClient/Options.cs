@@ -4,7 +4,7 @@ namespace TagsCloudContainer.ConsoleClient;
 
 public sealed class Options
 {
-    [Option('i', "input", Required = true, HelpText = "Text file with one word per line (.txt)")]
+    [Option('i', "input", Required = true, HelpText = "Text file with one word per line (.txt or .docx)")]
     public string InputPath { get; init; } = string.Empty;
 
     [Option('o', "output", Required = true, HelpText = "Result image file (.png, .jpg, .jpeg or .bmp)")]

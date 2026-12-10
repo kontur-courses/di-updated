@@ -10,6 +10,7 @@ public sealed class TextProcessingInstaller : Installer<TextProcessingInstaller>
     public override void InstallBindings()
     {
         BindTxtTextReader();
+        BindDocxTextReader();
         BindTextReaderSelector();
         BindTrimNormalizer();
         BindLowerCaseNormalizer();
@@ -25,6 +26,14 @@ public sealed class TextProcessingInstaller : Installer<TextProcessingInstaller>
         Container
             .Bind<ITextReader>()
             .To<TxtTextReader>()
+            .AsSingle();
+    }
+
+    private void BindDocxTextReader()
+    {
+        Container
+            .Bind<ITextReader>()
+            .To<DocxTextReader>()
             .AsSingle();
     }
 
