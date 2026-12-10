@@ -3,6 +3,8 @@ using NUnit.Framework;
 using TagsCloudContainer.Core.Analysis;
 using TagsCloudContainer.Core.Domain;
 using TagsCloudContainer.Core.Preprocessing;
+using TagsCloudContainer.Core.Preprocessing.Filters;
+using TagsCloudContainer.Core.Preprocessing.Transformers;
 using TagsCloudContainer.Core.Reading;
 using TagsCloudContainer.Core.Tokenization;
 
@@ -24,8 +26,8 @@ public class TextAnalyzer_Tests
             new TextReaderProvider([new TxtTextReader()]),
             new LineTextTokenizer(),
             new WordPreprocessor(
-                [new LowerCaseWordTransformer(), new LemmatizingWordTransformer(new IdentityWordLemmatizer())],
-                [new NonEmptyWordFilter(), new BoringWordsFilter([new DefaultBoringWordsProvider()])]),
+                [new LowerCaseWordTransformer()],
+                [new BoringWordsFilter([new DefaultBoringWordsProvider()])]),
             new WordCounter());
     }
 
@@ -47,7 +49,7 @@ public class TextAnalyzer_Tests
             "и",
             "  облако ",
             "ТЕГ",
-            "the",
+            "для",
             "",
             "ОБЛАКО",
             "на",
