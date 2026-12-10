@@ -2,5 +2,5 @@
 
 public interface IWordReader
 {
-    IEnumerable<string> ReadWords(string filePath);
+    IEnumerable<string> Read(string filePath);
 }

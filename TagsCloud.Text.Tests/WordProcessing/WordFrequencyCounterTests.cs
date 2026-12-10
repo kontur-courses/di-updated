@@ -6,6 +6,11 @@ namespace TagsCloud.Text.Tests.WordProcessing;
 [TestFixture]
 public class WordFrequencyCounterTests
 {
+    private WordFrequencyCounter _counter;
+
+    [OneTimeSetUp]
+    public void SetUp() => _counter = new WordFrequencyCounter();
+
     [Test]
     public void CountFrequencies_ShouldReturnCorrectFrequencies()
     {
@@ -17,7 +22,7 @@ public class WordFrequencyCounterTests
             new("orange", 1)
         };
 
-        var result = WordFrequencyCounter.Count(words);
+        var result = _counter.Count(words);
 
         result.Should().BeEquivalentTo(expectedFrequencies);
     }

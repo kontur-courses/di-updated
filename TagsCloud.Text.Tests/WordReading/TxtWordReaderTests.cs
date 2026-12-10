@@ -29,7 +29,7 @@ public class TxtWordReaderTests
     {
         File.WriteAllText(_path, input, Encoding.UTF8);
 
-        var result = new TxtWordReader().ReadWords(_path);
+        var result = new TxtWordReader().Read(_path);
 
         result.Should().Equal(expected);
     }

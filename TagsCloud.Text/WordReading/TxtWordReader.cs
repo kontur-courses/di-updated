@@ -2,6 +2,6 @@
 
 public class TxtWordReader : IWordReader
 {
-    public IEnumerable<string> ReadWords(string filePath) =>
+    public IEnumerable<string> Read(string filePath) =>
         File.ReadLines(filePath).SelectMany(WordSplitter.SplitIntoWords);
 }

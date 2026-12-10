@@ -4,12 +4,12 @@ namespace TagsCloud.Text.WordReading;
 
 public class FileWordReader(IIndex<string, IWordReader> readers) : IWordReader
 {
-    public IEnumerable<string> ReadWords(string filePath)
+    public IEnumerable<string> Read(string filePath)
     {
         var extension = Path.GetExtension(filePath).ToLowerInvariant();
 
         return readers.TryGetValue(extension, out var reader)
-            ? reader.ReadWords(filePath)
+            ? reader.Read(filePath)
             : throw new NotSupportedException($"File extension {extension} is not supported");
     }
 }

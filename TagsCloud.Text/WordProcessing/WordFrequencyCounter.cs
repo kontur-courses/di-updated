@@ -2,9 +2,9 @@
 
 public record WordFrequency(string Word, int Frequency);
 
-public static class WordFrequencyCounter
+public class WordFrequencyCounter
 {
-    public static IReadOnlyList<WordFrequency> Count(IEnumerable<string> words)
+    public IReadOnlyList<WordFrequency> Count(IEnumerable<string> words)
         => words.GroupBy(word => word)
             .Select(group => new WordFrequency(group.Key, group.Count()))
             .OrderBy(wordFrequency => wordFrequency.Frequency)

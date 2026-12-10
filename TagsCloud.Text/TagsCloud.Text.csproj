@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
@@ -7,12 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Reference Include="JetBrains.ReSharper.TestRunner.Merged">
-        <HintPath>..\..\..\..\..\Program Files\JetBrains\Rider\r2r\2026.2.1R\96CE06B469C9349C4D3795FE3D604DF\TestRunner\netcoreapp3.0\JetBrains.ReSharper.TestRunner.Merged.dll</HintPath>
-      </Reference>
-    </ItemGroup>
-
-    <ItemGroup>
+      <PackageReference Include="Autofac" Version="9.3.5" />
       <PackageReference Include="Pullenti.Core" Version="4.3.0" />
     </ItemGroup>
 
