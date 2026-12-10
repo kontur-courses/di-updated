@@ -1,5 +1,7 @@
 using System.CommandLine;
 
+using TagsCloud.Text.MorphAnalysis;
+
 namespace TagsCloud.Cli;
 
 internal sealed class CliOptions
@@ -45,6 +47,15 @@ internal sealed class CliOptions
         "--min-font-size",
         "Минимальный размер шрифта.",
         16);
+
+    public Option<PartOfSpeech[]> AllowedWordClasses { get; } = new("--allowed-word-classes")
+    {
+        Description = "Части речи через пробел, например Noun Adjective.",
+        Arity = ArgumentArity.OneOrMore,
+        AllowMultipleArgumentsPerToken = true,
+        DefaultValueFactory = _ =>
+            [PartOfSpeech.Noun, PartOfSpeech.Proper, PartOfSpeech.Adjective, PartOfSpeech.Verb, PartOfSpeech.Adverb]
+    };
 
     public Option<int> MaxFontSize { get; } = PositiveIntOption(
         "--max-font-size",
