@@ -32,6 +32,23 @@ public class CliTests
     }
 
     [Test]
+    public void CustomOptions_DrawRedWordsInDifferentShadesOnBlueBackground()
+    {
+        var (exitCode, error) = RunCli(["кот", "собака", "лиса"],
+            "--shape", "heart", "--compact", "--scheme", "shade",
+            "--background", "0000FF", "--color", "FF0000", "--min-font-size", "48");
+
+        exitCode.Should().Be(0, because: error);
+        using var image = Image.Load<Rgba32>(OutputPath);
+        image[0, 0].Should().Be(new Rgba32(0, 0, 255));
+
+        var pixels = new Rgba32[image.Width * image.Height];
+        image.CopyPixelDataTo(pixels);
+        pixels.Should().Contain(new Rgba32(255, 0, 0));
+        pixels.Should().Contain(pixel => pixel.R == 255 && pixel.G > 0 && pixel.G == pixel.B);
+    }
+
+    [Test]
     public void AllWordsFilteredOut_ReportsErrorAndCreatesNoImage()
     {
         var (exitCode, error) = RunCli(["и", "в", "на"], "--allowed-word-classes", "Noun");
