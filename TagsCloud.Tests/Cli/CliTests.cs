@@ -21,11 +21,12 @@ public class CliTests
     {
         var (exitCode, error) = RunCli(["кот", "кот", "собака"]);
 
+        exitCode.Should().Be(0);
+
         using var image = Image.Load<Rgba32>(OutputPath);
         var pixels = new Rgba32[image.Width * image.Height];
         image.CopyPixelDataTo(pixels);
 
-        exitCode.Should().Be(0, because: error);
         Image.DetectFormat(OutputPath).Name.Should().Be("PNG");
         pixels.Any(pixel => pixel != Color.White.ToPixel<Rgba32>()).Should().BeTrue();
     }
