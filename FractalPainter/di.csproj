@@ -11,11 +11,19 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+      <PackageReference Include="Pure.DI" Version="2.5.11">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
     </ItemGroup>
 
     <ItemGroup>
         <None Include="Application/static/index.html" Link="static/index.html" CopyToOutputDirectory="Always">
         </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\CircularCloudVisualizer\CircularCloudVisualizer.csproj" />
     </ItemGroup>
 
 </Project>

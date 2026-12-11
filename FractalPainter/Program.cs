@@ -1,12 +1,21 @@
-﻿using FractalPainting.Application;
-using Microsoft.Extensions.DependencyInjection;
+﻿using FractalPainting.Homework;
+using FractalPainting.Homework.Interfaces;
+using Pure.DI;
 
-var services = new ServiceCollection();
+namespace FractalPainting;
 
-// services.AddSingleton<IApiAction, KochFractalAction>();
-// services.AddSingleton<IApiAction, >();
-//
-// var serviceProvider = services.BuildServiceProvider();
-// var app = serviceProvider.GetRequiredService<App();
+internal class Program
+{
+    internal static void Main()
+    {
+        var config = DI.Setup(nameof(Composition));
 
-await new App().Run();
+        config.Bind<IFileReader>().As(Lifetime.Singleton).To<FileReader>();
+        config.Bind<IWordsProcessor>().As(Lifetime.Singleton).To<WordsProcessor>();
+        // ...
+
+        config.Root<Program>("Root");
+
+        //Composition.Root
+    }
+}
