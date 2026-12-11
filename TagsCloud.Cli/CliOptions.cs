@@ -34,11 +34,11 @@ internal sealed class CliOptions
     };
 
     public Option<string> Shape { get; } = new Option<string>("--shape")
-        {
-            Description = "Форма облака тегов.",
-            DefaultValueFactory = _ => CoreModule.DefaultShape
-        }
-        .AcceptOnlyFromAmong(CoreModule.ShapeNames.ToArray());
+    {
+        Description = "Форма облака тегов.",
+        DefaultValueFactory = _ => CoreModule.DefaultShape
+    }
+    .AcceptOnlyFromAmong(CoreModule.ShapeNames.ToArray());
 
     public Option<string> Scheme { get; } = new Option<string>("--scheme")
     {
