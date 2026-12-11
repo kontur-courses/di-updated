@@ -11,7 +11,7 @@ namespace FractalPainting.Application;
 
 internal sealed class App
 {
-    private const string Endpoint = "http://localhost:8080/";
+    private const string Endpoint = "http://localhost:8081/";
     private readonly HttpListener httpListener;
     private readonly IReadOnlyDictionary<string, IApiAction> routeActions;
 
