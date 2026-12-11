@@ -1,5 +1,6 @@
 using System.CommandLine;
-
+using TagsCloud.Core;
+using TagsCloud.Rendering;
 using TagsCloud.Text.MorphAnalysis;
 
 namespace TagsCloud.Cli;
@@ -35,16 +36,16 @@ internal sealed class CliOptions
     public Option<string> Shape { get; } = new Option<string>("--shape")
         {
             Description = "Форма облака тегов.",
-            DefaultValueFactory = _ => "round"
+            DefaultValueFactory = _ => CoreModule.DefaultShape
         }
-        .AcceptOnlyFromAmong("round", "galaxy", "rectangular", "heart");
+        .AcceptOnlyFromAmong(CoreModule.ShapeNames.ToArray());
 
     public Option<string> Scheme { get; } = new Option<string>("--scheme")
     {
         Description = "Цветовая схема.",
-        DefaultValueFactory = _ => "single"
+        DefaultValueFactory = _ => RenderingModule.DefaultScheme
     }
-    .AcceptOnlyFromAmong("single", "random", "shade");
+    .AcceptOnlyFromAmong(RenderingModule.SchemeNames.ToArray());
 
     public Option<string> Background { get; } = new("--background")
     {
