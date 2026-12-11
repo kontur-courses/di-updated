@@ -14,8 +14,10 @@ internal sealed class CliOptions
 
     public Option<FileInfo> Output { get; } = new("--output")
     {
-        Required = true,
-        Description = "Путь к изображению (.png)."
+        Description = "Путь к изображению.",
+        DefaultValueFactory = _ => new FileInfo(Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory,
+                "..", "..", "..", "..", "CloudExamples", $"{Guid.NewGuid()}.png")))
     };
 
     public Option<string> Font { get; } = new("--font")

@@ -19,6 +19,7 @@ static void Generate(FileInfo input, FileInfo output, AppSettings settings)
     using var container = builder.Build();
     using var image = container.Resolve<TagCloudGenerator>().Generate(input.FullName);
 
+    output.Directory?.Create();
     container.Resolve<ImageSaver>().Save(image, output.FullName);
 
     Console.WriteLine(output.FullName);
