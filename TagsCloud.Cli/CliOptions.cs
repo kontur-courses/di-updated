@@ -26,6 +26,12 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => "Arial"
     };
 
+    public Option<bool> Compact { get; } = new("--compact")
+    {
+        Description = "Использовать компактный режим.",
+        DefaultValueFactory = _ => false
+    };
+
     public Option<string> Shape { get; } = new Option<string>("--shape")
         {
             Description = "Форма облака тегов.",

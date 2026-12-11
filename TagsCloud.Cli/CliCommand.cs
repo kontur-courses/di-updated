@@ -15,7 +15,7 @@ internal static class CliCommand
         {
             options.Input, options.Output, options.Font, options.Scheme, options.Background, options.Color,
             options.MinFontSize, options.MaxFontSize, options.Padding, options.AllowedWordClasses, options.TagGap,
-            options.Shape
+            options.Shape, options.Compact
         };
 
         command.SetAction(result => Execute(result, options, run));
@@ -33,6 +33,7 @@ internal static class CliCommand
                 throw new FileNotFoundException($"Файл не найден: {inputFile.FullName}");
 
             var settings = new AppSettings(
+                Compact: result.GetValue(options.Compact)!,
                 CloudShape: result.GetValue(options.Shape)!,
                 Tag: new TagSettings(
                     result.GetValue(options.Font)!,

@@ -6,7 +6,7 @@ using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core;
 
-public class CoreModule(string cloudShape) : Module
+public class CoreModule(string cloudShape, bool compact) : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
@@ -25,7 +25,12 @@ public class CoreModule(string cloudShape) : Module
             .Keyed<IPlacementPointSource>("round");
 
         builder.Register(c => c.ResolveKeyed<IPlacementPointSource>(cloudShape));
-        builder.RegisterType<RectangleCompactor>().As<IRectangleCompactor>();
+
+        builder.RegisterType<NoRectangleCompactor>().Keyed<IRectangleCompactor>(false);
+        builder.RegisterType<RectangleCompactor>().Keyed<IRectangleCompactor>(true);
+
+        builder.Register(c => c.ResolveKeyed<IRectangleCompactor>(compact));
+
         builder.RegisterType<CloudLayouter>();
     }
 }

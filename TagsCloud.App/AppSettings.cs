@@ -5,6 +5,7 @@ using TagsCloud.Text.MorphAnalysis;
 namespace TagsCloud.App;
 
 public record AppSettings(
+    bool Compact,
     string CloudShape,
     TagSettings Tag,
     ImageSettings Image,

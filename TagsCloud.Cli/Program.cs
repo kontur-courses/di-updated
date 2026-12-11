@@ -11,7 +11,7 @@ static void Generate(FileInfo input, FileInfo output, AppSettings settings)
 {
     var builder = new ContainerBuilder();
 
-    builder.RegisterModule(new CoreModule(settings.CloudShape));
+    builder.RegisterModule(new CoreModule(settings.CloudShape, settings.Compact));
     builder.RegisterModule(new TextModule(settings.AllowedWordClasses.ToHashSet()));
     builder.RegisterModule(new RenderingModule(settings.ColorScheme, settings.TagColor));
     builder.RegisterModule(new AppModule(settings));
