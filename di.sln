@@ -1,6 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csproj", "{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}"
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12402.416
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudVisualization", "..\..\Пара5\tdd\cs\TagsCloudVisualization\TagsCloudVisualization.csproj", "{AA5C8980-8EE6-DD41-3294-4C552359365D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCloudGenerator", "WordCloudGenerator\WordCloudGenerator.csproj", "{63F94A4D-5A84-4D95-B268-610266E8A703}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCloudGeneratorConsole", "WordCloudGeneratorConsole\WordCloudGeneratorConsole.csproj", "{13D173D3-F22E-4415-8699-E66031C92D80}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -8,9 +15,23 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA5C8980-8EE6-DD41-3294-4C552359365D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA5C8980-8EE6-DD41-3294-4C552359365D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA5C8980-8EE6-DD41-3294-4C552359365D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA5C8980-8EE6-DD41-3294-4C552359365D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63F94A4D-5A84-4D95-B268-610266E8A703}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63F94A4D-5A84-4D95-B268-610266E8A703}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63F94A4D-5A84-4D95-B268-610266E8A703}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63F94A4D-5A84-4D95-B268-610266E8A703}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13D173D3-F22E-4415-8699-E66031C92D80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13D173D3-F22E-4415-8699-E66031C92D80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13D173D3-F22E-4415-8699-E66031C92D80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13D173D3-F22E-4415-8699-E66031C92D80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6A51CCF6-0655-4D83-A205-38365A13B478}
 	EndGlobalSection
 EndGlobal
