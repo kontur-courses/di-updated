@@ -5,7 +5,7 @@ using TagsCloud.Text.MorphAnalysis;
 namespace TagsCloud.App;
 
 public record AppSettings(
-    FontSettings Font,
+    TagSettings Tag,
     ImageSettings Image,
     IReadOnlyList<PartOfSpeech> AllowedWordClasses,
     string ColorScheme,

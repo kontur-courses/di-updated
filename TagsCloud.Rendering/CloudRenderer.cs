@@ -9,7 +9,7 @@ namespace TagsCloud.Rendering;
 
 public class CloudRenderer(
     ImageSettings imageSettings,
-    FontSettings fontSettings,
+    TagSettings tagSettings,
     IColorScheme colorScheme)
 {
     public Image<Rgba32> Render(IReadOnlyList<Tag> tags)
@@ -25,7 +25,7 @@ public class CloudRenderer(
 
         var image = new Image<Rgba32>(width, height, imageSettings.Background.ToPixel<Rgba32>());
 
-        var family = SystemFonts.Get(fontSettings.Family);
+        var family = SystemFonts.Get(tagSettings.FontFamily);
         image.Mutate(ctx => ctx.Paint(canvas =>
         {
             for (var i = 0; i < tags.Count; i++)

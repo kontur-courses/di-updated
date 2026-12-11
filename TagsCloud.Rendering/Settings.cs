@@ -4,4 +4,4 @@ namespace TagsCloud.Rendering;
 
 public record ImageSettings(int Padding, Color Background);
 
-public record FontSettings(string Family, int MinSize, int MaxSize);
+public record TagSettings(string FontFamily, int MinSize, int MaxSize, int TagGap);

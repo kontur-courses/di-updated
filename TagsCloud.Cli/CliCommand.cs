@@ -14,7 +14,7 @@ internal static class CliCommand
         var command = new RootCommand("Генератор облака слов")
         {
             options.Input, options.Output, options.Font, options.Scheme, options.Background, options.Color,
-            options.MinFontSize, options.MaxFontSize, options.Padding, options.AllowedWordClasses
+            options.MinFontSize, options.MaxFontSize, options.Padding, options.AllowedWordClasses, options.TagGap
         };
 
         command.SetAction(result => Execute(result, options, run));
@@ -35,10 +35,11 @@ internal static class CliCommand
                 throw new ArgumentException("Для выходного файла укажите расширение .png.");
 
             var settings = new AppSettings(
-                Font: new FontSettings(
+                Tag: new TagSettings(
                     result.GetValue(options.Font)!,
                     result.GetValue(options.MinFontSize)!,
-                    result.GetValue(options.MaxFontSize)!),
+                    result.GetValue(options.MaxFontSize)!,
+                    result.GetValue(options.TagGap)!),
 
                 Image: new ImageSettings(
                     result.GetValue(options.Padding)!,
@@ -50,8 +51,8 @@ internal static class CliCommand
 
                 TagColor: Color.ParseHex(result.GetValue(options.Color)!));
 
-            if (!SystemFonts.TryGet(settings.Font.Family, out _))
-                throw new ArgumentException($"Шрифт не установлен: {settings.Font.Family}");
+            if (!SystemFonts.TryGet(settings.Tag.FontFamily, out _))
+                throw new ArgumentException($"Шрифт не установлен: {settings.Tag.FontFamily}");
 
             run(inputFile, outputFile, settings);
 

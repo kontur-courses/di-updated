@@ -67,6 +67,12 @@ internal sealed class CliOptions
         "Отступ от края изображения.",
         16);
 
+    public Option<int> TagGap { get; } = new ("--tag-gap")
+    {
+        Description = "Расстояние между тегами.",
+        DefaultValueFactory = _ => 20,
+    };
+
     private static Option<int> PositiveIntOption(string name, string description, int defaultValue)
         => new(name)
         {
