@@ -6,12 +6,25 @@ using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core;
 
-public class CoreModule : Module
+public class CoreModule(string cloudShape) : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
         builder.Register(_ => Point.Empty);
-        builder.RegisterType<GalaxySpiral>().As<IPlacementPointSource>();
+
+        builder.RegisterType<GalaxySpiral>()
+            .Keyed<IPlacementPointSource>("galaxy");
+
+        builder.RegisterType<HeartSpiral>()
+            .Keyed<IPlacementPointSource>("heart");
+
+        builder.RegisterType<RectangularSpiral>()
+            .Keyed<IPlacementPointSource>("rectangular");
+
+        builder.RegisterType<RoundSpiral>()
+            .Keyed<IPlacementPointSource>("round");
+
+        builder.Register(c => c.ResolveKeyed<IPlacementPointSource>(cloudShape));
         builder.RegisterType<RectangleCompactor>().As<IRectangleCompactor>();
         builder.RegisterType<CloudLayouter>();
     }

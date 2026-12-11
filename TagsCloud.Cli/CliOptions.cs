@@ -24,6 +24,13 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => "Arial"
     };
 
+    public Option<string> Shape { get; } = new Option<string>("--shape")
+        {
+            Description = "Форма облака тегов.",
+            DefaultValueFactory = _ => "round"
+        }
+        .AcceptOnlyFromAmong("round", "galaxy", "rectangular", "heart");
+
     public Option<string> Scheme { get; } = new Option<string>("--scheme")
     {
         Description = "Цветовая схема.",
