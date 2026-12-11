@@ -12,7 +12,7 @@ public class ExcludedWordsFilterTests
     [Test]
     public void IsAllowed_ShouldReturnFalse_WhenWordIsExcluded_Test()
     {
-        var settings = new PreprocessingSettings(["облако", "тег"]);
+        var settings = new PreprocessingSettings(["облако", "тег"], 10);
 
         filter
             .IsAllowed("тег", settings)

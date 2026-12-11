@@ -18,6 +18,7 @@ public class OptionsConverterTests
         {
             InputPath = "words.txt",
             OutputPath = "cloud.png",
+            MaxWordsCount = 50,
             FontFamilyName = "Times New Roman",
             MinFontSize = 8,
             MaxFontSize = 40,
@@ -35,6 +36,9 @@ public class OptionsConverterTests
             .Convert(options)
             .Settings;
 
+        settings.Preprocessing.MaxWordsCount
+            .Should()
+            .Be(50);
         settings.Font
             .Should()
             .BeEquivalentTo(new { FamilyName = "Times New Roman", MinSize = 8f, MaxSize = 40f });

@@ -13,6 +13,9 @@ public sealed class Options
     [Option("exclude", HelpText = "File with words that must not get into the cloud, one per line")]
     public string? ExcludedWordsPath { get; init; }
 
+    [Option("max-words", HelpText = "Max number of the most frequent words in the cloud")]
+    public int? MaxWordsCount { get; init; }
+
     [Option("font", HelpText = "Font family name, for example Arial")]
     public string? FontFamilyName { get; init; }
 

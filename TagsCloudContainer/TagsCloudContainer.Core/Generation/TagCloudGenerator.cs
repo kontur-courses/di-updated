@@ -34,14 +34,19 @@ public sealed class TagCloudGenerator : ITagCloudGenerator
 
         var settings = request.Settings;
         var imageSaver = imageSaverSelector.Select(request.OutputPath);
+        
         var rawWords = textReaderSelector
             .Select(request.InputPath)
             .ReadWords(request.InputPath);
-        var words = wordPreprocessor.Preprocess(rawWords, settings.Preprocessing);
+        
+        var words = wordPreprocessor
+            .Preprocess(rawWords, settings.Preprocessing)
+            .Take(settings.Preprocessing.MaxWordsCount);
+        
         var frequencies = frequencyCounter.Count(words);
         if (frequencies.Count == 0)
             throw new InvalidOperationException(
-                $"File '{request.InputPath}' hasn't got words left after preprocessing");
+                $"File '{request.InputPath}' hasn't got words left after preprocesing");
 
         var tags = tagsBuilder.Build(frequencies, settings.Font, settings.Layout);
         using var image = renderer.Render(tags, settings.Font.FamilyName, settings.Render);

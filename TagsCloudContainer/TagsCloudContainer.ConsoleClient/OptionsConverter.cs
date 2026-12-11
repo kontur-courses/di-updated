@@ -25,8 +25,10 @@ public sealed class OptionsConverter(TextReaderSelector textReaderSelector)
 
     private PreprocessingSettings CreatePreprocessingSettings(Options options)
     {
+        var defaults = PreprocessingSettings.Default;
+        var maxWordsCount = options.MaxWordsCount ?? defaults.MaxWordsCount;
         if (options.ExcludedWordsPath is null)
-            return PreprocessingSettings.Default;
+            return new PreprocessingSettings(defaults.ExcludedWords, maxWordsCount);
 
         var excludedWords = textReaderSelector
             .Select(options.ExcludedWordsPath)
@@ -34,7 +36,7 @@ public sealed class OptionsConverter(TextReaderSelector textReaderSelector)
             .Select(word => word.Trim())
             .Where(word => word.Length > 1);
         
-        return new PreprocessingSettings(excludedWords);
+        return new PreprocessingSettings(excludedWords, maxWordsCount);
     }
 
     private static FontSettings CreateFontSettings(Options options)
