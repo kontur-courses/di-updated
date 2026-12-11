@@ -1,8 +1,8 @@
-using SixLabors.ImageSharp;
 using FluentAssertions;
+using SixLabors.ImageSharp;
 using TagsCloud.Core.PlacementPointSource;
 
-namespace TagsCloud.Core.Tests;
+namespace TagsCloud.Tests.Core;
 
 [TestFixture]
 public class RoundSpiralTests

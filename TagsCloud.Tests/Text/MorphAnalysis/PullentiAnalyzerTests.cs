@@ -1,7 +1,7 @@
-﻿using TagsCloud.Text.MorphAnalysis;
-using FluentAssertions;
+﻿using FluentAssertions;
+using TagsCloud.Text.MorphAnalysis;
 
-namespace TagsCloud.Text.Tests.MorphAnalysis;
+namespace TagsCloud.Tests.Text.MorphAnalysis;
 
 [TestFixture]
 public class PullentiAnalyzerTests

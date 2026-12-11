@@ -4,9 +4,9 @@ using NUnit.Framework.Interfaces;
 using TagsCloud.Core.Compact;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.PlacementPointSource;
-using TagsCloud.Core.Tests.Visualization;
+using TagsCloud.Tests.Core.Visualization;
 
-namespace TagsCloud.Core.Tests;
+namespace TagsCloud.Tests.Core;
 
 [TestFixture]
 public class CloudLayouterTests

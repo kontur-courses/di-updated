@@ -16,6 +16,7 @@
         <PackageReference Include="NUnit" Version="4.3.2"/>
         <PackageReference Include="NUnit.Analyzers" Version="4.7.0"/>
         <PackageReference Include="NUnit3TestAdapter" Version="5.0.0"/>
+        <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
     </ItemGroup>
 
     <ItemGroup>
@@ -23,7 +24,15 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\TagsCloud.App\TagsCloud.App.csproj" />
+      <ProjectReference Include="..\TagsCloud.Cli\TagsCloud.Cli.csproj" />
+      <ProjectReference Include="..\TagsCloud.Core\TagsCloud.Core.csproj" />
+      <ProjectReference Include="..\TagsCloud.Rendering\TagsCloud.Rendering.csproj" />
       <ProjectReference Include="..\TagsCloud.Text\TagsCloud.Text.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Text\" />
     </ItemGroup>
 
 </Project>

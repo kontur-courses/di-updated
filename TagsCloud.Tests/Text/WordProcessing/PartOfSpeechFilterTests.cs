@@ -3,7 +3,7 @@ using TagsCloud.Text.WordProcessing;
 using FakeItEasy;
 using TagsCloud.Text.MorphAnalysis;
 
-namespace TagsCloud.Text.Tests.WordProcessing;
+namespace TagsCloud.Tests.Text.WordProcessing;
 
 [TestFixture]
 public class PartOfSpeechFilterTests

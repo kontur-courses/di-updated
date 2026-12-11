@@ -2,7 +2,7 @@
 using FluentAssertions;
 using TagsCloud.Text.WordReading;
 
-namespace TagsCloud.Text.Tests.WordReading;
+namespace TagsCloud.Tests.Text.WordReading;
 
 [TestFixture]
 public class TxtWordReaderTests

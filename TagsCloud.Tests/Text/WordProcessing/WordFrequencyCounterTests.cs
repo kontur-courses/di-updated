@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using TagsCloud.Text.WordProcessing;
 
-namespace TagsCloud.Text.Tests.WordProcessing;
+namespace TagsCloud.Tests.Text.WordProcessing;
 
 [TestFixture]
 public class WordFrequencyCounterTests

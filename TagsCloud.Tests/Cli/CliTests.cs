@@ -1,9 +1,9 @@
 using System.Diagnostics;
+using FluentAssertions;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using FluentAssertions;
 
-namespace TagsCloud.App.Tests;
+namespace TagsCloud.Tests.Cli;
 
 public class CliTests
 {

@@ -1,8 +1,9 @@
 ﻿using FluentAssertions;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using TagsCloud.Rendering;
 
-namespace TagsCloud.Rendering.Text;
+namespace TagsCloud.Tests.Rendering;
 
 [TestFixture]
 public class ImageSaverTests
