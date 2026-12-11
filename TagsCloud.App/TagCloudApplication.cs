@@ -1,0 +1,24 @@
+using Autofac;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using TagsCloud.Core;
+using TagsCloud.Rendering;
+
+namespace TagsCloud.App;
+
+public static class TagCloudApplication
+{
+    public static string DefaultShape => CoreModule.DefaultShape;
+    public static IEnumerable<string> ShapeNames => CoreModule.ShapeNames;
+    public static string DefaultScheme => RenderingModule.DefaultScheme;
+    public static IEnumerable<string> SchemeNames => RenderingModule.SchemeNames;
+
+    public static Image<Rgba32> Generate(string inputPath, AppSettings settings)
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterModule(new AppModule(settings));
+
+        using var container = builder.Build();
+        return container.Resolve<TagCloudGenerator>().Generate(inputPath);
+    }
+}
