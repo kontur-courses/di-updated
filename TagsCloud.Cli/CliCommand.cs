@@ -31,9 +31,6 @@ internal static class CliCommand
             if (!inputFile.Exists)
                 throw new FileNotFoundException($"Файл не найден: {inputFile.FullName}");
 
-            if (!outputFile.Extension.Equals(".png", StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException("Для выходного файла укажите расширение .png.");
-
             var settings = new AppSettings(
                 Tag: new TagSettings(
                     result.GetValue(options.Font)!,

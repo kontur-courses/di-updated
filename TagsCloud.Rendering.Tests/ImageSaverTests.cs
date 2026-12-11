@@ -1,7 +1,6 @@
 ﻿using FluentAssertions;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using TagsCloud.Rendering.ImageSaving;
 
 namespace TagsCloud.Rendering.Text;
 
