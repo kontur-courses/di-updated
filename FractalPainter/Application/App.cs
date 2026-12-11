@@ -15,18 +15,18 @@ internal sealed class App
     private readonly HttpListener httpListener;
     private readonly IReadOnlyDictionary<string, IApiAction> routeActions;
 
-    public App() : this(
-        new IApiAction[]
-        {
-            new KochFractalAction(),
-            new DragonFractalAction(),
-            new UpdateImageSettingsAction(),
-            new GetImageSettingsAction(),
-            new UpdatePaletteSettingsAction(),
-            new GetPaletteSettingsAction()
-        })
-    {
-    }
+    //public App() : this(
+    //    new IApiAction[]
+    //    {
+    //        new KochFractalAction(),
+    //        new DragonFractalAction(),
+    //        new UpdateImageSettingsAction(),
+    //        new GetImageSettingsAction(),
+    //        new UpdatePaletteSettingsAction(),
+    //        new GetPaletteSettingsAction()
+    //    })
+    //{
+    //}
 
     public App(IEnumerable<IApiAction> actions)
     {
