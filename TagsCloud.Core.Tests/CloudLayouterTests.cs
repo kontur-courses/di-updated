@@ -18,7 +18,7 @@ public class CloudLayouterTests
     {
         _layouter = new CloudLayouter(
             Point.Empty,
-            new ArchimedeanSpiral(Point.Empty),
+            new RoundSpiral(Point.Empty),
             new RectangleCompactor());
     }
 
@@ -59,7 +59,7 @@ public class CloudLayouterTests
     {
         var center = new Point(x, y);
 
-        _layouter = new CloudLayouter(center, new ArchimedeanSpiral(center), new RectangleCompactor());
+        _layouter = new CloudLayouter(center, new RoundSpiral(center), new RectangleCompactor());
 
         var size = new Size(100, 50);
         var rectangle = _layouter.PutNextRectangle(size);

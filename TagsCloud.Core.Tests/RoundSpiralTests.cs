@@ -5,14 +5,14 @@ using TagsCloud.Core.PlacementPointSource;
 namespace TagsCloud.Core.Tests;
 
 [TestFixture]
-public class ArchimedeanSpiralTests
+public class RoundSpiralTests
 {
     [TestCase(0, 0)]
     [TestCase(100, -50)]
     public void GetPoints_FirstPoint_IsSpiralCenter(int x, int y)
     {
         var center = new Point(x, y);
-        var spiral = new ArchimedeanSpiral(center);
+        var spiral = new RoundSpiral(center);
 
         var firstPoint = spiral.GetPoints().First();
 
@@ -27,7 +27,7 @@ public class ArchimedeanSpiralTests
         const double maxRadialDeviation = 1.0;
 
         var center = Point.Empty;
-        var spiral = new ArchimedeanSpiral(center, spiralStep);
+        var spiral = new RoundSpiral(center, spiralStep);
         var turnDistance = 2 * Math.PI * spiralStep;
 
         var radii = spiral.GetPoints()
@@ -47,7 +47,7 @@ public class ArchimedeanSpiralTests
     [TestCase(double.PositiveInfinity)]
     public void Constructor_StepIsNotPositiveOrInfinite_ThrowsArgumentOutOfRangeException(double spiralStep)
     {
-        Action act = () => new ArchimedeanSpiral(Point.Empty, spiralStep: spiralStep);
+        Action act = () => new RoundSpiral(Point.Empty, spiralStep: spiralStep);
 
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
@@ -58,7 +58,7 @@ public class ArchimedeanSpiralTests
     [TestCase(double.PositiveInfinity)]
     public void Constructor_PointSpacingIsNotPositiveOrInfinite_ThrowsArgumentOutOfRangeException(double pointSpacing)
     {
-        Action act = () => new ArchimedeanSpiral(Point.Empty, pointSpacing: pointSpacing);
+        Action act = () => new RoundSpiral(Point.Empty, pointSpacing: pointSpacing);
 
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
