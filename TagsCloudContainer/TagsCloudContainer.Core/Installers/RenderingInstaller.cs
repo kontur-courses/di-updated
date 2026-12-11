@@ -10,6 +10,7 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
     {
         BindCyclicColorScheme();
         BindFrequencyColorScheme();
+        BindGradientColorScheme();
         BindColorSchemeSelector();
         BindCloudRenderer();
         BindPngImageSaver();
@@ -31,6 +32,15 @@ public sealed class RenderingInstaller : Installer<RenderingInstaller>
         Container
             .Bind<IColorScheme>()
             .To<FrequencyColorScheme>()
+            .AsSingle();
+    }
+
+    
+    private void BindGradientColorScheme()
+    {
+        Container
+            .Bind<IColorScheme>()
+            .To<GradientColorScheme>()
             .AsSingle();
     }
 
