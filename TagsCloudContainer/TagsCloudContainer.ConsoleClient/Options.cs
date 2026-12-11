@@ -25,6 +25,9 @@ public sealed class Options
     [Option("max-font-size", HelpText = "Font size of the most frequent word in pixels")]
     public float? MaxFontSize { get; init; }
 
+    [Option("font-scale", HelpText = "How font size grow with word frequency - linear or logarithm")]
+    public string? FontScaleName { get; init; }
+
     [Option("width", HelpText = "Image width in pixels")]
     public int? ImageWidth { get; init; }
 

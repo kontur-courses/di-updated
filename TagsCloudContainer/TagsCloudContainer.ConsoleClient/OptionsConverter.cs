@@ -46,7 +46,8 @@ public sealed class OptionsConverter(TextReaderSelector textReaderSelector)
         return new FontSettings(
             options.FontFamilyName ?? defaults.FamilyName,
             options.MinFontSize ?? defaults.MinSize,
-            options.MaxFontSize ?? defaults.MaxSize);
+            options.MaxFontSize ?? defaults.MaxSize,
+            options.FontScaleName ?? defaults.ScaleName);
     }
 
     private static LayoutSettings CreateLayoutSettings(Options options)

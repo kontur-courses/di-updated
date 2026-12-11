@@ -22,6 +22,7 @@ public class OptionsConverterTests
             FontFamilyName = "Times New Roman",
             MinFontSize = 8,
             MaxFontSize = 40,
+            FontScaleName = "logarithm",
             ImageWidth = 640,
             ImageHeight = 480,
             BackgroundColorName = "Black",
@@ -41,7 +42,7 @@ public class OptionsConverterTests
             .Be(50);
         settings.Font
             .Should()
-            .BeEquivalentTo(new { FamilyName = "Times New Roman", MinSize = 8f, MaxSize = 40f });
+            .BeEquivalentTo(new { FamilyName = "Times New Roman", MinSize = 8f, MaxSize = 40f, ScaleName = "logarithm" });
         settings.Layout
             .Should()
             .BeEquivalentTo(new { AlgorithmName = "circular", DistanceBetweenTurns = 5d, AngleStepRadians = 0.3 });

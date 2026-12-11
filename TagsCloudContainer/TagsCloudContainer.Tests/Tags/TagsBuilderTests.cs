@@ -9,10 +9,10 @@ namespace TagsCloudContainer.Tests.Tags;
 [TestFixture]
 public class TagsBuilderTests
 {
-    private static readonly FontSettings fontSettings = new("Arial", 10, 50);
+    private static readonly FontSettings fontSettings = new("Arial", 10, 50, LinearFontSizeCalculator.Name);
 
     private readonly TagsBuilder builder = new(
-        new LinearFontSizeCalculator(),
+        new FontSizeCalculatorSelector([new LinearFontSizeCalculator()]),
         new GraphicsWordMeasurer(),
         new CloudLayouterFactorySelector([new CircularCloudLayouterFactory()]));
 

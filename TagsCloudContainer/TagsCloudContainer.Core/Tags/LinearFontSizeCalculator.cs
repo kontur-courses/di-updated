@@ -4,6 +4,10 @@ namespace TagsCloudContainer.Core.Tags;
 
 public sealed class LinearFontSizeCalculator : IFontSizeCalculator
 {
+    public const string Name = "linear";
+
+    public string ScaleName => Name;
+
     public float Calculate(int frequency, FrequencyRange range, FontSettings settings)
     {
         ArgumentNullException.ThrowIfNull(range);

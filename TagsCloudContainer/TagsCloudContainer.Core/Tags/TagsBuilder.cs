@@ -5,14 +5,14 @@ namespace TagsCloudContainer.Core.Tags;
 
 public sealed class TagsBuilder
 {
-    private readonly IFontSizeCalculator fontSizeCalculator;
+    private readonly FontSizeCalculatorSelector fontSizeCalculatorSelector;
     private readonly IWordMeasurer wordMeasurer;
     private readonly CloudLayouterFactorySelector layouterFactorySelector;
 
-    public TagsBuilder(IFontSizeCalculator fontSizeCalculator, IWordMeasurer wordMeasurer,
+    public TagsBuilder(FontSizeCalculatorSelector fontSizeCalculatorSelector, IWordMeasurer wordMeasurer,
         CloudLayouterFactorySelector layouterFactorySelector)
     {
-        this.fontSizeCalculator = fontSizeCalculator;
+        this.fontSizeCalculatorSelector = fontSizeCalculatorSelector;
         this.wordMeasurer = wordMeasurer;
         this.layouterFactorySelector = layouterFactorySelector;
     }
@@ -27,17 +27,18 @@ public sealed class TagsBuilder
             throw new ArgumentException("Can't build tags without words", nameof(words));
 
         var range = new FrequencyRange(words.Min(word => word.Count), words.Max(word => word.Count));
+        var fontSizeCalculator = fontSizeCalculatorSelector.Select(fontSettings.ScaleName);
         var layouter = layouterFactorySelector
             .Select(layoutSettings.AlgorithmName)
             .Create(layoutSettings);
 
         return words
-            .Select(word => CreateTag(word, range, fontSettings, layouter))
+            .Select(word => CreateTag(word, range, fontSettings, fontSizeCalculator, layouter))
             .ToList();
     }
 
     private Tag CreateTag(WordFrequency word, FrequencyRange range, FontSettings fontSettings,
-        ICloudLayouter layouter)
+        IFontSizeCalculator fontSizeCalculator, ICloudLayouter layouter)
     {
         var fontSize = fontSizeCalculator.Calculate(word.Count, range, fontSettings);
         var size = wordMeasurer.Measure(word.Word, fontSettings.FamilyName, fontSize);

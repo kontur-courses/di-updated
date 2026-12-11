@@ -8,7 +8,7 @@ namespace TagsCloudContainer.Tests.Tags;
 [TestFixture]
 public class LinearFontSizeCalculatorTests
 {
-    private static readonly FontSettings fontSettings = new("Arial", 10, 50);
+    private static readonly FontSettings fontSettings = new("Arial", 10, 50, LinearFontSizeCalculator.Name);
     private static readonly FrequencyRange range = new(1, 5);
 
     private readonly LinearFontSizeCalculator calculator = new();

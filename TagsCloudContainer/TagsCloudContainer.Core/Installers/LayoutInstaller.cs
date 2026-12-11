@@ -11,7 +11,9 @@ public sealed class LayoutInstaller : Installer<LayoutInstaller>
         BindCircularCloudLayouterFactory();
         BindRowsCloudLayouterFactory();
         BindCloudLayouterFactorySelector();
-        BindFontSizeCalculator();
+        BindLinearFontSizeCalculator();
+        BindLogarithmFontSizeCalculator();
+        BindFontSizeCalculatorSelector();
         BindWordMeasurer();
         BindTagsBuilder();
     }
@@ -40,11 +42,26 @@ public sealed class LayoutInstaller : Installer<LayoutInstaller>
             .AsSingle();
     }
 
-    private void BindFontSizeCalculator()
+    private void BindLinearFontSizeCalculator()
     {
         Container
             .Bind<IFontSizeCalculator>()
             .To<LinearFontSizeCalculator>()
+            .AsSingle();
+    }
+
+    private void BindLogarithmFontSizeCalculator()
+    {
+        Container
+            .Bind<IFontSizeCalculator>()
+            .To<LogarithmFontSizeCalculator>()
+            .AsSingle();
+    }
+
+    private void BindFontSizeCalculatorSelector()
+    {
+        Container
+            .Bind<FontSizeCalculatorSelector>()
             .AsSingle();
     }
 
