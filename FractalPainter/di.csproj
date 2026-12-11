@@ -10,12 +10,28 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="Autofac" Version="9.3.5" />
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
     </ItemGroup>
 
     <ItemGroup>
         <None Include="Application/static/index.html" Link="static/index.html" CopyToOutputDirectory="Always">
         </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="app.Designer.cs">
+        <DesignTimeSharedInput>True</DesignTimeSharedInput>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>app.settings</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="app.settings">
+        <Generator>SettingsSingleFileGenerator</Generator>
+        <LastGenOutput>app.Designer.cs</LastGenOutput>
+      </None>
     </ItemGroup>
 
 </Project>
