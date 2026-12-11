@@ -22,7 +22,6 @@ public class RenderingModule(string colorScheme, Color tagColor) : Module
         builder.RegisterType<FontSizeCalculator>();
         builder.RegisterType<TagSizeMeasurer>();
         builder.RegisterType<CloudRenderer>();
-        builder.RegisterType<ImageSaver>();
 
         foreach (var (name, type) in Schemes)
             builder.RegisterType(type).Keyed<IColorScheme>(name);

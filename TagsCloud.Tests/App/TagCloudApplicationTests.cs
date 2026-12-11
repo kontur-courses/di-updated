@@ -18,10 +18,14 @@ public class TagCloudApplicationTests
     public void TearDown() => _directory.Delete(recursive: true);
 
     [Test]
-    public void Generate_SameInputWithDifferentSettings_ReturnsIndependentImages()
+    public void Generate_RepeatingInputAfterAnotherCloud_ReproducesFirstImage()
     {
         var input = Path.Combine(_directory.FullName, "words.txt");
-        File.WriteAllText(input, "кот собака");
+        File.WriteAllText(input, "кот кот собака лиса мышь");
+
+        var otherInput = Path.Combine(_directory.FullName, "other.txt");
+        File.WriteAllText(otherInput, "дом");
+
         var settings = new AppSettings(false,
             TagCloudApplication.DefaultShape,
             new TagSettings("Arial", 20, 40, 0),
@@ -31,14 +35,16 @@ public class TagCloudApplicationTests
             Color.Red);
 
         using var first = TagCloudApplication.Generate(input, settings);
-        using var second = TagCloudApplication.Generate(input, settings with
-        {
-            CloudShape = "heart",
-            Compact = true,
-            Image = settings.Image with { Background = Color.Blue }
-        });
+        using var other = TagCloudApplication.Generate(otherInput, settings);
+        using var repeated = TagCloudApplication.Generate(input, settings);
 
-        first[0, 0].Should().Be(Color.White.ToPixel<Rgba32>());
-        second[0, 0].Should().Be(Color.Blue.ToPixel<Rgba32>());
+        var expected = new Rgba32[first.Width * first.Height];
+        var actual = new Rgba32[repeated.Width * repeated.Height];
+        first.CopyPixelDataTo(expected);
+        repeated.CopyPixelDataTo(actual);
+
+        other.Size.Should().NotBe(first.Size);
+        repeated.Size.Should().Be(first.Size);
+        actual.Should().Equal(expected);
     }
 }
