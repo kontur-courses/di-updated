@@ -11,7 +11,7 @@ public class CoreModule : Module
     protected override void Load(ContainerBuilder builder)
     {
         builder.Register(_ => Point.Empty);
-        builder.RegisterType<HeartSpiral>().As<IPlacementPointSource>();
+        builder.RegisterType<GalaxySpiral>().As<IPlacementPointSource>();
         builder.RegisterType<RectangleCompactor>().As<IRectangleCompactor>();
         builder.RegisterType<CloudLayouter>();
     }
