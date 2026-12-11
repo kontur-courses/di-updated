@@ -1,9 +1,9 @@
-﻿using FluentAssertions;
-using TagsCloud.Text.WordProcessing;
-using FakeItEasy;
+﻿using FakeItEasy;
+using FluentAssertions;
 using TagsCloud.Text.MorphAnalysis;
+using TagsCloud.Text.WordProcessing;
 
-namespace TagsCloud.Tests.Text.WordProcessing;
+namespace TagsCloud.Tests.Text;
 
 [TestFixture]
 public class PartOfSpeechFilterTests
