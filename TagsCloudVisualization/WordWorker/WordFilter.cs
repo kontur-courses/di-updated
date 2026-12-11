@@ -1,16 +1,21 @@
-﻿namespace TagsCloudVisualization.WordWorker
+﻿using WeCantSpell.Hunspell;
+
+namespace TagsCloudVisualization.WordWorker
 {
     internal class WordFilter : IWordFilter
     {
-        // Тут у меня вопрос.
-        // Стоит ли делать методы для работы с этим hashset'ом или нет?
-        public HashSet<string> StopWords = new HashSet<string>()
-        {"Тут будет куча слов" };
+        public HashSet<string> StopWords = new HashSet<string>();
+
+        public void TakeStopWordsFromFile(string path)
+        {
+            var reader = new TxtFileReader();
+            reader.Read(path).Split(['\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
+                .ToList().ForEach(word => StopWords.Add(word.Trim()));
+
+        }
 
         public bool IsAllowed(string word) => !StopWords.Contains(word);
 
-        // вот типо такого как будто смысла не особо много,
-        // но может быть полезно для расширения функционала
         public bool AddStopWord(string word)
         {
             return StopWords.Add(word);
@@ -19,7 +24,6 @@
         public bool RemoveStopWord(string word)
         {
             return StopWords.Remove(word);
-
         }
     }
 }

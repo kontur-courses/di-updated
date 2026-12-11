@@ -6,3 +6,4 @@
         int Frequency { get; set; }
     }
 }
+    

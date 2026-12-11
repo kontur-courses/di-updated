@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using TagsCloudVisualization.Abstraction;
-using TagsCloudVisualization.FileFormater.WordWorker;
 using TagsCloudVisualization.TakeRectangle.Abstractions;
+using TagsCloudVisualization.WordWorker;
 
 namespace TagsCloudVisualization.TakeRectangle
 {
@@ -31,7 +31,9 @@ namespace TagsCloudVisualization.TakeRectangle
             this.compactor = compactor;
         }
 
-        public IDictionary<string, (Rectangle Rect, Font Font)> Layout(IEnumerable<WordFrequency> frequencies, Font baseFont, Size imageSize)
+        public IDictionary<string, (Rectangle Rect, Font Font)> Layout
+            (IEnumerable<WordFrequency> frequencies,
+            Font baseFont, Size imageSize)
         {
             throw new NotImplementedException();
         }

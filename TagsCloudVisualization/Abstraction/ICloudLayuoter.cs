@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TagsCloudVisualization.FileFormater.WordWorker;
+using TagsCloudVisualization.WordWorker;
 
 namespace TagsCloudVisualization.Abstraction
 {
