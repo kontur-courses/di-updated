@@ -50,13 +50,13 @@ internal sealed class CliOptions
     public Option<string> Background { get; } = new("--background")
     {
         Description = "Цвет фона в HEX.",
-        DefaultValueFactory = _ => "FFFFFF"
+        DefaultValueFactory = _ => "#FFFFFF"
     };
 
     public Option<string> Color { get; } = new("--color")
     {
         Description = "Цвет текста в HEX для single и shade.",
-        DefaultValueFactory = _ => "000000"
+        DefaultValueFactory = _ => "#000000"
     };
 
     public Option<int> MinFontSize { get; } = PositiveIntOption(
