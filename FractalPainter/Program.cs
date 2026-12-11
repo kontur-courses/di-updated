@@ -1,12 +1,26 @@
-﻿using FractalPainting.Application;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Autofac;
+using FractalPainting.Domain.Layout;
 
-var services = new ServiceCollection();
+namespace FractalPainting;
 
-// services.AddSingleton<IApiAction, KochFractalAction>();
-// services.AddSingleton<IApiAction, >();
-//
-// var serviceProvider = services.BuildServiceProvider();
-// var app = serviceProvider.GetRequiredService<App();
-
-await new App().Run();
+public static class Program
+{
+    public static void Main(string[] args)
+    {
+        const string fileName = "input.txt";
+        var filesDirectory = Path.Combine(
+            AppContext.BaseDirectory,
+            "TestData"
+        );
+        var filePath = Path.Combine(filesDirectory, fileName);
+        var builder = new ContainerBuilder();
+        builder.RegisterModule<AppModule>();
+        using var container = builder.Build();
+        
+        var renderer = container.Resolve<WordTagCloudRenderer>();
+        renderer.Draw(
+            outputImagePath: "word-cloud.png",
+            inputWordsPath: filePath
+        );
+    }
+}
