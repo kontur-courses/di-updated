@@ -13,6 +13,7 @@ public class TextModule(IReadOnlySet<PartOfSpeech> allowedPartsOfSpeech) : Modul
         builder.RegisterType<FileWordReader>().As<IWordReader>();
 
         builder.RegisterType<PullentiAnalyzer>().As<IMorphAnalyzer>().SingleInstance();
+        builder.RegisterDecorator<CachedMorphAnalyzer, IMorphAnalyzer>();
 
         builder.Register(c => new PartOfSpeechFilter(
                 c.Resolve<IMorphAnalyzer>(), allowedPartsOfSpeech))

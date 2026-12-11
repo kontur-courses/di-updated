@@ -30,18 +30,6 @@ public class PartOfSpeechFilterTests
     }
 
     [Test]
-    public void Process_CachesAnalysisResult_ForDuplicateWords()
-    {
-        var filter = new PartOfSpeechFilter(_analyzer, new HashSet<PartOfSpeech> { PartOfSpeech.Verb });
-
-        var result = filter.Process(["бежать", "бежать", "дом", "дом"]);
-
-        result.Should().Equal("бежать", "бежать");
-        A.CallTo(() => _analyzer.Analyze("бежать")).MustHaveHappenedOnceExactly();
-        A.CallTo(() => _analyzer.Analyze("дом")).MustHaveHappenedOnceExactly();
-    }
-
-    [Test]
     public void Process_EmptyAllowedPartsOfSpeech_ReturnEmpty()
     {
         var filter = new PartOfSpeechFilter(_analyzer,  new HashSet<PartOfSpeech>());
