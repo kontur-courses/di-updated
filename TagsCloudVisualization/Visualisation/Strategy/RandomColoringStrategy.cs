@@ -2,11 +2,18 @@
 
 namespace TagsCloudVisualization.Visualisation.Strategy
 {
-    internal class RandomColoringStrategy : IColoringStrategy
+    public class RandomColoringStrategy : IColoringStrategy
     {
-        public Color GetColor(string word, int frequency, int maxFrequency)
+        private readonly IReadOnlyList<Color> palette;
+        private readonly Random random;
+
+        public RandomColoringStrategy(IReadOnlyList<Color> palette, Random random)
         {
-            throw new NotImplementedException();
+            this.palette = palette;
+            this.random = random;
         }
+
+        public Color GetColor(string word, int frequency, int maxFrequency) =>
+            palette[random.Next(palette.Count)];
     }
 }

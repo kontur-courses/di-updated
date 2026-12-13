@@ -1,4 +1,6 @@
-﻿namespace TagsCloudVisualization.WordWorker.Abstraction
+﻿using TagsCloudVisualization.WordWorker.Model;
+
+namespace TagsCloudVisualization.WordWorker.Abstraction
 {
     public interface IWordFrequencyCounter
     {

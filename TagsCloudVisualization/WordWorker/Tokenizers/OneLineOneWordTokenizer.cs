@@ -1,6 +1,4 @@
-﻿
-
-namespace TagsCloudVisualization.WordWorker
+﻿namespace TagsCloudVisualization.WordWorker.Tokenizers
 {
     public class OneLineOneWordTokenizer : IWordTokenizer
     {

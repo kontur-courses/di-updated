@@ -6,9 +6,8 @@ namespace TagsCloudVisualization.WordWorker
     {
         public HashSet<string> StopWords = new HashSet<string>();
 
-        public void TakeStopWordsFromFile(string path)
+        public void TakeStopWordsFromFile(string path, IFileReader reader)
         {
-            var reader = new TxtFileReader();
             reader.Read(path).Split(['\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
                 .ToList().ForEach(word => StopWords.Add(word.Trim()));
 

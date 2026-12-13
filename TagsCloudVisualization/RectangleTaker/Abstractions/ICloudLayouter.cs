@@ -8,7 +8,7 @@ using TagsCloudVisualization.WordWorker;
 
 namespace TagsCloudVisualization.Abstraction
 {
-    public interface ICloudLayuoter
+    public interface ICloudLayouter
     {
         IDictionary<string, (Rectangle Rect, Font Font)> Layout(
             IEnumerable<WordFrequency> frequencies,

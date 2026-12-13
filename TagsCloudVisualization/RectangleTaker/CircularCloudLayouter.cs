@@ -1,11 +1,11 @@
 ﻿using System.Drawing;
-using TagsCloudVisualization.Abstraction;
+using TagsCloudVisualization.RectangleTaker.Abstractions;
 using TagsCloudVisualization.TakeRectangle.Abstractions;
 using TagsCloudVisualization.WordWorker;
 
 namespace TagsCloudVisualization.TakeRectangle
 {
-    public class CircularCloudLayouter : ICloudLayuoter
+    public class CircularCloudLayouter : ICloudLayouter
     {
         private readonly Point center;
         private readonly ISpiral spiral;

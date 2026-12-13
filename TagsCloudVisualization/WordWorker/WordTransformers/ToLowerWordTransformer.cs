@@ -1,7 +1,7 @@
 ﻿
 namespace TagsCloudVisualization.WordWorker
 {
-    internal class DefaultWordTransformer : IWordTransformer
+    internal class ToLowerWordTransformer : IWordTransformer
     {
         public string Transform(string word)
         {
