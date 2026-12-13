@@ -10,7 +10,6 @@ namespace TagsCloudVisualization.WordWorker
         {
             reader.Read(path).Split(['\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
                 .ToList().ForEach(word => StopWords.Add(word.Trim()));
-
         }
 
         public bool IsAllowed(string word) => !StopWords.Contains(word);

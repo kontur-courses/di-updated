@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TagsCloudVisualization.WordWorker;
+﻿using System.Drawing;
+using TagsCloudVisualization.WordWorker.Model;
 
-namespace TagsCloudVisualization.Abstraction
+namespace TagsCloudVisualization.RectangleTaker.Abstractions
 {
     public interface ICloudLayouter
     {
-        IDictionary<string, (Rectangle Rect, Font Font)> Layout(
+            IReadOnlyList<PlacedWord> Layout(
             IEnumerable<WordFrequency> frequencies,
             Font baseFont,
             Size imageSize);
     }
+
+
 }

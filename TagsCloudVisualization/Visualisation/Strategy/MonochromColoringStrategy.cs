@@ -2,11 +2,12 @@
 
 namespace TagsCloudVisualization.Visualisation.Strategy
 {
-    internal class MonochromColoringStrategy : IColoringStrategy
+    public class MonochromColoringStrategy : IColoringStrategy
     {
-        public Color GetColor(string word, int frequency, int maxFrequency)
-        {
-            throw new NotImplementedException();
-        }
+        private readonly Color color;
+
+        public MonochromColoringStrategy(Color color) => this.color = color;
+
+        public Color GetColor(string word, int frequency, int maxFrequency) => color;
     }
 }

@@ -1,9 +1,17 @@
-﻿namespace TagsCloudVisualization.WordWorker
+﻿using TagsCloudVisualization.WordWorker.Abstraction;
+
+namespace TagsCloudVisualization.WordWorker.Model
 {
     public record WordFrequency
     {
-        string Word { get; init; }
-        int Frequency { get; set; }
+        public string Word { get; init; }
+        public int Frequency { get; init; }
+
+        public WordFrequency(string word, int frequency)
+        {
+            Word = word;
+            Frequency = frequency;
+        }
     }
 }
     

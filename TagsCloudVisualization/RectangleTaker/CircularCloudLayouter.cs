@@ -1,11 +1,11 @@
 ﻿using System.Drawing;
 using TagsCloudVisualization.RectangleTaker.Abstractions;
 using TagsCloudVisualization.TakeRectangle.Abstractions;
-using TagsCloudVisualization.WordWorker;
+using TagsCloudVisualization.WordWorker.Model;
 
 namespace TagsCloudVisualization.TakeRectangle
 {
-    public class CircularCloudLayouter : ICloudLayouter
+    public class CircularCloudLayouter
     {
         private readonly Point center;
         private readonly ISpiral spiral;
@@ -31,12 +31,7 @@ namespace TagsCloudVisualization.TakeRectangle
             this.compactor = compactor;
         }
 
-        public IDictionary<string, (Rectangle Rect, Font Font)> Layout
-            (IEnumerable<WordFrequency> frequencies,
-            Font baseFont, Size imageSize)
-        {
-            throw new NotImplementedException();
-        }
+
 
         public Rectangle PutNextRectangle(Size rectangleSize)
         {

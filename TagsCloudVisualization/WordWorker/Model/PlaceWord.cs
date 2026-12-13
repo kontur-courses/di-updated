@@ -1,6 +1,8 @@
-﻿namespace TagsCloudVisualization.WordWorker.Model
+﻿using System.Drawing;
+
+namespace TagsCloudVisualization.WordWorker.Model
 {
-    public class PlaceWord
+    public record PlacedWord(string Text, int Frequency, Rectangle Rect, float FontSize)
     {
 
     }
