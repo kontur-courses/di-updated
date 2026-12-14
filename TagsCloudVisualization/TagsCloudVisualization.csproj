@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <None Update="WordWorker\Dictionary\**\*" CopyToOutputDirectory="PreserveNewest" />	  
-	<Compile Include="WordWorker\Dictionary\StopWords.txt" /> 
   </ItemGroup>
 	
   <ItemGroup>

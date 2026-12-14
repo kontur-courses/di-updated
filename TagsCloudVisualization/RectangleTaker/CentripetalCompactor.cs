@@ -1,8 +1,8 @@
 ﻿using System.Drawing;
-using TagsCloudVisualization.TakeRectangle.Abstractions;
+using TagsCloudVisualization.RectangleTaker.Abstractions;
 using TagsCloudVisualization.TakeRectangle.Extentsions;
 
-namespace TagsCloudVisualization.TakeRectangle
+namespace TagsCloudVisualization.RectangleTaker
 {
     public sealed class CentripetalCompactor : ICentripetalCompactor
     {

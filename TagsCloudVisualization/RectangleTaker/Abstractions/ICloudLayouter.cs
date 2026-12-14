@@ -5,10 +5,7 @@ namespace TagsCloudVisualization.RectangleTaker.Abstractions
 {
     public interface ICloudLayouter
     {
-            IReadOnlyList<PlacedWord> Layout(
-            IEnumerable<WordFrequency> frequencies,
-            Font baseFont,
-            Size imageSize);
+            IReadOnlyList<PlacedWord> Layout(IEnumerable<WordFrequency> frequencies);
     }
 
 

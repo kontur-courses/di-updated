@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace TagsCloudVisualization.TakeRectangle.Abstractions
+namespace TagsCloudVisualization.RectangleTaker.Abstractions
 {
     public interface IPlacementStrategy
     {

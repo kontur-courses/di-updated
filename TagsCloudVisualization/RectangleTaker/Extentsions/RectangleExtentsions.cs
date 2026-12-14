@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 
 
-namespace TagsCloudVisualization.TakeRectangle.Extentsions
+namespace TagsCloudVisualization.RectangleTaker.Extentsions
 {
     public static class RectangleExtentsions
     {

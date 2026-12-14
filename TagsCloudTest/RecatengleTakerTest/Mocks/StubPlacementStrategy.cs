@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using TagsCloudVisualization.Abstractions;
+using TagsCloudVisualization.RectangleTaker.Abstractions;
 
-namespace TagsCloudVisualizationTest
+namespace TagsCloudTest.RecatengleTakerTest.Mocks
 {
     public partial class CircularCloudLayouterTests
     {

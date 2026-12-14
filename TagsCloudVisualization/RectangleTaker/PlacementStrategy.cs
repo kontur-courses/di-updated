@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using TagsCloudVisualization.TakeRectangle.Abstractions;
+using TagsCloudVisualization.RectangleTaker.Abstractions;
 
-namespace TagsCloudVisualization.TakeRectangle
+namespace TagsCloudVisualization.RectangleTaker
 {
     public sealed class PlacementStrategy : IPlacementStrategy
     {

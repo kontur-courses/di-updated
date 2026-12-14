@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Drawing.Imaging;
 
-namespace TagsCloudVisualization.Infrastructure.Rendering
+namespace TagsCloudVisualization.Visualisation.ImageSaver
 {
     public class JpegImageSaver : IImageSaver
     {

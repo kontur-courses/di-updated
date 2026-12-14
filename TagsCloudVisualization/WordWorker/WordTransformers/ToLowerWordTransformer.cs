@@ -1,5 +1,4 @@
-﻿
-namespace TagsCloudVisualization.WordWorker
+﻿namespace TagsCloudVisualization.WordWorker.WordTransformers
 {
     internal class ToLowerWordTransformer : IWordTransformer
     {

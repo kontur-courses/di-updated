@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using FluentAssertions;
-using TagsCloudVisualization;
+using TagsCloudVisualization.RectangleTaker;
+
 
 namespace TagsCloudTest.RecatengleTakerTest
 {

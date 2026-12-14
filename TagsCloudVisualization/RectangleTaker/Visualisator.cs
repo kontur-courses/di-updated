@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace TagsCloudVisualization.TakeRectangle
+namespace TagsCloudVisualization.RectangleTaker
 {
     public sealed class Visualisator
     {

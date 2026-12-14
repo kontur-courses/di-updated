@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using TagsCloudVisualization.TakeRectangle.Abstractions;
-using TagsCloudVisualization.TakeRectangle.Extentsions;
-namespace TagsCloudVisualization.TakeRectangle
+using TagsCloudVisualization.RectangleTaker.Abstractions;
+using TagsCloudVisualization.RectangleTaker.Extentsions;
+namespace TagsCloudVisualization.RectangleTaker
 {
     public sealed class ArchimedeanSpiral : ISpiral
     {
