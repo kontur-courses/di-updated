@@ -3,21 +3,19 @@ using TagsCloudVisualization.RectangleTaker.Abstractions;
 
 namespace TagsCloudTest.RecatengleTakerTest.Mocks
 {
-    public partial class CircularCloudLayouterTests
+
+    public sealed class StubPlacementStrategy : IPlacementStrategy
     {
-        private sealed class StubPlacementStrategy : IPlacementStrategy
+        private readonly Rectangle result;
+
+        public StubPlacementStrategy(Rectangle result) => this.result = result;
+
+        public List<List<Rectangle>> PlacedOnEachCall { get; } = new();
+
+        public Rectangle FindPosition(Size size, List<Rectangle> placed, ISpiral spiral)
         {
-            private readonly Rectangle result;
-
-            public StubPlacementStrategy(Rectangle result) => this.result = result;
-
-            public List<List<Rectangle>> PlacedOnEachCall { get; } = new();
-
-            public Rectangle FindPosition(Size size, List<Rectangle> placed, ISpiral spiral)
-            {
-                PlacedOnEachCall.Add(placed.ToList());
-                return result;
-            }
+            PlacedOnEachCall.Add(placed.ToList());
+            return result;
         }
     }
 }

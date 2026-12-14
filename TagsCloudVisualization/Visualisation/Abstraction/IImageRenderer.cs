@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
+using TagsCloudVisualization.WordWorker.Model;
 
 public interface IImageRenderer
 {
-    Image Render(IDictionary<string, (Rectangle Rect, Font Font)> layout, IColoringStrategy coloring);
+    Image Render(IReadOnlyList<PlacedWord> words, IColoringStrategy coloring);
 }

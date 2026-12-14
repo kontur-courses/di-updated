@@ -3,15 +3,12 @@ using TagsCloudVisualization.RectangleTaker.Abstractions;
 
 namespace TagsCloudTest.RecatengleTakerTest.Mocks
 {
-    public partial class CircularCloudLayouterTests
+    public  class StubCompactor : ICentripetalCompactor
     {
-        private sealed class StubCompactor : ICentripetalCompactor
-        {
-            private readonly Rectangle result;
+        private readonly Rectangle result;
 
-            public StubCompactor(Rectangle result) => this.result = result;
+        public StubCompactor(Rectangle result) => this.result = result;
 
-            public Rectangle Compact(Rectangle candidate, List<Rectangle> placed, Point center) => result;
-        }
+        public Rectangle Compact(Rectangle candidate, List<Rectangle> placed, Point center) => result;
     }
 }

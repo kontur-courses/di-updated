@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 using TagsCloudVisualization.RectangleTaker.Abstractions;
-using TagsCloudVisualization.TakeRectangle.Extentsions;
+using TagsCloudVisualization.RectangleTaker.Extentsions;
 
 namespace TagsCloudVisualization.RectangleTaker
 {

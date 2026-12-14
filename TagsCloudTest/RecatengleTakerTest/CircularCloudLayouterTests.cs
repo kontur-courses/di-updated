@@ -7,7 +7,6 @@ using TagsCloudVisualization.RectangleTaker.Abstractions;
 using TagsCloudVisualization.RectangleTaker.Extentsions;
 using TagsCloudTest.RecatengleTakerTest.Mocks;
 
-
 namespace TagsCloudTest.RecatengleTakerTest
 {
     [TestFixture]
