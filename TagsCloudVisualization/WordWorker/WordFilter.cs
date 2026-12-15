@@ -2,7 +2,7 @@
 
 namespace TagsCloudVisualization.WordWorker
 {
-    internal class WordFilter : IWordFilter
+    public class WordFilter : IWordFilter
     {
         public HashSet<string> StopWords = new HashSet<string>();
 
