@@ -1,5 +1,7 @@
 ﻿using System.Drawing;
 using TagsCloudVisualization.WordWorker.Model;
+using TagsCloudVisualization.Visualisation.Abstraction;
+
 
 namespace TagsCloudVisualization.Visualisation
 {

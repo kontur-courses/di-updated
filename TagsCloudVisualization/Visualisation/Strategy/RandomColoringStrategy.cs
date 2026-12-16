@@ -1,4 +1,6 @@
 ﻿using System.Drawing;
+using TagsCloudVisualization.Visualisation.Abstraction;
+
 
 namespace TagsCloudVisualization.Visualisation.Strategy
 {

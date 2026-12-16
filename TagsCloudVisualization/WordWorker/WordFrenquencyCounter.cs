@@ -1,5 +1,4 @@
-﻿
-using TagsCloudVisualization.WordWorker.Abstraction;
+﻿using TagsCloudVisualization.WordWorker.Abstraction;
 using TagsCloudVisualization.WordWorker.Model;
 
 namespace TagsCloudVisualization.WordWorker

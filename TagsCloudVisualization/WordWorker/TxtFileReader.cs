@@ -1,4 +1,6 @@
-﻿namespace TagsCloudVisualization.WordWorker
+﻿using TagsCloudVisualization.WordWorker.Abstraction;
+
+namespace TagsCloudVisualization.WordWorker
 {
     internal class TxtFileReader : IFileReader
     {

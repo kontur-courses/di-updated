@@ -1,4 +1,5 @@
 ﻿using WeCantSpell.Hunspell;
+using TagsCloudVisualization.WordWorker.Abstraction;
 
 
 namespace TagsCloudVisualization.WordWorker.WordTransformers

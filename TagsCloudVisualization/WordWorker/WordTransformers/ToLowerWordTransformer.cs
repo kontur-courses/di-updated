@@ -1,4 +1,6 @@
-﻿namespace TagsCloudVisualization.WordWorker.WordTransformers
+﻿using TagsCloudVisualization.WordWorker.Abstraction;
+
+namespace TagsCloudVisualization.WordWorker.WordTransformers
 {
     public class ToLowerWordTransformer : IWordTransformer
     {

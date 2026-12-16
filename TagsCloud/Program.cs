@@ -1,21 +1,35 @@
-﻿// здесь будет видна работа TagsCloudVisualization
+﻿using Autofac;
+using CommandLine;
+using TagsCloudVisualization;
 
 namespace TagsCloud
 {
-    internal class Program
+    internal static class Program
     {
-        static void Main(string[] args)
+        private static int Main(string[] args) =>
+            Parser.Default.ParseArguments<Options>(args)
+                .MapResult(Run, _ => 1);
+
+        private static int Run(Options options)
         {
+            try
+            {
+                var settings = options.ToSettings();
 
-            var somePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"../","../","../", "en_us.aff");
-            Console.WriteLine(somePath);
+                var builder = new ContainerBuilder();
+                builder.RegisterModule(new TagsCloudModule(settings));
+                using var container = builder.Build();
 
-            //var path = Path.Combine("../" + "../" + "../" + "text.txt");
-            //Console.WriteLine(path);
-            //var textInFile = File.ReadAllText(path);
-            //Console.WriteLine(textInFile);
+                container.Resolve<TagsCloudGenerator>().Generate();
 
-
+                Console.WriteLine($"Облако слов сохранено: {Path.GetFullPath(settings.OutputPath)}");
+                return 0;
+            }
+            catch (Exception exception)
+            {
+                Console.Error.WriteLine($"Ошибка: {exception.GetBaseException().Message}");
+                return 1;
+            }
         }
     }
 }

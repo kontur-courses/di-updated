@@ -1,10 +1,11 @@
 ﻿using WeCantSpell.Hunspell;
+using TagsCloudVisualization.WordWorker.Abstraction;
 
 namespace TagsCloudVisualization.WordWorker
 {
     public class WordFilter : IWordFilter
     {
-        public HashSet<string> StopWords = new HashSet<string>();
+        private HashSet<string> StopWords = new HashSet<string>();
 
         public void TakeStopWordsFromFile(string path, IFileReader reader)
         {

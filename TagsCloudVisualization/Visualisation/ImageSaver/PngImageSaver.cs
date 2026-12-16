@@ -1,5 +1,7 @@
 ﻿using System.Drawing;
 using System.Drawing.Imaging;
+using TagsCloudVisualization.Visualisation.Abstraction;
+
 
 namespace TagsCloudVisualization.Visualisation.ImageSaver
 {

@@ -1,6 +1,10 @@
 ﻿using System.Drawing;
 
-public interface IColoringStrategy
+namespace TagsCloudVisualization.Visualisation.Abstraction
 {
-    Color GetColor(string word, int frequency, int maxFrequency);
+    public interface IColoringStrategy
+    {
+        Color GetColor(string word, int frequency, int maxFrequency);
+    }
+
 }

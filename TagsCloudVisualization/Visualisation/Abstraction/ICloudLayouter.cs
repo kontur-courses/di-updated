@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using TagsCloudVisualization.WordWorker.Model;
 
-namespace TagsCloudVisualization.RectangleTaker.Abstractions
+namespace TagsCloudVisualization.Visualisation.Abstraction
 {
     public interface ICloudLayouter
     {

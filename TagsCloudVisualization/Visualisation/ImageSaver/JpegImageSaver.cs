@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using System.Drawing.Imaging;
+using TagsCloudVisualization.Visualisation.Abstraction;
 
 namespace TagsCloudVisualization.Visualisation.ImageSaver
 {
@@ -29,10 +30,7 @@ namespace TagsCloudVisualization.Visualisation.ImageSaver
             }
 
             var jpegCodec = GetEncoder(ImageFormat.Jpeg);
-            var encoderParameters = new EncoderParameters(1)
-            {
-                Param = [new EncoderParameter(Encoder.Quality, _quality)]
-            };
+            var encoderParameters = new EncoderParameters(1) {Param = [new EncoderParameter(Encoder.Quality, _quality)]};
 
             bitmap.Save(filePath, jpegCodec, encoderParameters);
         }
