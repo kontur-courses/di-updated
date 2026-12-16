@@ -1,8 +1,10 @@
 ﻿using System.Drawing;
 using FluentAssertions;
 using TagsCloudVisualization.Visualisation;
+using TagsCloudVisualization.Visualisation.Abstraction;
 using TagsCloudVisualization.Visualisation.Strategy;
 using TagsCloudVisualization.WordWorker.Model;
+using TagsCloudTest.Mocks;
 
 namespace TagsCloudTest.VisualisationTests
 {

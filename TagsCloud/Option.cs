@@ -1,4 +1,5 @@
 ﻿using CommandLine;
+using System.Collections.Generic;
 using System.Drawing;
 
 namespace TagsCloud
@@ -41,6 +42,14 @@ namespace TagsCloud
             HelpText = "Файл со скучными словами (по одному в строке).")]
         public string StopWords { get; set; } = "";
 
+        [Option("transformers", Default = "lower,base-form",
+            HelpText = "Цепочка обработки слов через запятую, применяется слева направо: lower, base-form.")]
+        public string Transformers { get; set; } = "";
+
+        [Option("dictionary", Default = AppSettings.DefaultDictionaryPath,
+            HelpText = "Словарь Hunspell (.dic) для base-form; рядом должен лежать одноимённый .aff.")]
+        public string Dictionary { get; set; } = "";
+
         public AppSettings ToSettings() => new(
             InputPath: Input,
             OutputPath: Output,
@@ -51,6 +60,8 @@ namespace TagsCloud
             BackgroundColor: ColorTranslator.FromHtml(Background),
             StopWordsPath: StopWords,
             Coloring: Coloring,
-            TextColors: Colors);
+            TextColors: Colors,
+            Transformers: Transformers,
+            DictionaryPath: Dictionary);
     }
 }

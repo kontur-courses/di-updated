@@ -1,5 +1,5 @@
-﻿using System.Drawing;
-using Autofac;
+﻿using Autofac;
+using System.Drawing;
 using TagsCloudVisualization.RectangleTaker;
 using TagsCloudVisualization.RectangleTaker.Abstractions;
 using TagsCloudVisualization.Visualisation;
@@ -10,6 +10,7 @@ using TagsCloudVisualization.WordWorker;
 using TagsCloudVisualization.WordWorker.Abstraction;
 using TagsCloudVisualization.WordWorker.Tokenizers;
 using TagsCloudVisualization.WordWorker.WordTransformers;
+using WeCantSpell.Hunspell;
 
 namespace TagsCloudVisualization
 {
@@ -39,8 +40,16 @@ namespace TagsCloudVisualization
             builder.RegisterType<OneLineOneWordTokenizer>().As<IWordTokenizer>();
             builder.RegisterType<WordFrequencyCounter>().As<IWordFrequencyCounter>();
 
-            builder.RegisterType<ToLowerWordTransformer>().As<IWordTransformer>();
-            builder.RegisterComposite<CompositeWordTransformer, IWordTransformer>();
+            builder.RegisterType<ToLowerWordTransformer>().Keyed<IWordTransformer>("lower");
+            builder.RegisterType<BaseFormWordTransformer>().Keyed<IWordTransformer>("base-form");
+
+            builder.Register(_ => LoadDictionary()).SingleInstance();
+
+            builder.Register(context => new CompositeWordTransformer(
+                    SplitList(settings.Transformers)
+                        .Select(name => context.ResolveKeyed<IWordTransformer>(name))
+                        .ToList()))
+                .As<IWordTransformer>();
 
             builder.Register(context =>
             {
@@ -53,6 +62,7 @@ namespace TagsCloudVisualization
                 .As<IWordFilter>()
                 .SingleInstance();
         }
+
 
         private void RegisterLayout(ContainerBuilder builder)
         {
@@ -95,5 +105,14 @@ namespace TagsCloudVisualization
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(ColorTranslator.FromHtml)
                 .ToList();
+
+        private WordList LoadDictionary()
+        {
+            var dictionaryPath = Path.Combine(AppContext.BaseDirectory, settings.DictionaryPath);
+            return WordList.CreateFromFiles(dictionaryPath, Path.ChangeExtension(dictionaryPath, ".aff"));
+        }
+
+        private static IEnumerable<string> SplitList(string list) =>
+          list.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     }
 }

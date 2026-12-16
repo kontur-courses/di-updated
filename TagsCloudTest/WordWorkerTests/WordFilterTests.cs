@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using TagsCloudVisualization.WordWorker;
+using TagsCloudVisualization.WordWorker.Abstraction;
 
 namespace TagsCloudTest.WordWorkerTests
 {

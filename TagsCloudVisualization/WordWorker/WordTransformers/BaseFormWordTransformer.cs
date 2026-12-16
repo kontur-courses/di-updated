@@ -1,22 +1,24 @@
-﻿using WeCantSpell.Hunspell;
+﻿using System.Collections.Concurrent;
 using TagsCloudVisualization.WordWorker.Abstraction;
-
+using WeCantSpell.Hunspell;
 
 namespace TagsCloudVisualization.WordWorker.WordTransformers
 {
-    internal class BaseFormWordTransformer : IWordTransformer
-    {
-        public string Transform(string word)
-        {
-            throw new NotImplementedException();
-        }
 
-        //private static readonly Lazy<WordList> WordList = new(() =>
-        //{
-        //    var affFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../", "../", "../", "WordWorker\\Dictionary\\Ru\\index.aff");
-        //    var dicFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../", "../", "../", "WordWorker\\Dictionary\\Ru\\index.dic");
-        //    return 
-        //    return WordList.CreateFromFiles(affFilePath, dicFilePath);
-        //});
+    public sealed class BaseFormWordTransformer : IWordTransformer
+    {
+        private readonly WordList wordList;
+        private readonly ConcurrentDictionary<string, string> baseForms = new();
+
+        public BaseFormWordTransformer(WordList wordList) => this.wordList = wordList;
+
+        // В тексте слова повторяются, поэтому результат запоминаем
+        public string Transform(string word) => baseForms.GetOrAdd(word, FindBaseForm);
+
+        private string FindBaseForm(string word)
+        {
+            var candidates = new[] { wordList.CheckDetails(word).Root, word };
+            return candidates.FirstOrDefault(candidate => candidate.Length > 0) ?? word;
+        }
     }
 }

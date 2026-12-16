@@ -4,10 +4,11 @@ using FluentAssertions;
 using System.Drawing;
 using TagsCloudVisualization;
 using TagsCloudVisualization.Visualisation.Abstraction;
-using TagsCloudTest.Mocks;
+using TagsCloudVisualization.WordWorker.Model;
 
 namespace TagsCloudTest.EndToEnd
 {
+
     [TestFixture]
     public class TagsCloudGeneratorTests
     {
@@ -133,6 +134,42 @@ namespace TagsCloudTest.EndToEnd
         }
 
         [Test]
+        public void Generate_WithBaseForm_MergesWordFormsIntoOneWord()
+        {
+            var spy = new SpyRenderer();
+            var settings = CreateSettings("Кошки\nкошка\nКОШКУ\nдомами", "cloud.png") with
+            {
+                Transformers = "lower,base-form"
+            };
+
+            Generate(settings, builder => builder.RegisterInstance(spy).As<IImageRenderer>());
+
+            spy.Words.Select(word => (word.Text, word.Frequency))
+                .Should().Equal(("кошка", 3), ("дом", 1));
+        }
+
+        [Test]
+        public void Generate_WithoutBaseForm_KeepsWordFormsSeparate()
+        {
+            var spy = new SpyRenderer();
+            var settings = CreateSettings("кошки\nкошка", "cloud.png");
+
+            Generate(settings, builder => builder.RegisterInstance(spy).As<IImageRenderer>());
+
+            spy.Words.Select(word => word.Text).Should().BeEquivalentTo("кошки", "кошка");
+        }
+
+        [Test]
+        public void Generate_UnknownTransformer_Throws()
+        {
+            var settings = CreateSettings("кот", "cloud.png") with { Transformers = "lower,reverse" };
+
+            Action generate = () => Generate(settings);
+
+            generate.Should().Throw<DependencyResolutionException>();
+        }
+
+        [Test]
         public void Generate_ManyWords_RectanglesDoNotIntersect()
         {
             var spy = new SpyRenderer();
@@ -153,7 +190,6 @@ namespace TagsCloudTest.EndToEnd
         [Test]
         public void Generate_CalledTwice_GivesSameLayout()
         {
-            // Проверяет, что размещатель и спираль не делятся состоянием между запусками.
             var first = new SpyRenderer();
             var second = new SpyRenderer();
             var settings = CreateSettings("кот\nпёс\nкот\nдом\nдом\nдом", "cloud.png");
@@ -186,7 +222,15 @@ namespace TagsCloudTest.EndToEnd
             container.Resolve<TagsCloudGenerator>().Generate();
         }
 
-        // Перехватывает слова, которые дошли до отрисовки, и рисует пустую картинку.
- 
+        private sealed class SpyRenderer : IImageRenderer
+        {
+            public IReadOnlyList<PlacedWord> Words { get; private set; } = Array.Empty<PlacedWord>();
+
+            public Image Render(IReadOnlyList<PlacedWord> words, IColoringStrategy coloring)
+            {
+                Words = words;
+                return new Bitmap(10, 10);
+            }
+        }
     }
 }
