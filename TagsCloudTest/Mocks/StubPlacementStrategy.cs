@@ -1,0 +1,21 @@
+﻿using System.Drawing;
+using TagsCloudVisualization.RectangleTaker.Abstractions;
+
+namespace TagsCloudTest.RecatengleTakerTest.Mocks
+{
+
+    public sealed class StubPlacementStrategy : IPlacementStrategy
+    {
+        private readonly Rectangle result;
+
+        public StubPlacementStrategy(Rectangle result) => this.result = result;
+
+        public List<List<Rectangle>> PlacedOnEachCall { get; } = new();
+
+        public Rectangle FindPosition(Size size, List<Rectangle> placed, ISpiral spiral)
+        {
+            PlacedOnEachCall.Add(placed.ToList());
+            return result;
+        }
+    }
+}
