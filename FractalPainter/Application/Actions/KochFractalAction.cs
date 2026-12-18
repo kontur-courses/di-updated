@@ -15,6 +15,12 @@ public class KochFractalAction : IApiAction, INeed<Palette>, INeed<IImageSetting
     private Palette palette = null!;
     private IImageSettingsProvider imageSettingsProvider = null!;
 
+    public KochFractalAction(Palette palette, IImageSettingsProvider imageSettingsProvider)
+    {
+        this.palette = palette;
+        this.imageSettingsProvider = imageSettingsProvider;
+    }
+
     public void SetDependency(Palette dependency)
     {
         palette = dependency;
