@@ -1,0 +1,36 @@
+using Autofac;
+using TagsCloud.Algorithm;
+using TagsCloud.Application.Abstractions;
+using TagsCloud.Application.Services;
+using TagsCloud.Infrastructure.Layout;
+using TagsCloud.Infrastructure.Preprocessing;
+using TagsCloud.Infrastructure.Rendering;
+using TagsCloud.Infrastructure.WordSource;
+using TagsCloud.Presentation.Console;
+using TagsCloud.Presentation.Gui;
+
+var builder = new ContainerBuilder();
+builder.RegisterType<TextFileWordSource>().As<IWordSource>().SingleInstance();
+builder.RegisterType<DocxWordSource>().As<IWordSource>().SingleInstance();
+builder.RegisterType<WordSourceProvider>().SingleInstance();
+builder.RegisterType<RussianStopWordProvider>().As<IBoringWordProvider>().SingleInstance();
+builder.RegisterType<BasicWordPreprocessor>().As<IWordPreprocessor>().SingleInstance();
+builder.RegisterType<WordFrequencyCounter>().As<IWordFrequencyCounter>().SingleInstance();
+builder.RegisterType<CircularCloudLayoutAlgorithm>().As<ICloudLayoutAlgorithm>().SingleInstance();
+builder.RegisterType<PaletteColorPicker>().As<IColorPicker>().SingleInstance();
+builder.RegisterType<CircularSpiralTagLayout>().As<ITagLayout>().SingleInstance();
+builder.RegisterType<GridTagLayout>().As<ITagLayout>().SingleInstance();
+builder.RegisterType<BasicTextMeasurer>().As<ITextMeasurer>().SingleInstance();
+builder.RegisterType<TagLayoutProvider>().SingleInstance();
+builder.RegisterType<PngImageEncoder>().As<IImageEncoder>().SingleInstance();
+builder.RegisterType<JpegImageEncoder>().As<IImageEncoder>().SingleInstance();
+builder.RegisterType<ImageEncoderProvider>().SingleInstance();
+builder.RegisterType<BasicCloudRenderer>().As<ICloudRenderer>().SingleInstance();
+builder.RegisterType<TagCloudGenerator>().SingleInstance();
+builder.RegisterType<ConsoleClient>().As<IClient>().SingleInstance();
+builder.RegisterType<GuiClient>().Keyed<IClient>("gui").SingleInstance();
+
+using var container = builder.Build();
+var guiMode = args.Any(argument => argument.Equals("--gui", StringComparison.OrdinalIgnoreCase));
+var client = guiMode ? container.ResolveKeyed<IClient>("gui") : container.Resolve<IClient>();
+await client.RunAsync(args.Where(argument => !argument.Equals("--gui", StringComparison.OrdinalIgnoreCase)).ToArray());
