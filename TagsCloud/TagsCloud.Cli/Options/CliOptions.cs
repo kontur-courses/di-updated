@@ -7,7 +7,7 @@ public class CliOptions
     [Option('i', "input", Required = true, HelpText = "Path to input file with words.")]
     public string InputFilePath { get; set; } = string.Empty;
 
-    [Option('o', "output", Default = "cloud.png", HelpText = "Path to output image file.")]
+    [Option('o', "output", Default = "cloud.png", HelpText = "Path to output image file (.png, .jpg, .jpeg, .bmp).")]
     public string OutputFilePath { get; set; } = "cloud.png";
 
     [Option('a', "algorithm", Default = "circular", HelpText = "Cloud layout algorithm.")]
@@ -40,8 +40,17 @@ public class CliOptions
     [Option("fg-color", Default = "Black", HelpText = "Text color (name or hex, e.g. Black or #000000).")]
     public string ForegroundColor { get; set; } = "Black";
 
-    [Option("coloring", Default = "single", HelpText = "Word coloring strategy.")]
+    [Option("coloring", Default = "single", HelpText = "Word coloring strategy (single, frequency, radial, palette).")]
     public string ColoringStrategy { get; set; } = "single";
+
+    [Option("secondary-color", HelpText = "Secondary color for gradient coloring strategies (name or hex).")]
+    public string? SecondaryColor { get; set; }
+
+    [Option("palette", HelpText = "Comma-separated colors for palette coloring strategy (e.g. #264653,#2A9D8F,#E76F51).")]
+    public string? Palette { get; set; }
+
+    [Option("coloring-seed", HelpText = "Random seed for palette coloring strategy.")]
+    public int? ColoringSeed { get; set; }
 
     [Option("padding", Default = 4, HelpText = "Padding around each word in pixels.")]
     public int WordPadding { get; set; } = 4;

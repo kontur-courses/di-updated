@@ -7,9 +7,6 @@ public class SingleColorWordColorer : IWordColorer
 {
     public string Name => "single";
 
-    public Color GetColor(PlacedWord word, CloudLayout layout, CloudGenerationSettings settings)
-    {
-        ArgumentNullException.ThrowIfNull(settings);
-        return settings.ForegroundColor;
-    }
+    public Color GetColor(PlacedWord word, CloudLayout layout, CloudGenerationSettings settings) =>
+        settings.ForegroundColor;
 }

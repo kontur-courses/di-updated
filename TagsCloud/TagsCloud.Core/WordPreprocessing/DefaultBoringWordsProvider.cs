@@ -48,9 +48,6 @@ public class DefaultBoringWordsProvider : IBoringWordsProvider
         "you", "your"
     ];
 
-    public IEnumerable<string> GetWords(TextAnalysisSettings settings)
-    {
-        ArgumentNullException.ThrowIfNull(settings);
-        return settings.UseDefaultBoringWords ? Words : [];
-    }
+    public IEnumerable<string> GetWords(TextAnalysisSettings settings) =>
+        settings.UseDefaultBoringWords ? Words : [];
 }

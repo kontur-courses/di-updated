@@ -21,11 +21,16 @@ public class TagsCloudModuleTests
 
         var capabilities = container.Resolve<ICloudCapabilities>();
 
-        capabilities.InputExtensions.Should().Equal(".txt");
-        capabilities.ExtractionModes.Should().Equal("lines");
-        capabilities.LayoutAlgorithms.Should().Equal("circular");
-        capabilities.ColoringStrategies.Should().Equal("single");
-        capabilities.OutputFormats.Should().Equal(".png");
+        capabilities.InputExtensions.Should().OnlyHaveUniqueItems();
+        capabilities.InputExtensions.Should().Contain([".docx", ".htm", ".html", ".txt"]);
+        capabilities.ExtractionModes.Should().OnlyHaveUniqueItems();
+        capabilities.ExtractionModes.Should().Contain("lines");
+        capabilities.LayoutAlgorithms.Should().OnlyHaveUniqueItems();
+        capabilities.LayoutAlgorithms.Should().Contain("circular");
+        capabilities.ColoringStrategies.Should().OnlyHaveUniqueItems();
+        capabilities.ColoringStrategies.Should().Contain(["frequency", "palette", "radial", "single"]);
+        capabilities.OutputFormats.Should().OnlyHaveUniqueItems();
+        capabilities.OutputFormats.Should().Contain([".bmp", ".jpeg", ".jpg", ".png"]);
 
         container.Resolve<IBitmapCloudRenderer>().Should().NotBeNull();
         container.Resolve<IWordFrequencyCounter>().Should().NotBeNull();
@@ -43,7 +48,7 @@ public class TagsCloudModuleTests
         var capabilities = container.Resolve<ICloudCapabilities>();
         var renderer = container.Resolve<IBitmapCloudRenderer>();
 
-        capabilities.ColoringStrategies.Should().BeEquivalentTo("single", "external-test");
+        capabilities.ColoringStrategies.Should().Contain(["frequency", "palette", "radial", "single", "external-test"]);
 
         var bounds = new Rectangle(-40, -15, 80, 30);
         var layout = new CloudLayout([new PlacedWord("plugin", 1, 20f, bounds)], bounds);

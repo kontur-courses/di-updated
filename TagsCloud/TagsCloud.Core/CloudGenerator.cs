@@ -10,16 +10,10 @@ public class CloudGenerator(
     ICloudLayoutBuilder layoutBuilder,
     IEnumerable<ICloudExporter> exporters) : ICloudGenerator
 {
-    private readonly IFontSizeCalculator fontSizeCalculator =
-        fontSizeCalculator ?? throw new ArgumentNullException(nameof(fontSizeCalculator));
-    private readonly ICloudLayoutBuilder layoutBuilder =
-        layoutBuilder ?? throw new ArgumentNullException(nameof(layoutBuilder));
     private readonly StrategyRegistry<ICloudExporter> exporters = TagsCloudRegistries.CreateExporters(exporters);
 
     public byte[] Generate(IReadOnlyList<WordFrequency> words, CloudGenerationSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(words);
-        ArgumentNullException.ThrowIfNull(settings);
         ArgumentException.ThrowIfNullOrWhiteSpace(settings.OutputFormat);
 
         var exporter = exporters.Resolve(FileExtensionNormalizer.Normalize(settings.OutputFormat));

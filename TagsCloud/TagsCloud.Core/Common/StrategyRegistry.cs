@@ -7,7 +7,6 @@ internal class StrategyRegistry<TStrategy>(
     Func<string, string>? normalizeKey = null)
     where TStrategy : class
 {
-    private readonly string strategyKind = ValidateKind(strategyKind);
     private readonly StrategyState state =
         CreateState(items, getKeys, strategyKind, normalizeKey);
 
@@ -18,22 +17,12 @@ internal class StrategyRegistry<TStrategy>(
         Func<TStrategy, string> getKey,
         string strategyKind,
         Func<string, string>? normalizeKey = null)
-        : this(
-            items,
-            item =>
-            {
-                ArgumentNullException.ThrowIfNull(item);
-                return [getKey(item)];
-            },
-            strategyKind,
-            normalizeKey)
+        : this(items, item => [getKey(item)], strategyKind, normalizeKey)
     {
     }
 
     public TStrategy Resolve(string key)
     {
-        ArgumentNullException.ThrowIfNull(key);
-
         if (!state.Strategies.TryGetValue(key, out var strategy))
         {
             var supported = string.Join(", ", Keys);
@@ -44,29 +33,17 @@ internal class StrategyRegistry<TStrategy>(
         return strategy;
     }
 
-    private static string ValidateKind(string strategyKind)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(strategyKind);
-        return strategyKind;
-    }
-
     private static StrategyState CreateState(
         IEnumerable<TStrategy> items,
         Func<TStrategy, IEnumerable<string>> getKeys,
         string strategyKind,
         Func<string, string>? normalizeKey)
     {
-        ArgumentNullException.ThrowIfNull(items);
-        ArgumentNullException.ThrowIfNull(getKeys);
-        ArgumentException.ThrowIfNullOrWhiteSpace(strategyKind);
-
         var normalizer = normalizeKey ?? (key => key.Trim());
         var strategies = new Dictionary<string, TStrategy>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var item in items)
         {
-            ArgumentNullException.ThrowIfNull(item);
-
             foreach (var rawKey in getKeys(item))
             {
                 var normalized = normalizer(rawKey);

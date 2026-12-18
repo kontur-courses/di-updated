@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Numerics;
 
 namespace TagsCloud.Core.Layout;
 
@@ -156,13 +157,7 @@ public class CircularCloudLayouter(Point center, float radiusStep = 0.5f, double
     private static Point GetCenter(Rectangle rectangle) =>
         new(rectangle.X + rectangle.Width / 2, rectangle.Y + rectangle.Height / 2);
 
-    private static float ValidatePositive(float value, string paramName)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value, paramName);
-        return value;
-    }
-
-    private static double ValidatePositive(double value, string paramName)
+    private static T ValidatePositive<T>(T value, string paramName) where T : INumberBase<T>
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value, paramName);
         return value;

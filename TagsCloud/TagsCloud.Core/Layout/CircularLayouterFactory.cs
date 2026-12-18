@@ -15,8 +15,6 @@ public class CircularLayouterFactory : ILayouterFactory
 
     public ICloudLayouter Create(CloudGenerationSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(settings);
-
         var parameters = settings.AlgorithmParameters;
         var radiusStep = parameters.GetParameter(RadiusStepParameter, 0.5f);
         var angleStep = parameters.GetParameter(AngleStepParameter, 0.05);

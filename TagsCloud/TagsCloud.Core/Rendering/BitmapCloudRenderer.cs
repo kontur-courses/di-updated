@@ -12,10 +12,6 @@ public class BitmapCloudRenderer(IEnumerable<IWordColorer> colorers) : IBitmapCl
 
     public Bitmap Render(CloudLayout layout, CloudGenerationSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(layout);
-        ArgumentNullException.ThrowIfNull(settings);
-        ArgumentException.ThrowIfNullOrWhiteSpace(settings.ColoringStrategy);
-        ArgumentException.ThrowIfNullOrWhiteSpace(settings.FontFamily);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(settings.ImageSize.Width);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(settings.ImageSize.Height);
 

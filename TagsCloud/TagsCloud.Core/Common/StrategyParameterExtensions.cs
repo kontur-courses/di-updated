@@ -11,9 +11,6 @@ public static class StrategyParameterExtensions
         T defaultValue)
         where T : IParsable<T>
     {
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-
         if (!TryGetValueIgnoreCase(parameters, key, out var rawValue))
             return defaultValue;
 
@@ -30,15 +27,10 @@ public static class StrategyParameterExtensions
     public static string? GetParameter(
         this IReadOnlyDictionary<string, string> parameters,
         string key,
-        string? defaultValue = null)
-    {
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-
-        return TryGetValueIgnoreCase(parameters, key, out var rawValue)
+        string? defaultValue = null) =>
+        TryGetValueIgnoreCase(parameters, key, out var rawValue)
             ? rawValue
             : defaultValue;
-    }
 
     private static bool TryGetValueIgnoreCase(
         IReadOnlyDictionary<string, string> parameters,

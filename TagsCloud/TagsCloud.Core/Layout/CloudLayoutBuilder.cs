@@ -9,13 +9,9 @@ public class CloudLayoutBuilder(
     ITextMeasurer textMeasurer) : ICloudLayoutBuilder
 {
     private readonly StrategyRegistry<ILayouterFactory> factories = TagsCloudRegistries.CreateLayouters(layouterFactories);
-    private readonly ITextMeasurer textMeasurer =
-        textMeasurer ?? throw new ArgumentNullException(nameof(textMeasurer));
 
     public CloudLayout Build(IReadOnlyList<WeightedWord> words, CloudGenerationSettings settings)
     {
-        ArgumentNullException.ThrowIfNull(words);
-        ArgumentNullException.ThrowIfNull(settings);
         ArgumentException.ThrowIfNullOrWhiteSpace(settings.Algorithm);
         ArgumentOutOfRangeException.ThrowIfNegative(settings.WordPadding);
 

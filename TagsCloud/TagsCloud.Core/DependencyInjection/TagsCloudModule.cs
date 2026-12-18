@@ -11,7 +11,8 @@ namespace TagsCloud.Core.DependencyInjection;
 
 public class TagsCloudModule(params Assembly[] additionalAssemblies) : Module
 {
-    private readonly Assembly[] assemblies = BuildAssemblyList(additionalAssemblies);
+    private readonly Assembly[] assemblies =
+        [.. additionalAssemblies.Prepend(typeof(TagsCloudModule).Assembly).Distinct()];
 
     public TagsCloudModule() : this([])
     {
@@ -48,24 +49,5 @@ public class TagsCloudModule(params Assembly[] additionalAssemblies) : Module
                 && typeof(TInterface).IsAssignableFrom(type))
             .As<TInterface>()
             .SingleInstance();
-    }
-
-    private static Assembly[] BuildAssemblyList(Assembly[] additionalAssemblies)
-    {
-        ArgumentNullException.ThrowIfNull(additionalAssemblies);
-
-        return
-        [
-            .. additionalAssemblies
-                .Select(ValidateAssembly)
-                .Prepend(typeof(TagsCloudModule).Assembly)
-                .Distinct()
-        ];
-    }
-
-    private static Assembly ValidateAssembly(Assembly assembly)
-    {
-        ArgumentNullException.ThrowIfNull(assembly);
-        return assembly;
     }
 }

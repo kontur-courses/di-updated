@@ -7,6 +7,7 @@ using TagsCloud.Core;
 using TagsCloud.Core.DependencyInjection;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering;
 
 namespace TagsCloud.Cli;
 
@@ -61,22 +62,28 @@ public class Program
             MinFontSize = options.MinFontSize,
             MaxFontSize = options.MaxFontSize,
             ImageSize = new Size(options.Width, options.Height),
-            BackgroundColor = ParseColor(options.BackgroundColor, nameof(options.BackgroundColor)),
-            ForegroundColor = ParseColor(options.ForegroundColor, nameof(options.ForegroundColor)),
+            BackgroundColor = ColorParser.Parse(options.BackgroundColor, nameof(options.BackgroundColor)),
+            ForegroundColor = ColorParser.Parse(options.ForegroundColor, nameof(options.ForegroundColor)),
             ColoringStrategy = options.ColoringStrategy,
+            ColoringParameters = CreateColoringParameters(options),
             OutputFormat = Path.GetExtension(options.OutputFilePath),
             WordPadding = options.WordPadding
         };
 
-    private static Color ParseColor(string value, string paramName)
+    private static Dictionary<string, string> CreateColoringParameters(CliOptions options)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value, paramName);
+        var parameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        var color = ColorTranslator.FromHtml(value.Trim());
-        if (color.IsEmpty)
-            throw new ArgumentException($"Invalid color '{value}'.", paramName);
+        if (options.SecondaryColor is not null)
+            parameters[FrequencyGradientWordColorer.SecondaryColorParameter] = options.SecondaryColor;
 
-        return color;
+        if (options.Palette is not null)
+            parameters[PaletteWordColorer.PaletteParameter] = options.Palette;
+
+        if (options.ColoringSeed.HasValue)
+            parameters[PaletteWordColorer.SeedParameter] = options.ColoringSeed.Value.ToString(CultureInfo.InvariantCulture);
+
+        return parameters;
     }
 
     private static void SaveOutputFile(string outputFilePath, byte[] imageBytes)

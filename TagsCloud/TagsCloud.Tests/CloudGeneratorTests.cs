@@ -107,6 +107,47 @@ public class CloudGeneratorTests
     }
 
     [Test]
+    public void Generate_ShouldSupportAdditionalImageFormats_WhenExportersRegistered()
+    {
+        var measurer = new GraphicsTextMeasurer();
+        var layoutBuilder = new CloudLayoutBuilder([new CircularLayouterFactory()], measurer);
+        var renderer = new BitmapCloudRenderer([new SingleColorWordColorer()]);
+        var multiGenerator = new CloudGenerator(
+            new LinearFontSizeCalculator(),
+            layoutBuilder,
+            [new PngCloudExporter(renderer), new JpegCloudExporter(renderer), new BmpCloudExporter(renderer)]);
+
+        var words = new[]
+        {
+            new WordFrequency("architecture", 5),
+            new WordFrequency("cloud", 2)
+        };
+
+        var jpgBytes = multiGenerator.Generate(words, new CloudGenerationSettings
+        {
+            ImageSize = new Size(300, 200),
+            OutputFormat = ".jpg"
+        });
+        var bmpBytes = multiGenerator.Generate(words, new CloudGenerationSettings
+        {
+            ImageSize = new Size(300, 200),
+            OutputFormat = "BMP"
+        });
+
+        using var jpgStream = new MemoryStream(jpgBytes);
+        using var jpgImage = Image.FromStream(jpgStream);
+        jpgImage.RawFormat.Should().Be(ImageFormat.Jpeg);
+        jpgImage.Size.Should().Be(new Size(300, 200));
+
+        using var bmpStream = new MemoryStream(bmpBytes);
+        using var bmpImage = Image.FromStream(bmpStream);
+        bmpImage.RawFormat.Should().Be(ImageFormat.Bmp);
+        bmpImage.Size.Should().Be(new Size(300, 200));
+
+        bmpBytes.Should().NotEqual(jpgBytes);
+    }
+
+    [Test]
     public void Generate_ShouldThrowNotSupportedException_WhenOutputFormatIsUnknown()
     {
         var settings = new CloudGenerationSettings { OutputFormat = ".svg" };
