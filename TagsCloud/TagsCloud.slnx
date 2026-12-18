@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TagsCloud.Cli/TagsCloud.Cli.csproj" />
+  <Project Path="TagsCloud.Core/TagsCloud.Core.csproj" />
+  <Project Path="TagsCloud.Tests/TagsCloud.Tests.csproj" />
+</Solution>
