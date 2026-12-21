@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Autofac" Version="9.3.5"/>
+        <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TagCloud.Algorithm\TagCloud.Algorithm.csproj" />
+      <ProjectReference Include="..\TagCloud.FileProcessing\TagCloud.FileProcessing.csproj" />
+      <ProjectReference Include="..\TagCloud.Rendering\TagCloud.Rendering.csproj" />
+      <ProjectReference Include="..\TagCloud.Text\TagCloud.Text.csproj" />
+    </ItemGroup>
+
+
+</Project>
