@@ -6,6 +6,6 @@ namespace WordCloudGenerator.Layout.Interfaces
 {
     public interface IWordSizeCalculator
     {
-        SizeF Calculate(Word word, int maxFrequency, FontSettings font);
+        WordSize Calculate(Word word, int maxFrequency, FontSettings font);
     }
 }

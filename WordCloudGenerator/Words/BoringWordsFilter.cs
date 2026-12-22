@@ -4,7 +4,7 @@ using WordCloudGenerator.Words.Interfaces;
 
 namespace WordCloudGenerator.Words
 {
-    internal class BoringWordsFilter : IWordFilter
+    public class BoringWordsFilter : IWordFilter
     {
         private readonly HashSet<string> boringWords;
 
@@ -13,9 +13,7 @@ namespace WordCloudGenerator.Words
             this.boringWords = new HashSet<string>(boringWords, StringComparer.OrdinalIgnoreCase);
         }
 
-        public bool ShouldKeep(string word)
-        {
-            throw new NotImplementedException();
-        }
+        public bool ShouldKeep(string word) 
+            => !string.IsNullOrWhiteSpace(word) && !boringWords.Contains(word);
     }
 }

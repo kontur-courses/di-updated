@@ -11,12 +11,16 @@ namespace WordCloudGenerator.Rendering
 
         public RandomPaletteScheme(Color[] palette)
         {
+            if (palette is null || palette.Length == 0)
+                throw new ArgumentException("Palette must have one or more colors");
             this.palette = palette;
         }
 
         public Color GetColor(Word word, int maxFrequency, Random random)
         {
-            throw new NotImplementedException();
+            if (random is null)
+                throw new ArgumentNullException();
+            return palette[random.Next(palette.Length)];
         }
     }
 }

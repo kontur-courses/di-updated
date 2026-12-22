@@ -6,33 +6,49 @@ using WordCloudGenerator.Building;
 using WordCloudGenerator.Building.Interfaces;
 using WordCloudGenerator.Rendering;
 using WordCloudGenerator.Rendering.Interfaces;
+using WordCloudGenerator.Words;
+using WordCloudGenerator.Words.Interfaces;
 
 namespace WordCloudGeneratorConsole
 {
     public class Program
     {
-        public int Main(string[] args)
+        public static int Main(string[] args)
         {
-            return Parser.Default.ParseArguments<CommandLineOptions>(args)
-                .MapResult(
-                    options => Run(options),
-                    _ => 1);
+            try
+            {
+                return Parser.Default.ParseArguments<CommandLineOptions>(args)
+                    .MapResult(
+                        options => Run(options),
+                        _ => 2);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                return 1;
+            }
         }
 
-        private int Run(CommandLineOptions options)
+        private static int Run(CommandLineOptions options)
         {
-            if (!TryParseColor(options.BackgroundColor, out var backgroundColor))
-            {
-                return 1;
-            }
-
-            if (!TryParseColor(options.DefaultFontColor, out var defaultFontColor))
-            {
-                return 1;
-            }
+            var backgroundColor = ParseColor(options.BackgroundColor);
+            var defaultFontColor = ParseColor(options.DefaultFontColor);
 
             var builder = new ContainerBuilder();
             builder.RegisterModule<WordCloudModule>();
+
+            if (!string.IsNullOrWhiteSpace(options.StopWordsPath))
+            {
+                if (!File.Exists(options.StopWordsPath))
+                    throw new FileNotFoundException(
+                        $"Stop words file not found: {options.StopWordsPath}");
+
+                var stopWords = File.ReadAllLines(options.StopWordsPath);
+                builder.Register(_ => new BoringWordsFilter(stopWords))
+                    .As<IWordFilter>()
+                    .SingleInstance();
+            }
+
             using var container = builder.Build();
 
             var tagCloudBuilder = container.Resolve<IWordCloudBuilder>();
@@ -68,7 +84,13 @@ namespace WordCloudGeneratorConsole
             return 0;
         }
 
-        private bool TryParseColor(string value, out Color color) =>
-            Color.TryParse(value, out color);
+        private static Color ParseColor(string value)
+        {
+            if (!Color.TryParse(value, out var color))
+                throw new ArgumentException(
+                    $"Invalid color '{value}' for option. Use a color name or #RRGGBB.");
+
+            return color;
+        }
     }
 }

@@ -33,7 +33,35 @@ namespace WordCloudGenerator.Building
 
         public IReadOnlyList<WordLayout> Build(WordCloudSettings settings)
         {
-            throw new NotImplementedException();
+            if (settings is null)
+                throw new ArgumentNullException();
+            if (string.IsNullOrWhiteSpace(settings.SourcePath))
+                throw new ArgumentException("SourcePath must be non-empty");
+
+            var extension = Path.GetExtension(settings.SourcePath);
+            var source = sourceResolver.Resolve(extension);
+
+            var processed = source
+                .ReadWords(settings.SourcePath)
+                .Select(processor.Process)
+                .Where(filter.ShouldKeep);
+
+            var words = frequencyCounter.Count(processed);
+            if (words.Count == 0)
+                throw new InvalidOperationException("No words to build a cloud from");
+
+            var maxFrequency = words.Max(w => w.Frequency);
+            var layouter = layouterFactory.Create(settings.Center);
+
+            var layouts = new List<WordLayout>(words.Count);
+            foreach (var word in words)
+            {
+                var wordSize = sizeCalculator.Calculate(word, maxFrequency, settings.Render.Font);
+                var rectangle = layouter.PutNextRectangle(wordSize.Size);
+                layouts.Add(new (word.Text, word.Frequency, rectangle, wordSize.FontSize));
+            }
+
+            return layouts;
         }
     }
 }

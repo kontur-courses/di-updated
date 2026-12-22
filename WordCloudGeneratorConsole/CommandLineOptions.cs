@@ -42,5 +42,8 @@ namespace WordCloudGeneratorConsole
 
         [Option("max-font", Required = false, Default = 48f, HelpText = "Maximum font size.")]
         public float MaxFontSize { get; set; }
+
+        [Option("stop-words", Required = false, HelpText = "Path to file with stop words (one per line).")]
+        public string StopWordsPath { get; set; }
     }
 }

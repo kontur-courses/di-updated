@@ -5,9 +5,7 @@ namespace WordCloudGenerator.Words
 {
     internal class LowercaseProcessor : IWordProcessor
     {
-        public string Process(string word)
-        {
-            throw new NotImplementedException();
-        }
+        public string Process(string word) 
+            => word?.ToLowerInvariant() ?? string.Empty;
     }
 }
