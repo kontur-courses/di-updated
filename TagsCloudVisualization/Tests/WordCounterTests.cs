@@ -18,7 +18,7 @@ public class WordCounterTests
     public void Count_MixedCaseAndEmptyLines_GroupsWordsAndSkipsBoringWords()
     {
         var config = new CloudConfig { InputFile = "words.txt", Images = [], BoringWords = ["И", " В "] };
-        var counter = new WordCounter([new WordFilter()]);
+        var counter = new WordCounter([new WordFilter(), new LowerCaseProcessor()]);
 
         var words = counter.Count(["лес", " и ", "Ёж", "В", "", "  ", "ёж ", " ЁЖ", "ЛЕС"], config);
 
@@ -32,7 +32,7 @@ public class WordCounterTests
     public void Count_EqualFrequencies_PreservesOrder()
     {
         var config = new CloudConfig { InputFile = "words.txt", Images = [], BoringWords = [] };
-        var counter = new WordCounter([new WordFilter()]);
+        var counter = new WordCounter([new WordFilter(), new LowerCaseProcessor()]);
 
         var words = counter.Count(["я", "и", "ты"], config);
 

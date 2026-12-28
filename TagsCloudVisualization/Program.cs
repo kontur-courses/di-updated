@@ -4,6 +4,7 @@ using Autofac;
 using SkiaSharp;
 using TagsCloudVisualization.Configuration;
 using TagsCloudVisualization.Drawing;
+using TagsCloudVisualization.Interfaces;
 using TagsCloudVisualization.Layout;
 using TagsCloudVisualization.Text;
 
@@ -26,7 +27,11 @@ public static class Program
                 ?? throw new InvalidDataException("В файле нет настроек облака.");
 
             using var container = CreateContainer();
-            container.Resolve<CloudGenerator>().Generate(config, Path.GetDirectoryName(path)!);
+            var directory = Path.GetDirectoryName(path)!;
+            var input = Path.GetFullPath(config.InputFile, directory);
+            var extension = Path.GetExtension(input).ToLowerInvariant();
+            var createReader = container.ResolveKeyed<Func<string, IWordReader>>(extension);
+            container.Resolve<CloudGenerator>().Generate(createReader(input), config, directory);
             return 0;
         }
         catch (Exception exception)
@@ -63,6 +68,7 @@ public static class Program
         var builder = new ContainerBuilder();
         builder.RegisterType<LineReader>().Keyed<IWordReader>(".txt");
         builder.RegisterType<WordFilter>().As<IWordProcessor>();
+        builder.RegisterType<LowerCaseProcessor>().As<IWordProcessor>();
         builder.RegisterType<WordCounter>();
         builder.Register(_ => new CircularCloudLayouter(Point.Empty)).Keyed<ICloudLayouter>("spiral");
         builder.RegisterType<Palette>().As<IWordColor>();

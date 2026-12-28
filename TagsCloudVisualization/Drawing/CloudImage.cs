@@ -1,7 +1,7 @@
 using System.Drawing;
 using SkiaSharp;
 using TagsCloudVisualization.Configuration;
-using TagsCloudVisualization.Layout;
+using TagsCloudVisualization.Interfaces;
 
 namespace TagsCloudVisualization.Drawing;
 

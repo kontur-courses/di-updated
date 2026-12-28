@@ -1,5 +1,6 @@
 using SkiaSharp;
 using TagsCloudVisualization.Configuration;
+using TagsCloudVisualization.Interfaces;
 
 namespace TagsCloudVisualization.Drawing;
 

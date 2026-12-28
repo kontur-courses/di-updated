@@ -1,7 +1,7 @@
 using SkiaSharp;
 using TagsCloudVisualization.Configuration;
 
-namespace TagsCloudVisualization.Drawing;
+namespace TagsCloudVisualization.Interfaces;
 
 /// <summary>
 /// Выбирает цвет для очередного слова

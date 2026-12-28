@@ -1,6 +1,6 @@
 using TagsCloudVisualization.Configuration;
 
-namespace TagsCloudVisualization.Text;
+namespace TagsCloudVisualization.Interfaces;
 
 /// <summary>
 /// Один из этапов предобработки текста

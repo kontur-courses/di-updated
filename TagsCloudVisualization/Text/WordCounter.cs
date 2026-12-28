@@ -1,4 +1,5 @@
 using TagsCloudVisualization.Configuration;
+using TagsCloudVisualization.Interfaces;
 
 namespace TagsCloudVisualization.Text;
 

@@ -1,4 +1,5 @@
 using TagsCloudVisualization.Configuration;
+using TagsCloudVisualization.Interfaces;
 
 namespace TagsCloudVisualization.Text;
 
@@ -8,12 +9,12 @@ namespace TagsCloudVisualization.Text;
 public sealed class WordFilter : IWordProcessor
 {
     /// <summary>
-    /// Приводит слова к нижнему регистру, чтобы «Облако» и «облако» считались одним словом
+    /// Убирает пробелы по краям и сверяет слова со списком скучных без учёта регистра
     /// </summary>
     public IEnumerable<string> Process(IEnumerable<string> words, CloudConfig config)
     {
         var excluded = config.BoringWords.Select(word => word.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return words.Select(word => word.Trim().ToLowerInvariant())
+        return words.Select(word => word.Trim())
             .Where(word => word.Length > 0 && !excluded.Contains(word));
     }
 }

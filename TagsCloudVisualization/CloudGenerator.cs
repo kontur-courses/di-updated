@@ -2,26 +2,24 @@ using Autofac.Features.Indexed;
 using SkiaSharp;
 using TagsCloudVisualization.Configuration;
 using TagsCloudVisualization.Drawing;
-using TagsCloudVisualization.Layout;
+using TagsCloudVisualization.Interfaces;
 using TagsCloudVisualization.Text;
 
 namespace TagsCloudVisualization;
 
 /// <summary>
-/// Строит все варианты облака за одно чтение исходного файла
+/// Строит все варианты облака за одно чтение слов
 /// </summary>
-public sealed class CloudGenerator(IIndex<string, IWordReader> readers, WordCounter counter,
+public sealed class CloudGenerator(WordCounter counter,
     IIndex<string, Func<ICloudLayouter>> layouts, CloudImage cloud,
     IIndex<string, SKEncodedImageFormat> formats)
 {
     /// <summary>
-    /// Относительные пути к тексту и картинкам отсчитываются от папки с настройками
+    /// Один раз считает частоты слов и сохраняет картинки в указанную папку
     /// </summary>
-    public void Generate(CloudConfig config, string directory)
+    public void Generate(IWordReader reader, CloudConfig config, string directory)
     {
-        var path = Path.GetFullPath(config.InputFile, directory);
-        var reader = readers[Path.GetExtension(path).ToLowerInvariant()];
-        var words = counter.Count(reader.Read(path), config);
+        var words = counter.Count(reader.Read(), config);
         foreach (var image in config.Images)
         {
             var output = Path.GetFullPath(image.FileName, directory);

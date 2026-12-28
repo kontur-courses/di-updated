@@ -1,6 +1,6 @@
 using System.Drawing;
 
-namespace TagsCloudVisualization.Layout;
+namespace TagsCloudVisualization.Interfaces;
 
 /// <summary>
 /// Размещает слова с учётом уже занятых мест
