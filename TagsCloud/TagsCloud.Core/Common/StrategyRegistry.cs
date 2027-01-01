@@ -1,16 +1,11 @@
 namespace TagsCloud.Core.Common;
 
-internal class StrategyRegistry<TStrategy>(
-    IEnumerable<TStrategy> items,
-    Func<TStrategy, IEnumerable<string>> getKeys,
-    string strategyKind,
-    Func<string, string>? normalizeKey = null)
-    where TStrategy : class
+internal class StrategyRegistry<TStrategy> where TStrategy : class
 {
-    private readonly StrategyState state =
-        CreateState(items, getKeys, strategyKind, normalizeKey);
+    private readonly string strategyKind;
+    private readonly Dictionary<string, TStrategy> strategies = new(StringComparer.OrdinalIgnoreCase);
 
-    public IReadOnlyCollection<string> Keys => state.Keys;
+    public IReadOnlyCollection<string> Keys { get; }
 
     public StrategyRegistry(
         IEnumerable<TStrategy> items,
@@ -21,27 +16,15 @@ internal class StrategyRegistry<TStrategy>(
     {
     }
 
-    public TStrategy Resolve(string key)
-    {
-        if (!state.Strategies.TryGetValue(key, out var strategy))
-        {
-            var supported = string.Join(", ", Keys);
-            throw new NotSupportedException(
-                $"{strategyKind} '{key}' is not supported. Supported: {supported}.");
-        }
-
-        return strategy;
-    }
-
-    private static StrategyState CreateState(
+    public StrategyRegistry(
         IEnumerable<TStrategy> items,
         Func<TStrategy, IEnumerable<string>> getKeys,
         string strategyKind,
-        Func<string, string>? normalizeKey)
+        Func<string, string>? normalizeKey = null)
     {
-        var normalizer = normalizeKey ?? (key => key.Trim());
-        var strategies = new Dictionary<string, TStrategy>(StringComparer.OrdinalIgnoreCase);
+        this.strategyKind = strategyKind;
 
+        var normalizer = normalizeKey ?? (key => key.Trim());
         foreach (var item in items)
         {
             foreach (var rawKey in getKeys(item))
@@ -58,11 +41,18 @@ internal class StrategyRegistry<TStrategy>(
             }
         }
 
-        var keys = Array.AsReadOnly([.. strategies.Keys.OrderBy(key => key, StringComparer.OrdinalIgnoreCase)]);
-        return new StrategyState(strategies, keys);
+        Keys = Array.AsReadOnly([.. strategies.Keys.OrderBy(key => key, StringComparer.OrdinalIgnoreCase)]);
     }
 
-    private sealed record StrategyState(
-        Dictionary<string, TStrategy> Strategies,
-        IReadOnlyCollection<string> Keys);
+    public TStrategy Resolve(string key)
+    {
+        if (!strategies.TryGetValue(key, out var strategy))
+        {
+            var supported = string.Join(", ", Keys);
+            throw new NotSupportedException(
+                $"{strategyKind} '{key}' is not supported. Supported: {supported}.");
+        }
+
+        return strategy;
+    }
 }

@@ -1,7 +1,7 @@
 using System.Drawing;
 using FluentAssertions;
 using TagsCloud.Core.Models;
-using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Tests.Rendering;
 
@@ -25,10 +25,13 @@ public class WordColorersTests
             }
         };
 
-        colorer.Name.Should().Be("frequency");
-        colorer.GetColor(rare, layout, settings).ToArgb().Should().Be(Color.FromArgb(0, 0, 200).ToArgb());
-        colorer.GetColor(mid, layout, settings).ToArgb().Should().Be(Color.FromArgb(100, 50, 100).ToArgb());
-        colorer.GetColor(frequent, layout, settings).ToArgb().Should().Be(Color.FromArgb(200, 100, 0).ToArgb());
+        var colors = colorer.GetColors(layout, settings);
+
+        colorer.Name.Should().Be(FrequencyGradientWordColorer.StrategyName);
+        colors.Select(c => c.ToArgb()).Should().Equal(
+            Color.FromArgb(200, 100, 0).ToArgb(),
+            Color.FromArgb(100, 50, 100).ToArgb(),
+            Color.FromArgb(0, 0, 200).ToArgb());
     }
 
     [Test]
@@ -40,8 +43,9 @@ public class WordColorersTests
         var layout = new CloudLayout([word1, word2], new Rectangle(0, 0, 80, 20));
         var settings = new CloudGenerationSettings { ForegroundColor = Color.DarkGreen };
 
-        colorer.GetColor(word1, layout, settings).Should().Be(Color.DarkGreen);
-        colorer.GetColor(word2, layout, settings).Should().Be(Color.DarkGreen);
+        var colors = colorer.GetColors(layout, settings);
+
+        colors.Should().Equal(Color.DarkGreen, Color.DarkGreen);
     }
 
     [Test]
@@ -58,7 +62,7 @@ public class WordColorersTests
             }
         };
 
-        var action = () => colorer.GetColor(word, layout, settings);
+        var action = () => colorer.GetColors(layout, settings);
 
         action.Should().Throw<ArgumentException>();
     }
@@ -76,11 +80,11 @@ public class WordColorersTests
             ForegroundColor = Color.Black
         };
 
-        var rareColor = colorer.GetColor(rare, layout, settings);
-        var frequentColor = colorer.GetColor(frequent, layout, settings);
+        var colors = colorer.GetColors(layout, settings);
 
-        frequentColor.ToArgb().Should().Be(Color.Black.ToArgb());
-        rareColor.ToArgb().Should().Be(Color.FromArgb(255, 166, 166, 166).ToArgb());
+        colors.Select(c => c.ToArgb()).Should().Equal(
+            Color.Black.ToArgb(),
+            Color.FromArgb(255, 166, 166, 166).ToArgb());
     }
 
     [Test]
@@ -100,10 +104,13 @@ public class WordColorersTests
             }
         };
 
-        colorer.Name.Should().Be("radial");
-        colorer.GetColor(centerWord, layout, settings).ToArgb().Should().Be(Color.FromArgb(200, 0, 0).ToArgb());
-        colorer.GetColor(middleWord, layout, settings).ToArgb().Should().Be(Color.FromArgb(100, 0, 100).ToArgb());
-        colorer.GetColor(edgeWord, layout, settings).ToArgb().Should().Be(Color.FromArgb(0, 0, 200).ToArgb());
+        var colors = colorer.GetColors(layout, settings);
+
+        colorer.Name.Should().Be(RadialGradientWordColorer.StrategyName);
+        colors.Select(c => c.ToArgb()).Should().Equal(
+            Color.FromArgb(200, 0, 0).ToArgb(),
+            Color.FromArgb(100, 0, 100).ToArgb(),
+            Color.FromArgb(0, 0, 200).ToArgb());
     }
 
     [Test]
@@ -114,7 +121,7 @@ public class WordColorersTests
         var layout = new CloudLayout([word], word.Bounds);
         var settings = new CloudGenerationSettings { ForegroundColor = Color.MidnightBlue };
 
-        colorer.GetColor(word, layout, settings).Should().Be(Color.MidnightBlue);
+        colorer.GetColors(layout, settings).Should().Equal(Color.MidnightBlue);
     }
 
     [Test]
@@ -131,7 +138,7 @@ public class WordColorersTests
             }
         };
 
-        var action = () => colorer.GetColor(word, layout, settings);
+        var action = () => colorer.GetColors(layout, settings);
 
         action.Should().Throw<ArgumentException>();
     }
@@ -154,10 +161,10 @@ public class WordColorersTests
             }
         };
 
-        var firstPass = words.Select(w => colorer.GetColor(w, layout, settings).ToArgb()).ToList();
-        var secondPass = words.Select(w => colorer.GetColor(w, layout, settings).ToArgb()).ToList();
+        var firstPass = colorer.GetColors(layout, settings).Select(c => c.ToArgb()).ToList();
+        var secondPass = colorer.GetColors(layout, settings).Select(c => c.ToArgb()).ToList();
 
-        colorer.Name.Should().Be("palette");
+        colorer.Name.Should().Be(PaletteWordColorer.StrategyName);
         firstPass.Should().Equal(secondPass);
         firstPass.Should().AllSatisfy(argb => allowed.Should().Contain(argb));
         firstPass.Distinct().Count().Should().BeGreaterThan(1);
@@ -179,7 +186,7 @@ public class WordColorersTests
             ColorTranslator.FromHtml("#71c9ce")
         }.Select(c => c.ToArgb()).ToHashSet();
 
-        var colors = words.Select(w => colorer.GetColor(w, layout, new CloudGenerationSettings()).ToArgb()).ToList();
+        var colors = colorer.GetColors(layout, new CloudGenerationSettings()).Select(c => c.ToArgb()).ToList();
 
         colors.Should().AllSatisfy(argb => expectedPalette.Should().Contain(argb));
         colors.Distinct().Count().Should().BeGreaterThan(1);
@@ -194,23 +201,23 @@ public class WordColorersTests
             .ToList();
         var layout = new CloudLayout(words, new Rectangle(0, 0, 120, 10));
 
-        var firstColors = words.Select(w => colorer.GetColor(w, layout, new CloudGenerationSettings
+        var firstColors = colorer.GetColors(layout, new CloudGenerationSettings
         {
             ColoringParameters = new Dictionary<string, string>
             {
                 [PaletteWordColorer.PaletteParameter] = "Crimson, Teal, Goldenrod, Navy",
                 [PaletteWordColorer.SeedParameter] = "1"
             }
-        }).ToArgb()).ToList();
+        }).Select(c => c.ToArgb()).ToList();
 
-        var secondColors = words.Select(w => colorer.GetColor(w, layout, new CloudGenerationSettings
+        var secondColors = colorer.GetColors(layout, new CloudGenerationSettings
         {
             ColoringParameters = new Dictionary<string, string>
             {
                 [PaletteWordColorer.PaletteParameter] = "Crimson, Teal, Goldenrod, Navy",
                 [PaletteWordColorer.SeedParameter] = "2"
             }
-        }).ToArgb()).ToList();
+        }).Select(c => c.ToArgb()).ToList();
 
         secondColors.Should().NotEqual(firstColors);
     }
@@ -231,7 +238,7 @@ public class WordColorersTests
             }
         };
 
-        var colors = words.Select(w => colorer.GetColor(w, layout, settings).ToArgb()).ToList();
+        var colors = colorer.GetColors(layout, settings).Select(c => c.ToArgb()).ToList();
 
         for (var i = 1; i < colors.Count; i++)
             colors[i].Should().NotBe(colors[i - 1]);
@@ -253,7 +260,7 @@ public class WordColorersTests
             }
         };
 
-        var colors = words.Select(w => colorer.GetColor(w, layout, settings).ToArgb()).ToList();
+        var colors = colorer.GetColors(layout, settings).Select(c => c.ToArgb()).ToList();
 
         colors.Should().AllSatisfy(argb => argb.Should().Be(Color.Crimson.ToArgb()));
     }
@@ -275,7 +282,7 @@ public class WordColorersTests
             }
         };
 
-        var action = () => colorer.GetColor(word, layout, settings);
+        var action = () => colorer.GetColors(layout, settings);
 
         action.Should().Throw<ArgumentException>();
     }

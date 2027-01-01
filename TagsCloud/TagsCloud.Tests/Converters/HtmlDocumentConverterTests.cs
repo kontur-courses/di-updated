@@ -99,4 +99,23 @@ public class HtmlDocumentConverterTests
 
         action.Should().Throw<ArgumentNullException>();
     }
+
+    [Test]
+    public void Convert_ShouldIgnoreStyleAndNoscriptInsideBody()
+    {
+        const string html =
+            """
+        <body>
+          <style>.inline { display: none; }</style>
+          <noscript><p>Enable JS</p></noscript>
+          <p>Visible</p>
+        </body>
+        """;
+
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(html));
+
+        var document = converter.Convert(stream);
+
+        document.Lines.Should().Equal("Visible");
+    }
 }

@@ -8,6 +8,7 @@ using TagsCloud.Core.DependencyInjection;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Cli;
 
@@ -25,15 +26,15 @@ public class Program
     {
         try
         {
+            var analysisSettings = new TextAnalysisSettings(options.InputFilePath, options.ExtractionMode);
+            var generationSettings = CreateGenerationSettings(options);
+
             var builder = new ContainerBuilder();
             builder.RegisterModule<TagsCloudModule>();
             using var container = builder.Build();
 
             var textAnalyzer = container.Resolve<ITextAnalyzer>();
             var cloudGenerator = container.Resolve<ICloudGenerator>();
-
-            var analysisSettings = new TextAnalysisSettings(options.InputFilePath, options.ExtractionMode);
-            var generationSettings = CreateGenerationSettings(options);
 
             var words = textAnalyzer.Analyze(analysisSettings);
             var imageBytes = cloudGenerator.Generate(words, generationSettings);
@@ -49,18 +50,24 @@ public class Program
         }
     }
 
-    private static CloudGenerationSettings CreateGenerationSettings(CliOptions options) =>
-        new()
+    private static CloudGenerationSettings CreateGenerationSettings(CliOptions options)
+    {
+        var radiusStep = ParseFloat(options.SpiralRadiusStep, "--radius-step");
+        var angleStep = ParseDouble(options.SpiralAngleStep, "--angle-step");
+        var minFontSize = ParseFloat(options.MinFontSize, "--min-font");
+        var maxFontSize = ParseFloat(options.MaxFontSize, "--max-font");
+
+        return new CloudGenerationSettings
         {
             Algorithm = options.Algorithm,
             AlgorithmParameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
-                [CircularLayouterFactory.RadiusStepParameter] = options.SpiralRadiusStep.ToString(CultureInfo.InvariantCulture),
-                [CircularLayouterFactory.AngleStepParameter] = options.SpiralAngleStep.ToString(CultureInfo.InvariantCulture)
+                [CircularLayouterFactory.RadiusStepParameter] = radiusStep.ToString(CultureInfo.InvariantCulture),
+                [CircularLayouterFactory.AngleStepParameter] = angleStep.ToString(CultureInfo.InvariantCulture)
             },
             FontFamily = options.FontFamily,
-            MinFontSize = options.MinFontSize,
-            MaxFontSize = options.MaxFontSize,
+            MinFontSize = minFontSize,
+            MaxFontSize = maxFontSize,
             ImageSize = new Size(options.Width, options.Height),
             BackgroundColor = ColorParser.Parse(options.BackgroundColor, nameof(options.BackgroundColor)),
             ForegroundColor = ColorParser.Parse(options.ForegroundColor, nameof(options.ForegroundColor)),
@@ -69,6 +76,27 @@ public class Program
             OutputFormat = Path.GetExtension(options.OutputFilePath),
             WordPadding = options.WordPadding
         };
+    }
+
+    private static float ParseFloat(string rawValue, string optionName)
+    {
+        if (float.TryParse(rawValue, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            && float.IsFinite(value))
+            return value;
+
+        throw new ArgumentException(
+            $"Option '{optionName}' has invalid value '{rawValue}'. Use '.' as the decimal separator (e.g. 0.05).");
+    }
+
+    private static double ParseDouble(string rawValue, string optionName)
+    {
+        if (double.TryParse(rawValue, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            && double.IsFinite(value))
+            return value;
+
+        throw new ArgumentException(
+            $"Option '{optionName}' has invalid value '{rawValue}'. Use '.' as the decimal separator (e.g. 0.05).");
+    }
 
     private static Dictionary<string, string> CreateColoringParameters(CliOptions options)
     {

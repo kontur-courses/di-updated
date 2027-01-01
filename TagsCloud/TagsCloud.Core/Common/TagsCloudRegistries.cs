@@ -1,6 +1,7 @@
 using TagsCloud.Core.Converters;
 using TagsCloud.Core.Layout;
-using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
+using TagsCloud.Core.Rendering.Exporters;
 using TagsCloud.Core.WordExtractors;
 
 namespace TagsCloud.Core.Common;

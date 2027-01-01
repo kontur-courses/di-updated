@@ -3,6 +3,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using TagsCloud.Core.Common;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Core.Rendering;
 
@@ -36,10 +37,17 @@ public class BitmapCloudRenderer(IEnumerable<IWordColorer> colorers) : IBitmapCl
                 FormatFlags = StringFormatFlags.NoWrap
             };
 
-            foreach (var word in layout.Words)
+            var colors = colorer.GetColors(layout, settings);
+            if (colors.Count != layout.Words.Count)
             {
-                var color = colorer.GetColor(word, layout, settings);
-                using var brush = new SolidBrush(color);
+                throw new InvalidOperationException(
+                    $"Coloring strategy '{colorer.Name}' returned {colors.Count} colors for {layout.Words.Count} words.");
+            }
+
+            for (var i = 0; i < layout.Words.Count; i++)
+            {
+                var word = layout.Words[i];
+                using var brush = new SolidBrush(colors[i]);
                 using var font = new Font(settings.FontFamily, word.FontSize, GraphicsUnit.Pixel);
                 graphics.DrawString(word.Word, font, brush, word.Bounds, format);
             }

@@ -3,12 +3,15 @@ using System.Drawing.Imaging;
 using System.IO.Compression;
 using System.Text;
 using Autofac;
+using CommandLine;
+using CommandLine.Text;
 using FluentAssertions;
 using TagsCloud.Cli;
 using TagsCloud.Core;
 using TagsCloud.Core.DependencyInjection;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Tests;
 
@@ -66,10 +69,13 @@ public class TagsCloudIntegrationTests
 
         var frequencies = analyzer.Analyze(new TextAnalysisSettings(inputPath));
 
+        var imageSize = new Size(400, 300);
+        var foregroundColor = Color.Navy;
+
         var firstCloud = generator.Generate(frequencies, new CloudGenerationSettings
         {
-            ImageSize = new Size(320, 240),
-            ForegroundColor = Color.Navy,
+            ImageSize = imageSize,
+            ForegroundColor = foregroundColor,
             AlgorithmParameters = new Dictionary<string, string>
             {
                 [CircularLayouterFactory.RadiusStepParameter] = "0.4",
@@ -79,8 +85,8 @@ public class TagsCloudIntegrationTests
 
         var secondCloud = generator.Generate(frequencies, new CloudGenerationSettings
         {
-            ImageSize = new Size(500, 350),
-            ForegroundColor = Color.DarkRed,
+            ImageSize = imageSize,
+            ForegroundColor = foregroundColor,
             AlgorithmParameters = new Dictionary<string, string>
             {
                 [CircularLayouterFactory.RadiusStepParameter] = "1.2",
@@ -93,8 +99,8 @@ public class TagsCloudIntegrationTests
 
         firstBitmap.RawFormat.Should().Be(ImageFormat.Png);
         secondBitmap.RawFormat.Should().Be(ImageFormat.Png);
-        firstBitmap.Size.Should().Be(new Size(320, 240));
-        secondBitmap.Size.Should().Be(new Size(500, 350));
+        firstBitmap.Size.Should().Be(imageSize);
+        secondBitmap.Size.Should().Be(imageSize);
         secondCloud.Should().NotEqual(firstCloud);
     }
 
@@ -166,7 +172,7 @@ public class TagsCloudIntegrationTests
         {
             ImageSize = new Size(400, 300),
             OutputFormat = ".bmp",
-            ColoringStrategy = "radial",
+            ColoringStrategy = RadialGradientWordColorer.StrategyName,
             ForegroundColor = Color.DarkRed,
             ColoringParameters = new Dictionary<string, string>
             {
@@ -177,7 +183,7 @@ public class TagsCloudIntegrationTests
         {
             ImageSize = new Size(400, 300),
             OutputFormat = ".bmp",
-            ColoringStrategy = "single",
+            ColoringStrategy = SingleColorWordColorer.StrategyName,
             ForegroundColor = Color.DarkRed
         });
         var jpgBytes = generator.Generate(htmlWords, new CloudGenerationSettings
@@ -185,7 +191,7 @@ public class TagsCloudIntegrationTests
             ImageSize = new Size(400, 300),
             OutputFormat = ".jpeg",
             BackgroundColor = Color.FromArgb(15, 23, 42),
-            ColoringStrategy = "palette"
+            ColoringStrategy = PaletteWordColorer.StrategyName
         });
 
         docxWords.Select(w => w.Word).Should().Contain(["architecture", "dependency"]);
@@ -219,7 +225,7 @@ public class TagsCloudIntegrationTests
             "--height", "400",
             "--min-font", "24",
             "--max-font", "64",
-            "--coloring", "frequency",
+            "--coloring", FrequencyGradientWordColorer.StrategyName,
             "--fg-color", "#1E3A8A",
             "--secondary-color", "#94A3B8"
         ]);
@@ -231,7 +237,7 @@ public class TagsCloudIntegrationTests
             "--height", "400",
             "--min-font", "24",
             "--max-font", "64",
-            "--coloring", "single",
+            "--coloring", SingleColorWordColorer.StrategyName,
             "--fg-color", "#1E3A8A"
         ]);
 
@@ -259,7 +265,7 @@ public class TagsCloudIntegrationTests
             "--output", outputPath,
             "--min-font", "28",
             "--max-font", "48",
-            "--coloring", "palette",
+            "--coloring", PaletteWordColorer.StrategyName,
             "--palette", "#1D3557,#457B9D,#E63946",
             "--coloring-seed", "7"
         ]);
@@ -269,7 +275,7 @@ public class TagsCloudIntegrationTests
             "--output", differentSeedPath,
             "--min-font", "28",
             "--max-font", "48",
-            "--coloring", "palette",
+            "--coloring", PaletteWordColorer.StrategyName,
             "--palette", "#1D3557,#457B9D,#E63946",
             "--coloring-seed", "8"
         ]);
@@ -298,7 +304,7 @@ public class TagsCloudIntegrationTests
         var exitCode = Program.Main([
             "--input", inputPath,
             "--output", outputPath,
-            "--coloring", "frequency",
+            "--coloring", FrequencyGradientWordColorer.StrategyName,
             "--secondary-color", "NotARealColor"
         ]);
 
@@ -315,12 +321,107 @@ public class TagsCloudIntegrationTests
         var exitCode = Program.Main([
             "--input", inputPath,
             "--output", outputPath,
-            "--coloring", "palette",
+            "--coloring", PaletteWordColorer.StrategyName,
             "--palette", "NotARealColor"
         ]);
 
         exitCode.Should().Be(1);
         File.Exists(outputPath).Should().BeFalse();
+    }
+
+    [Test]
+    [SetCulture("ru-RU")]
+    [SetUICulture("ru-RU")]
+    public void CliHelp_ShouldUseDotDecimalSeparator_InRussianCulture()
+    {
+        using var parser = new Parser(settings => settings.HelpWriter = null);
+        var result = parser.ParseArguments<TagsCloud.Cli.Options.CliOptions>(["--help"]);
+
+        var helpText = HelpText.AutoBuild(result).ToString();
+
+        helpText.Should().Contain("(Default: 0.5)");
+        helpText.Should().Contain("(Default: 0.05)");
+        helpText.Should().NotContain("0,5");
+        helpText.Should().NotContain("0,05");
+    }
+
+    [Test]
+    [SetCulture("ru-RU")]
+    [SetUICulture("ru-RU")]
+    public void CliMain_ShouldParseDotStepValuesIdenticallyToDefaults_InRussianCulture()
+    {
+        var inputPath = Path.Combine(tempDir, "cli-ru-dot.txt");
+        File.WriteAllLines(inputPath,
+        [
+            "Architecture", "Architecture", "Architecture", "Architecture", "Architecture",
+            "Dependency", "Dependency", "Dependency", "Dependency",
+            "Injection", "Injection", "Injection",
+            "Container", "Container", "Container",
+            "TagsCloud", "TagsCloud",
+            "Autofac", "Autofac",
+            "Spiral", "Layout", "Bitmap", "Rendering", "Polymorphism", "Extension"
+        ]);
+        var defaultOutputPath = Path.Combine(tempDir, "default.png");
+        var explicitOutputPath = Path.Combine(tempDir, "explicit.png");
+        var stepFiveOutputPath = Path.Combine(tempDir, "step-five.png");
+
+        var defaultExitCode = Program.Main(["--input", inputPath, "--output", defaultOutputPath]);
+        var explicitExitCode = Program.Main([
+            "--input", inputPath,
+            "--output", explicitOutputPath,
+            "--radius-step", "0.5",
+            "--angle-step", "0.05",
+            "--min-font", "14",
+            "--max-font", "64"
+        ]);
+        var stepFiveExitCode = Program.Main([
+            "--input", inputPath,
+            "--output", stepFiveOutputPath,
+            "--radius-step", "0.5",
+            "--angle-step", "5"
+        ]);
+
+        defaultExitCode.Should().Be(0);
+        explicitExitCode.Should().Be(0);
+        stepFiveExitCode.Should().Be(0);
+        File.ReadAllBytes(explicitOutputPath).Should().Equal(File.ReadAllBytes(defaultOutputPath));
+        File.ReadAllBytes(explicitOutputPath).Should().NotEqual(File.ReadAllBytes(stepFiveOutputPath));
+    }
+
+    [TestCase("--angle-step", "0,05")]
+    [TestCase("--radius-step", "0,5")]
+    [TestCase("--min-font", "14,5")]
+    [TestCase("--max-font", "64,5")]
+    [TestCase("--angle-step", "1,000")]
+    [TestCase("--angle-step", "NaN")]
+    [TestCase("--angle-step", "Infinity")]
+    [SetCulture("ru-RU")]
+    [SetUICulture("ru-RU")]
+    public void CliMain_ShouldRejectNonDotOrNonFiniteNumbers_InRussianCulture(string optionName, string rawValue)
+    {
+        var inputPath = CreateSampleWordsFile("cli-ru-invalid-number.txt");
+        var outputPath = Path.Combine(tempDir, "cloud.png");
+        var originalError = Console.Error;
+        using var errorWriter = new StringWriter();
+
+        int exitCode;
+        try
+        {
+            Console.SetError(errorWriter);
+            exitCode = Program.Main([
+                "--input", inputPath,
+                "--output", outputPath,
+                optionName, rawValue
+            ]);
+        }
+        finally
+        {
+            Console.SetError(originalError);
+        }
+
+        exitCode.Should().Be(1);
+        File.Exists(outputPath).Should().BeFalse();
+        errorWriter.ToString().Should().Contain("Use '.' as the decimal separator");
     }
 
     private string CreateSampleHtmlFile(string fileName)

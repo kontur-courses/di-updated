@@ -1,6 +1,6 @@
 using TagsCloud.Core.Models;
 
-namespace TagsCloud.Core.Rendering;
+namespace TagsCloud.Core.Rendering.Exporters;
 
 public interface ICloudExporter
 {

@@ -8,9 +8,8 @@ namespace TagsCloud.Core.Converters;
 public class DocxDocumentConverter : IDocumentConverter
 {
     private const string DocumentEntryPath = "word/document.xml";
-    private static readonly string[] Extensions = [".docx"];
 
-    public IReadOnlyCollection<string> SupportedExtensions => Extensions;
+    public IReadOnlyCollection<string> SupportedExtensions { get; } = [".docx"];
 
     public Document Convert(Stream stream)
     {

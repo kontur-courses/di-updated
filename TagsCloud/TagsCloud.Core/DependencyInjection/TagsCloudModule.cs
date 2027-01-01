@@ -3,8 +3,11 @@ using Autofac;
 using TagsCloud.Core.Converters;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
+using TagsCloud.Core.Rendering.Exporters;
 using TagsCloud.Core.WordExtractors;
 using TagsCloud.Core.WordPreprocessing;
+using TagsCloud.Core.WordPreprocessing.Filters;
 using Module = Autofac.Module;
 
 namespace TagsCloud.Core.DependencyInjection;
@@ -38,7 +41,6 @@ public class TagsCloudModule(params Assembly[] additionalAssemblies) : Module
 
         builder.RegisterType<TextAnalyzer>().As<ITextAnalyzer>().SingleInstance();
         builder.RegisterType<CloudGenerator>().As<ICloudGenerator>().SingleInstance();
-        builder.RegisterType<TagsCloudCapabilities>().As<ICloudCapabilities>().SingleInstance();
     }
 
     private void RegisterImplementations<TInterface>(ContainerBuilder builder)

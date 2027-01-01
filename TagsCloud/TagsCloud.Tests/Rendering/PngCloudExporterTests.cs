@@ -3,6 +3,8 @@ using System.Drawing.Imaging;
 using FluentAssertions;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
+using TagsCloud.Core.Rendering.Exporters;
 
 namespace TagsCloud.Tests.Rendering;
 

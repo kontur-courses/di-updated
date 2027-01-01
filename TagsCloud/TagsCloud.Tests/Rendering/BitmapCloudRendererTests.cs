@@ -2,6 +2,7 @@ using System.Drawing;
 using FluentAssertions;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Tests.Rendering;
 
@@ -15,10 +16,10 @@ public class BitmapCloudRendererTests
         var settings = new CloudGenerationSettings { ForegroundColor = Color.Crimson };
         var word = new PlacedWord("test", 1, 20f, new Rectangle(0, 0, 40, 20));
 
-        var color = colorer.GetColor(word, new CloudLayout([word], word.Bounds), settings);
+        var colors = colorer.GetColors(new CloudLayout([word], word.Bounds), settings);
 
-        colorer.Name.Should().Be("single");
-        color.Should().Be(Color.Crimson);
+        colorer.Name.Should().Be(SingleColorWordColorer.StrategyName);
+        colors.Should().Equal(Color.Crimson);
     }
 
     [Test]

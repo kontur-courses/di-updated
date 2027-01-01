@@ -1,6 +1,7 @@
 using TagsCloud.Core.Models;
+using TagsCloud.Core.WordPreprocessing;
 
-namespace TagsCloud.Core.WordPreprocessing;
+namespace TagsCloud.Core.WordPreprocessing.Filters;
 
 public class BoringWordsFilter(IEnumerable<IBoringWordsProvider> providers) : IWordFilter
 {

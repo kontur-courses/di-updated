@@ -1,6 +1,6 @@
 using TagsCloud.Core.Models;
 
-namespace TagsCloud.Core.WordPreprocessing;
+namespace TagsCloud.Core.WordPreprocessing.Filters;
 
 public class NonEmptyWordFilter : IWordFilter
 {

@@ -1,8 +1,9 @@
 using System.Drawing;
 using TagsCloud.Core.Common;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering;
 
-namespace TagsCloud.Core.Rendering;
+namespace TagsCloud.Core.Rendering.Colorers;
 
 internal static class ColoringHelpers
 {

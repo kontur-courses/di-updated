@@ -5,6 +5,8 @@ using TagsCloud.Core;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
+using TagsCloud.Core.Rendering.Exporters;
 
 namespace TagsCloud.Tests;
 

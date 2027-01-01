@@ -3,6 +3,7 @@ using TagsCloud.Core.Converters;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.WordExtractors;
 using TagsCloud.Core.WordPreprocessing;
+using TagsCloud.Core.WordPreprocessing.Filters;
 
 namespace TagsCloud.Core;
 

@@ -1,7 +1,7 @@
 using TagsCloud.Core.Common;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
-using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Exporters;
 
 namespace TagsCloud.Core;
 

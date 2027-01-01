@@ -1,10 +1,14 @@
 using System.Drawing;
 using Autofac;
 using FluentAssertions;
-using TagsCloud.Core;
+using TagsCloud.Core.Converters;
 using TagsCloud.Core.DependencyInjection;
+using TagsCloud.Core.Layout;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.Rendering;
+using TagsCloud.Core.Rendering.Colorers;
+using TagsCloud.Core.Rendering.Exporters;
+using TagsCloud.Core.WordExtractors;
 using TagsCloud.Core.WordPreprocessing;
 
 namespace TagsCloud.Tests.DependencyInjection;
@@ -13,24 +17,38 @@ namespace TagsCloud.Tests.DependencyInjection;
 public class TagsCloudModuleTests
 {
     [Test]
-    public void Container_ShouldResolveCapabilitiesAndCoreInterfaces()
+    public void Container_ShouldResolvePipelineAndExtensions()
     {
         var builder = new ContainerBuilder();
         builder.RegisterModule<TagsCloudModule>();
         using var container = builder.Build();
 
-        var capabilities = container.Resolve<ICloudCapabilities>();
+        var inputExtensions = container.Resolve<IEnumerable<IDocumentConverter>>()
+            .SelectMany(converter => converter.SupportedExtensions);
+        var extractionModes = container.Resolve<IEnumerable<IWordExtractor>>()
+            .Select(extractor => extractor.Mode);
+        var layoutAlgorithms = container.Resolve<IEnumerable<ILayouterFactory>>()
+            .Select(factory => factory.AlgorithmName);
+        var coloringStrategies = container.Resolve<IEnumerable<IWordColorer>>()
+            .Select(colorer => colorer.Name);
+        var outputFormats = container.Resolve<IEnumerable<ICloudExporter>>()
+            .SelectMany(exporter => exporter.SupportedExtensions);
 
-        capabilities.InputExtensions.Should().OnlyHaveUniqueItems();
-        capabilities.InputExtensions.Should().Contain([".docx", ".htm", ".html", ".txt"]);
-        capabilities.ExtractionModes.Should().OnlyHaveUniqueItems();
-        capabilities.ExtractionModes.Should().Contain("lines");
-        capabilities.LayoutAlgorithms.Should().OnlyHaveUniqueItems();
-        capabilities.LayoutAlgorithms.Should().Contain("circular");
-        capabilities.ColoringStrategies.Should().OnlyHaveUniqueItems();
-        capabilities.ColoringStrategies.Should().Contain(["frequency", "palette", "radial", "single"]);
-        capabilities.OutputFormats.Should().OnlyHaveUniqueItems();
-        capabilities.OutputFormats.Should().Contain([".bmp", ".jpeg", ".jpg", ".png"]);
+        inputExtensions.Should().OnlyHaveUniqueItems()
+            .And.Contain([".docx", ".htm", ".html", ".txt"]);
+        extractionModes.Should().OnlyHaveUniqueItems()
+            .And.Contain("lines");
+        layoutAlgorithms.Should().OnlyHaveUniqueItems()
+            .And.Contain("circular");
+        coloringStrategies.Should().OnlyHaveUniqueItems()
+            .And.Contain([
+                FrequencyGradientWordColorer.StrategyName,
+                PaletteWordColorer.StrategyName,
+                RadialGradientWordColorer.StrategyName,
+                SingleColorWordColorer.StrategyName
+            ]);
+        outputFormats.Should().OnlyHaveUniqueItems()
+            .And.Contain([".bmp", ".jpeg", ".jpg", ".png"]);
 
         container.Resolve<IBitmapCloudRenderer>().Should().NotBeNull();
         container.Resolve<IWordFrequencyCounter>().Should().NotBeNull();
@@ -45,10 +63,17 @@ public class TagsCloudModuleTests
         builder.RegisterModule(new TagsCloudModule(typeof(ExternalPluginColorer).Assembly));
         using var container = builder.Build();
 
-        var capabilities = container.Resolve<ICloudCapabilities>();
+        var coloringStrategies = container.Resolve<IEnumerable<IWordColorer>>()
+            .Select(colorer => colorer.Name);
         var renderer = container.Resolve<IBitmapCloudRenderer>();
 
-        capabilities.ColoringStrategies.Should().Contain(["frequency", "palette", "radial", "single", "external-test"]);
+        coloringStrategies.Should().Contain([
+            FrequencyGradientWordColorer.StrategyName,
+            PaletteWordColorer.StrategyName,
+            RadialGradientWordColorer.StrategyName,
+            SingleColorWordColorer.StrategyName,
+            "external-test"
+        ]);
 
         var bounds = new Rectangle(-40, -15, 80, 30);
         var layout = new CloudLayout([new PlacedWord("plugin", 1, 20f, bounds)], bounds);
@@ -66,7 +91,11 @@ public class TagsCloudModuleTests
     {
         public string Name => "external-test";
 
-        public Color GetColor(PlacedWord word, CloudLayout layout, CloudGenerationSettings settings) =>
-            Color.DarkMagenta;
+        public IReadOnlyList<Color> GetColors(CloudLayout layout, CloudGenerationSettings settings)
+        {
+            var colors = new Color[layout.Words.Count];
+            Array.Fill(colors, Color.DarkMagenta);
+            return colors;
+        }
     }
 }

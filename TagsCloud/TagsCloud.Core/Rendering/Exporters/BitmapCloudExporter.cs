@@ -1,16 +1,15 @@
 using System.Drawing.Imaging;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering;
 
-namespace TagsCloud.Core.Rendering;
+namespace TagsCloud.Core.Rendering.Exporters;
 
 public abstract class BitmapCloudExporter(
     IBitmapCloudRenderer renderer,
     ImageFormat imageFormat,
     params string[] supportedExtensions) : ICloudExporter
 {
-    private readonly IReadOnlyCollection<string> extensions = Array.AsReadOnly(supportedExtensions);
-
-    public IReadOnlyCollection<string> SupportedExtensions => extensions;
+    public IReadOnlyCollection<string> SupportedExtensions { get; } = Array.AsReadOnly(supportedExtensions);
 
     public byte[] Export(CloudLayout layout, CloudGenerationSettings settings)
     {

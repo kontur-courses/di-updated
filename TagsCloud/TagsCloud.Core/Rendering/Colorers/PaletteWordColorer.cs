@@ -1,11 +1,13 @@
 using System.Drawing;
 using TagsCloud.Core.Common;
 using TagsCloud.Core.Models;
+using TagsCloud.Core.Rendering;
 
-namespace TagsCloud.Core.Rendering;
+namespace TagsCloud.Core.Rendering.Colorers;
 
 public class PaletteWordColorer : IWordColorer
 {
+    public const string StrategyName = "palette";
     public const string PaletteParameter = "palette";
     public const string SeedParameter = "seed";
 
@@ -19,42 +21,34 @@ public class PaletteWordColorer : IWordColorer
         Color.FromArgb(0x71, 0xC9, 0xCE)
     ];
 
-    public string Name => "palette";
+    public string Name => StrategyName;
 
-    public Color GetColor(PlacedWord word, CloudLayout layout, CloudGenerationSettings settings)
+    public IReadOnlyList<Color> GetColors(CloudLayout layout, CloudGenerationSettings settings)
     {
         var palette = ParsePalette(settings.ColoringParameters);
         var seed = settings.ColoringParameters.GetParameter(SeedParameter, DefaultSeed);
-        var wordIndex = FindWordIndex(layout.Words, word);
+        var colors = new Color[layout.Words.Count];
 
-        if (wordIndex < 0)
+        if (palette.Count == 1)
         {
-            var fallbackIndex = (int)((uint)(StringComparer.Ordinal.GetHashCode(word.Word) ^ seed) % (uint)palette.Count);
-            return palette[fallbackIndex];
+            Array.Fill(colors, palette[0]);
+            return colors;
         }
-
-        return palette[PickColorIndex(wordIndex, palette.Count, seed)];
-    }
-
-    private static int PickColorIndex(int wordIndex, int paletteCount, int seed)
-    {
-        if (paletteCount == 1)
-            return 0;
 
         var random = new Random(seed);
-        var colorIndex = 0;
         var previousColorIndex = -1;
 
-        for (var i = 0; i <= wordIndex; i++)
+        for (var i = 0; i < layout.Words.Count; i++)
         {
-            colorIndex = random.Next(paletteCount);
+            var colorIndex = random.Next(palette.Count);
             if (colorIndex == previousColorIndex)
-                colorIndex = (colorIndex + 1) % paletteCount;
+                colorIndex = (colorIndex + 1) % palette.Count;
 
             previousColorIndex = colorIndex;
+            colors[i] = palette[colorIndex];
         }
 
-        return colorIndex;
+        return colors;
     }
 
     private static IReadOnlyList<Color> ParsePalette(IReadOnlyDictionary<string, string> parameters)
@@ -68,22 +62,5 @@ public class PaletteWordColorer : IWordColorer
             throw new ArgumentException("Palette must contain valid non-empty colors.", nameof(parameters));
 
         return [.. entries.Select(entry => ColorParser.Parse(entry, nameof(parameters)))];
-    }
-
-    private static int FindWordIndex(IReadOnlyList<PlacedWord> words, PlacedWord target)
-    {
-        for (var i = 0; i < words.Count; i++)
-        {
-            if (ReferenceEquals(words[i], target))
-                return i;
-        }
-
-        for (var i = 0; i < words.Count; i++)
-        {
-            if (Equals(words[i], target))
-                return i;
-        }
-
-        return -1;
     }
 }

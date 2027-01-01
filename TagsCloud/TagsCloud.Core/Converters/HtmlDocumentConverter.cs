@@ -1,19 +1,18 @@
-using System.Net;
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 using System.Text;
-using TagsCloud.Core.Models;
+using Document = TagsCloud.Core.Models.Document;
 
 namespace TagsCloud.Core.Converters;
 
 public class HtmlDocumentConverter : IDocumentConverter
 {
-    private static readonly string[] Extensions = [".html", ".htm"];
-
-    private static readonly HashSet<string> IgnoredContentTags = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> IgnoredContentTags = new(StringComparer.Ordinal)
     {
-        "head", "script", "style", "noscript"
+        "script", "style", "noscript"
     };
 
-    private static readonly HashSet<string> BlockTags = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> BlockTags = new(StringComparer.Ordinal)
     {
         "address", "article", "aside", "blockquote", "br", "dd", "div", "dl", "dt",
         "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6",
@@ -21,164 +20,49 @@ public class HtmlDocumentConverter : IDocumentConverter
         "table", "tbody", "td", "tfoot", "th", "thead", "tr", "ul"
     };
 
-    public IReadOnlyCollection<string> SupportedExtensions => Extensions;
+    public IReadOnlyCollection<string> SupportedExtensions { get; } = [".html", ".htm"];
 
     public Document Convert(Stream stream)
     {
         var html = StreamDocumentReader.ReadAllText(stream);
-        var plainText = ExtractVisibleText(html);
-        var decoded = WebUtility.HtmlDecode(plainText).Replace('\u00A0', ' ');
+        using var dom = new HtmlParser().ParseDocument(html);
 
-        var lines = decoded.Split(["\r\n", "\n", "\r"], StringSplitOptions.None)
+        if (dom.Body is null)
+            return new([]);
+
+        var builder = new StringBuilder();
+        ExtractText(dom.Body, builder);
+
+        var lines = builder.ToString()
+                           .Replace('\u00A0', ' ')
+                           .Split('\n')
                            .Select(line => line.Trim())
                            .Where(line => line.Length > 0)
                            .ToList();
 
-        return new Document(lines);
+        return new(lines);
     }
 
-    private static string ExtractVisibleText(string html)
+    private static void ExtractText(INode node, StringBuilder builder)
     {
-        var builder = new StringBuilder(html.Length);
-        var index = 0;
-
-        while (index < html.Length)
+        if (node is IText text)
         {
-            var tagStart = html.IndexOf('<', index);
-
-            if (tagStart < 0)
-            {
-                builder.Append(html, index, html.Length - index);
-                break;
-            }
-
-            if (tagStart > index)
-                builder.Append(html, index, tagStart - index);
-
-            if (html.AsSpan(tagStart).StartsWith("<!--"))
-            {
-                index = SkipComment(html, tagStart);
-                continue;
-            }
-
-            var tagEnd = FindTagEnd(html, tagStart);
-
-            if (tagEnd < 0)
-            {
-                builder.Append('<');
-                index = tagStart + 1;
-                continue;
-            }
-
-            index = ProcessTag(html, tagStart, tagEnd, builder);
+            builder.Append(text.Data);
+            return;
         }
 
-        return builder.ToString();
-    }
+        if (node is not IElement element || IgnoredContentTags.Contains(element.LocalName))
+            return;
 
-    private static int SkipComment(string html, int commentStart)
-    {
-        var commentEnd = html.IndexOf("-->", commentStart + 4, StringComparison.Ordinal);
+        var isBlock = BlockTags.Contains(element.LocalName);
 
-        return commentEnd < 0 ? html.Length : commentEnd + 3;
-    }
-
-    private static int FindTagEnd(string html, int tagStart)
-    {
-        if (tagStart + 1 >= html.Length || !IsTagStartChar(html[tagStart + 1]))
-            return -1;
-
-        var quoteChar = '\0';
-
-        for (var i = tagStart + 1; i < html.Length; i++)
-        {
-            var ch = html[i];
-
-            if (quoteChar == '\0')
-            {
-                if (ch is '"' or '\'')
-                    quoteChar = ch;
-                else if (ch == '<')
-                    return -1;
-                else if (ch == '>')
-                    return i;
-            }
-            else if (ch == quoteChar)
-            {
-                quoteChar = '\0';
-            }
-        }
-
-        return -1;
-    }
-
-    private static bool IsTagStartChar(char ch) =>
-        char.IsAsciiLetter(ch) || ch is '/' or '!' or '?';
-
-    private static int ProcessTag(string html, int tagStart, int tagEnd, StringBuilder builder)
-    {
-        var inner = html.AsSpan(tagStart + 1, tagEnd - tagStart - 1).Trim();
-
-        if (inner.IsEmpty || inner[0] is '!' or '?')
-            return tagEnd + 1;
-
-        var isClosingTag = inner[0] == '/';
-
-        if (isClosingTag)
-            inner = inner[1..].TrimStart();
-
-        var isSelfClosing = inner.EndsWith("/");
-        var tagName = ReadTagName(inner);
-
-        if (!isClosingTag && !isSelfClosing && IgnoredContentTags.Contains(tagName))
-            return SkipUntilClosingTag(html, tagEnd + 1, tagName);
-
-        if (BlockTags.Contains(tagName))
+        if (isBlock)
             builder.Append('\n');
 
-        return tagEnd + 1;
-    }
+        foreach (var child in element.ChildNodes)
+            ExtractText(child, builder);
 
-    private static string ReadTagName(ReadOnlySpan<char> span)
-    {
-        var length = 0;
-
-        while (length < span.Length && char.IsLetterOrDigit(span[length]))
-            length++;
-
-        return span[..length].ToString();
-    }
-
-    private static int SkipUntilClosingTag(string html, int searchStart, string tagName)
-    {
-        var index = searchStart;
-
-        while (index < html.Length)
-        {
-            var closeStart = html.IndexOf("</", index, StringComparison.Ordinal);
-
-            if (closeStart < 0)
-                return html.Length;
-
-            var nameStart = closeStart + 2;
-
-            while (nameStart < html.Length && char.IsWhiteSpace(html[nameStart]))
-                nameStart++;
-
-            if (html.AsSpan(nameStart).StartsWith(tagName, StringComparison.OrdinalIgnoreCase))
-            {
-                var afterName = nameStart + tagName.Length;
-
-                while (afterName < html.Length && char.IsWhiteSpace(html[afterName]))
-                    afterName++;
-
-                if (afterName < html.Length && html[afterName] == '>')
-                    return afterName + 1;
-            }
-
-            index = closeStart + 2;
-        }
-
-        return html.Length;
+        if (isBlock)
+            builder.Append('\n');
     }
 }

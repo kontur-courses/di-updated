@@ -1,6 +1,7 @@
 using FluentAssertions;
 using TagsCloud.Core.Models;
 using TagsCloud.Core.WordPreprocessing;
+using TagsCloud.Core.WordPreprocessing.Filters;
 
 namespace TagsCloud.Tests.WordPreprocessing;
 

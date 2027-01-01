@@ -1,4 +1,5 @@
 using CommandLine;
+using TagsCloud.Core.Rendering.Colorers;
 
 namespace TagsCloud.Cli.Options;
 
@@ -13,20 +14,20 @@ public class CliOptions
     [Option('a', "algorithm", Default = "circular", HelpText = "Cloud layout algorithm.")]
     public string Algorithm { get; set; } = "circular";
 
-    [Option("radius-step", Default = 0.5f, HelpText = "Spiral radius step for circular layout.")]
-    public float SpiralRadiusStep { get; set; } = 0.5f;
+    [Option("radius-step", Default = "0.5", HelpText = "Spiral radius step for circular layout.")]
+    public string SpiralRadiusStep { get; set; } = "0.5";
 
-    [Option("angle-step", Default = 0.05, HelpText = "Spiral angle step for circular layout.")]
-    public double SpiralAngleStep { get; set; } = 0.05;
+    [Option("angle-step", Default = "0.05", HelpText = "Spiral angle step for circular layout.")]
+    public string SpiralAngleStep { get; set; } = "0.05";
 
     [Option('f', "font", Default = "Arial", HelpText = "Font family name.")]
     public string FontFamily { get; set; } = "Arial";
 
-    [Option("min-font", Default = 14f, HelpText = "Minimum font size in pixels.")]
-    public float MinFontSize { get; set; } = 14f;
+    [Option("min-font", Default = "14", HelpText = "Minimum font size in pixels.")]
+    public string MinFontSize { get; set; } = "14";
 
-    [Option("max-font", Default = 64f, HelpText = "Maximum font size in pixels.")]
-    public float MaxFontSize { get; set; } = 64f;
+    [Option("max-font", Default = "64", HelpText = "Maximum font size in pixels.")]
+    public string MaxFontSize { get; set; } = "64";
 
     [Option('w', "width", Default = 800, HelpText = "Image width in pixels.")]
     public int Width { get; set; } = 800;
@@ -40,8 +41,8 @@ public class CliOptions
     [Option("fg-color", Default = "Black", HelpText = "Text color (name or hex, e.g. Black or #000000).")]
     public string ForegroundColor { get; set; } = "Black";
 
-    [Option("coloring", Default = "single", HelpText = "Word coloring strategy (single, frequency, radial, palette).")]
-    public string ColoringStrategy { get; set; } = "single";
+    [Option("coloring", Default = SingleColorWordColorer.StrategyName, HelpText = $"Word coloring strategy ({SingleColorWordColorer.StrategyName}, {FrequencyGradientWordColorer.StrategyName}, {RadialGradientWordColorer.StrategyName}, {PaletteWordColorer.StrategyName}).")]
+    public string ColoringStrategy { get; set; } = SingleColorWordColorer.StrategyName;
 
     [Option("secondary-color", HelpText = "Secondary color for gradient coloring strategies (name or hex).")]
     public string? SecondaryColor { get; set; }
